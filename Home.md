@@ -30,19 +30,17 @@ LED PIN= 2;!!
 
 A0 is pin 33, so to read AO use analogRead(33); (if analogRead(A0) is not recognized)
 
-{{ :tamlab:projects:internal:taco:esp32_doit_devkit_v1_pinout.png?400 |}}
-
 
 3) ESP32 WROOM: we have a separate page for it: https://github.com/ultranoise/learn-esp32/wiki/esp32-learn-WROOM-examples
 
 4) ESP32 Dev MODULE (Arduino Board name) (38 pins!!)
-{{ :tamlab:projects:internal:taco:esp32-dev-module-pinout.png?500 |}}
+![alt text](https://components101.com/sites/default/files/component_pin/ESP32-Pinout.png)
 
 5) WEMOS D1 MINI ESP32 (40 pins)
 
 led pin = 2;
 
-{{ :tamlab:projects:internal:taco:d1-mini-pinout.jpg?400 |}}
+![alt text](https://www.bastelgarage.ch/image/catalog/Artikel/420571-420580/420571-Pinout.jpg)
 
 ## General Information on ESP32 and Arduino 
 
