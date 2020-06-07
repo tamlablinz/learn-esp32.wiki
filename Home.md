@@ -25,11 +25,10 @@ led pin = 1 !!
 
 LED PIN= 2;!!
 
-Take a look at the following figure, only certain ADC pins are available when using Wifi:
 
-{{ :tamlab:projects:internal:taco:doitesp32pin.jpg?400 |}}
+![alt text](https://elektro.turanis.de/html/prj135/esp32_pinout.png)
 
-Use the following figure to access the pins. For example, A0 is pin 33, so to read AO use analogRead(33); (if analogRead(A0) is not recognized)
+A0 is pin 33, so to read AO use analogRead(33); (if analogRead(A0) is not recognized)
 
 {{ :tamlab:projects:internal:taco:esp32_doit_devkit_v1_pinout.png?400 |}}
 
