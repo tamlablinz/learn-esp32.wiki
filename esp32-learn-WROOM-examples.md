@@ -1,5 +1,12 @@
 ESP 32 VIA WROOOM 32 DOWNLOADER
-{{:tamlab:projects:internal:taco:6092d2db-8f75-482e-93a3-f370f8e7aa10.jpg?200 |}}
+
+We will program ESP32 chips directly: 
+
+![alt text](https://hackster.imgix.net/uploads/attachments/503278/esp-wroom-32_VBjXREd7Ic.jpg?auto=compress%2Cformat&w=1280&h=960&fit=max)
+
+with a programmer like this:
+
+![alt text](https://www.cnx-software.com/wp-content/uploads/2017/09/ESP-WROOM-32-Module-Programming-Board-Large.jpg)
 
 1) download usb to uart drivers for CP2104 from [[https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers|silabs]]
 
