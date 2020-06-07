@@ -1516,12 +1516,6 @@ However you can always use an external USB host: https://create.arduino.cc/proje
 
 1) Alternative 1: create your signal and play it through the DAC (8 bits!!), and amplifying it:
 
-{{ :tamlab:projects:internal:taco:circuitdiagram.png?400 |}}
-
-this is how it looked:
-
-{{ :tamlab:projects:internal:taco:ampli_esp32.jpg?400 |}}
-
 Examples and resources: https://www.xtronical.com/testing-the-dacaudio-hardware/
 
 For example, a triangular wave form:
@@ -1543,8 +1537,6 @@ void loop()
 2) Alternative 2: with a I2S audio interface. ESP32 has two I2S peripherals. They can be configured to input and output sample data. They also supports DMA to stream sample data without needing CPU operations. I2S output can also be routed directly to the Digital to Analog Converter output (GPIO25 and GPIO26) without needing external I2S codec.
 
 In this case I used a PCM5102 I2S audio codec, with BCK pin = 26, LRCK pin = 25, DIN pin = 22:
-
-{{ :tamlab:projects:internal:taco:i2s_foto.jpg?400 |}}
 
 ```
 #include "driver/i2s.h"
