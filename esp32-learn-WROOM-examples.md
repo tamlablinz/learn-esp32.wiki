@@ -102,7 +102,8 @@ void setup(){
 void loop(){
   
   wifiserver();
-  //only send data when connected
+
+
   if(connected){
    
     //Send a packet
