@@ -14,11 +14,11 @@ Enrique.Tomas@ufg.at
 ## Boards 
 I have tested the following boards so far (May 2020):
 
-1) MH-ET LIVE ESP32 Development Board: ![alt text](http://mh.nodebb.com/topic/2/mh-et-live-esp32-devkit) (38 pins!)
+1) MH-ET LIVE ESP32 Development Board: http://mh.nodebb.com/topic/2/mh-et-live-esp32-devkit (38 pins!)
 
 led pin = 1 !!
 
-{{:tamlab:projects:internal:taco:esp32-1pinmap.jpg?600|}}
+![alt text](https://ae01.alicdn.com/kf/HTB1euGWRpXXXXaHXXXXq6xXFXXXQ.jpg)
 
 
 2) DOIT ESP32 DEVKIT1 (Arduino Board name) (30 pins!!):
