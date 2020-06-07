@@ -64,7 +64,7 @@ The ESP32 API for Arduino is in continuous development, with many many bugs whic
 
 - ADC is highly sensitive to low power supply: unstable or low power supplies (e.g. your lapotop usb port) generate extremely noisy readings. 
 
-- The ESP32 ADC can be sensitive to noise leading to large discrepancies in ADC readings. To minimize noise, users may connect a 0.1uF capacitor to the ADC input pad in use. 
+- The ESP32 ADC can be sensitive to noise leading to large discrepancies in ADC readings. To minimize noise, users may connect a 0.1uF capacitor to the ADC input pad in use (this capacitor is often included at developer boards, but check it).
 
 - Not all dev modules have a built-in led!
 
@@ -490,9 +490,6 @@ https://github.com/nkolban/esp32-snippets/issues/510
 This code implements a complete solution to deal with OSC data using ESP32s as access points or connected to networks. It also provides a webserver to change the boards mode (access point to STA and vice-versa) and many functions to handle it in an efficient way. 
 
 The code also provides a solution to hardreset the board when it has been badly configured for a wifi and it is not possible to interface anymore via network. Therefore, the pin D15 of your board has to be always pulled-up or it will continuously reset. 
-
-Schematic of the code:
-{{ :tamlab:projects:internal:taco:schem_code.jpg?400 |}}
 
 ```
 
