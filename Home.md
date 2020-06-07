@@ -1,6 +1,7 @@
 # Learn ESP32 Wiki
 
-Code by Enrique Tomás Enrique.Tomas@ufg.at
+Code mostly written by Enrique Tomás with additions from code snippets around the Internet.
+Enrique.Tomas@ufg.at
 2019-2020
 
 ## Resources 
@@ -92,13 +93,10 @@ GPIO 14, 16, 17, 18, 19, 21, 22, 23
 GPIO 13, 25, 26, 27, 32, 33
 
 
-
-
-
 ## Blinking LED + Serial 
  
 (Blue LED at GPIO2, red LED is POWER)
-<code>
+```
 int ledPin = 2;  //check the pinout of your board
 
 void setup()
@@ -115,7 +113,7 @@ void loop()
     digitalWrite(ledPin, LOW);
     delay(500);
 }
-</code>
+```
 
 
 ## analogWrite
