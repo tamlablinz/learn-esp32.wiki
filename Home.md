@@ -10,6 +10,15 @@ Enrique.Tomas@ufg.at
 
 - Arduino & ESP32:[[https://github.com/espressif/arduino-esp32 | https://github.com/espressif/arduino-esp32]] 
 
+## Installation on the Arduino Environment 
+ 
+Install the USB to Serial driver for your platform:
+[[https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers | https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers]]
+
+Instructions how to add ESP32 to the Arduino IDE Boards Manager: 
+https://randomnerdtutorials.com/installing-the-esp32-board-in-arduino-ide-windows-instructions/
+
+The ESP32 API for Arduino is in continuous development, with many many bugs which are being solved. Please check for updates at least every month! (Tools-Boards-Boards Managers...). 
 
 ## Boards 
 I have tested the following boards so far (May 2020):
@@ -45,16 +54,6 @@ led pin = 2;
 ## General Information on ESP32 and Arduino 
 
 Arduino Core for ESP32: [[https://github.com/espressif/arduino-esp32 | https://github.com/espressif/arduino-esp32]]
-
-## Installation 
- 
-Install the USB to Serial driver for your platform:
-[[https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers | https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers]]
-
-Instructions how to add ESP32 to the Arduino IDE Boards Manager: 
-[[https://github.com/espressif/arduino-esp32/blob/master/docs/arduino-ide/boards_manager.md | https://github.com/espressif/arduino-esp32/blob/master/docs/arduino-ide/boards_manager.md]]
-
-The ESP32 API for Arduino is in continuous development, with many many bugs which are being solved. Please check for updates at least every month! (Tools-Boards-Boards Managers...). 
  
 
 ## Known Issues & Problems 
