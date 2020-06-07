@@ -1,6 +1,7 @@
 # Learn ESP32 Wiki
 
-Code by Enrique Tomás
+Code by Enrique Tomás Enrique.Tomas@ufg.at
+2019-2020
 
 ## Resources 
 
@@ -10,7 +11,7 @@ Code by Enrique Tomás
 
 
 ## Boards 
-We have tested the following boards so far (May 2019):
+I have tested the following boards so far (May 2020):
 
 1) MH-ET LIVE ESP32 Development Board: [[http://mh.nodebb.com/topic/2/mh-et-live-esp32-devkit | http://mh.nodebb.com/topic/2/mh-et-live-esp32-devkit]] (38 pins!)
 
@@ -58,7 +59,7 @@ Instructions how to add ESP32 to the Arduino IDE Boards Manager:
 The ESP32 API for Arduino is in continuous development, with many many bugs which are being solved. Please check for updates at least every month! (Tools-Boards-Boards Managers...). 
  
 
-===== Known Issues & Problems =====
+## Known Issues & Problems 
  
 
 - ADC2 is used by the Wi-Fi driver. Therefore the application can only use ADC2 when the Wi-Fi driver has not started.
@@ -70,23 +71,23 @@ The ESP32 API for Arduino is in continuous development, with many many bugs whic
 - Not all dev modules have a built-in led!
 
 
-===== Pins & internal Pullup =====
+## Pins & internal Pullup 
 
 ESP32 Wroom32 DevKit has total 25 GPIOs out of that few pins are Input only Pins (so NO digitalWrite on them). Also not all pins have input pullup, you need external pullup on these pins when using as input pullup.
 
 
 
-== Input Only Pins: ==
+### Input Only Pins: 
 
 GPIO 34, 35, 36, 39
 
 
-== Pins with internal pull up INPUT_PULLUP: ==
+### Pins with internal pull up INPUT_PULLUP: ==
 
 GPIO 14, 16, 17, 18, 19, 21, 22, 23
 
 
-== Pins without internal pull up: ==
+### Pins without internal pull up: ==
 
 GPIO 13, 25, 26, 27, 32, 33
 
@@ -94,7 +95,7 @@ GPIO 13, 25, 26, 27, 32, 33
 
 
 
-===== Blinking LED + Serial =====
+## Blinking LED + Serial 
  
 (Blue LED at GPIO2, red LED is POWER)
 <code>
@@ -117,7 +118,7 @@ void loop()
 </code>
 
 
-===== analogWrite  =====
+## analogWrite
 
 analogWrite (from Arduino IDE) does not work on ESP32. You have to use a set of 'ledc' commands instead, e.g.:
 <code>
@@ -166,7 +167,7 @@ void loop() {
 
 
 
-====== Touch Test Example ======
+## Touch Test Example 
 Touch Sensor Design with ESP32: [[https://github.com/espressif/esp-iot-solution/blob/master/documents/touch_pad_solution/touch_sensor_design_en.md | https://github.com/espressif/esp-iot-solution/blob/master/documents/touch_pad_solution/touch_sensor_design_en.md]]
 <code>
 // ESP32 Touch Test
@@ -186,7 +187,7 @@ void loop()
 }
 </code>
 
-====== Analog Read Example, range 0-4095 ======
+## Analog Read Example, range 0-4095 
 
 <code>
 // ESP32 analog read
@@ -208,7 +209,7 @@ void loop()
 
 </code>
 
-====== IOT example: Web Server where you can switch on/off the onboard LED ======
+## IOT example: Web Server where you can switch on/off the onboard LED 
 
 <code>
 /*
@@ -322,7 +323,7 @@ void loop(){
 }
 </code>
 
-====== Test UDP Packages Send ======
+## Test UDP Packages Send
 
 <code>
 #include <WiFi.h>
@@ -383,7 +384,7 @@ void loop(){
 }
 </code>
 
-====== Example Simple OSC Sensor Data ======
+## Example Simple OSC Sensor Data
 
 You also need an {{ :tamlab:projects:internal:taco:osc.zip | alternative OSC Arduino Library}} for ESP32 it is a slightly modified version of the [[https://github.com/CNMAT/OSC | official version]]. The official version does not work. (Nov 2018)
 <code>
@@ -478,8 +479,7 @@ void WiFiEvent(WiFiEvent_t event){
 }
 </code>
 
-
-====== MIDI OVER BLE (IN PROGRESS) ======
+## MIDI OVER BLE (IN PROGRESS)
 
 https://github.com/neilbags/arduino-esp32-BLE-MIDI
 
@@ -487,7 +487,7 @@ https://github.com/nkolban/esp32-snippets/issues/510
 
 
 
-====== GENERIC OSC WIFI SOLUTION (ACCESS POINT AND STA) ======
+## GENERIC OSC WIFI SOLUTION (ACCESS POINT AND STA)
 
 This code implements a complete solution to deal with OSC data using ESP32s as access points or connected to networks. It also provides a webserver to change the boards mode (access point to STA and vice-versa) and many functions to handle it in an efficient way. 
 
@@ -1350,8 +1350,7 @@ String IpAddress2String(const IPAddress& ipAddress){
 </code>
 
 
-
-====== WIFI MIDI ======
+## WIFI MIDI
 
 You can send MIDI over an rtp connection. This is the mecanism used at AppleMIDI. 
 
@@ -1507,11 +1506,15 @@ void OnAppleMidiNoteOff(byte channel, byte note, byte velocity) {
 
 
 
-====== USB MIDI ======
-ESP32 seems to not have this possibility: 
+## USB MIDI
+ESP32 seems (in general) to not have this possibility:
 https://github.com/cnlohr/espusb/issues/45
 
-====== SOUND SYNTHESIS ======
+Only the ESP32-S2 model allows usb hosting. 
+
+However you can always use an external USB host: https://create.arduino.cc/projecthub/139994/plug-any-usb-device-on-an-esp8266-e0ca8a
+
+## SOUND SYNTHESIS
 
 1) Alternative 1: create your signal and play it through the DAC (8 bits!!), and amplifying it:
 
@@ -1617,13 +1620,12 @@ and the sound data (soundsample.h you need to include):
 {{ :tamlab:projects:internal:taco:soundsample.zip |}}
 
 
-
-====== WIFI Multicast ======
+## WIFI Multicast 
 Multicast over wifi has been used to low levels of success, usually to a point of being so negative that multicast over wifi is not allowed. Multicast over wifi experiences high packet error rates, no acknowledgements, and low data rate. This draft reviews these problems found with multicast over wifi.
 
 Multicast Wifi Problem Statement: [[https://tools.ietf.org/id/draft-mcbride-mboned-wifi-mcast-problem-statement-01.html| https://tools.ietf.org/id/draft-mcbride-mboned-wifi-mcast-problem-statement-01.html]] 
 
-====== mDNS for discovering connected devices ======
+## mDNS for discovering connected devices
 It is possible to create a responder and query.
 
 This is an example of announcing and finding services:
@@ -1701,7 +1703,7 @@ void browseService(const char * service, const char * proto){
 </code>
 
 
-====== OTA (On-the-Air) Updater of Arduino firmware ======
+## OTA (On-the-Air) Updater of Arduino firmware 
 For projects where users (or clients) need to update the project firmware themselves without being in the lab and without any serial connection (oh yeah!).
 
 This is an example...
