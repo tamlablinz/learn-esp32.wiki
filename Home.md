@@ -1,12 +1,15 @@
-====== ESP32 ======
-====== Resources ======
+# Learn ESP32 Wiki
+
+Code by Enrique Tomás
+
+## Resources 
 
 - Espressif ESP32: [[https://www.espressif.com/en/products/hardware/esp32/overview | https://www.espressif.com/en/products/hardware/esp32/overview]]
 
 - Arduino & ESP32:[[https://github.com/espressif/arduino-esp32 | https://github.com/espressif/arduino-esp32]] 
 
 
-====== Boards ======
+## Boards 
 We have tested the following boards so far (May 2019):
 
 1) MH-ET LIVE ESP32 Development Board: [[http://mh.nodebb.com/topic/2/mh-et-live-esp32-devkit | http://mh.nodebb.com/topic/2/mh-et-live-esp32-devkit]] (38 pins!)
@@ -39,11 +42,12 @@ Use the following figure to access the pins. For example, A0 is pin 33, so to re
 led pin = 2;
 
 {{ :tamlab:projects:internal:taco:d1-mini-pinout.jpg?400 |}}
-===== General Information on ESP32 and Arduino =====
+
+## General Information on ESP32 and Arduino 
 
 Arduino Core for ESP32: [[https://github.com/espressif/arduino-esp32 | https://github.com/espressif/arduino-esp32]]
 
-===== Installation =====
+## Installation 
  
 Install the USB to Serial driver for your platform:
 [[https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers | https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers]]
