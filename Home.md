@@ -95,7 +95,7 @@ GPIO 13, 25, 26, 27, 32, 33
 
 ## Blinking LED + Serial 
  
-(Blue LED at GPIO2, red LED is POWER)
+(In my board, blue LED at GPIO2, red LED is POWER)
 ```
 int ledPin = 2;  //check the pinout of your board
 
@@ -119,7 +119,7 @@ void loop()
 ## analogWrite
 
 analogWrite (from Arduino IDE) does not work on ESP32. You have to use a set of 'ledc' commands instead, e.g.:
-<code>
+```
 int ledPin = 2;  // pin for PWM signals, e.g. led, motors, etc.
 
 // Initialize channels
@@ -129,7 +129,7 @@ ledcAttachPin(ledPin, 0); // assign Pin to channels: channel 0
 ledcSetup(0, 30000, 8); // 30 kHz PWM, 8-bit resolution
 ledcWrite(0, 254);  // duty cycle
 
-</code>
+```
 
 
 more info/ tutorial on ESP32 PWM here: {{https://circuits4you.com/2018/12/31/esp32-pwm-example/ | https://circuits4you.com/2018/12/31/esp32-pwm-example/}} 
@@ -141,7 +141,7 @@ also there is a library, that uses ledc commands to emulate analogWrite for ESP3
 
 Example:
 
-<code>
+```
 #include <Arduino.h>
 #include <analogWrite.h>
 
@@ -161,13 +161,13 @@ void loop() {
   
   delay(10);
 }
-</code>
+```
 
 
 
 ## Touch Test Example 
 Touch Sensor Design with ESP32: [[https://github.com/espressif/esp-iot-solution/blob/master/documents/touch_pad_solution/touch_sensor_design_en.md | https://github.com/espressif/esp-iot-solution/blob/master/documents/touch_pad_solution/touch_sensor_design_en.md]]
-<code>
+```
 // ESP32 Touch Test
 // Just test touch pin - Touch3 is T3 which is on GPIO 15.
 
@@ -183,11 +183,11 @@ void loop()
   Serial.println(touchRead(T3));  // get value using T3
   delay(100);
 }
-</code>
+```
 
 ## Analog Read Example, range 0-4095 
 
-<code>
+```
 // ESP32 analog read
 // read pin is ADC2_3 which is on GPIO 15.
 
@@ -205,11 +205,11 @@ void loop()
   delay(100);
 }
 
-</code>
+```
 
 ## IOT example: Web Server where you can switch on/off the onboard LED 
 
-<code>
+```
 /*
  WiFi Web Server LED Blink
 
@@ -319,11 +319,11 @@ void loop(){
     Serial.println("Client Disconnected.");
   }
 }
-</code>
+```
 
 ## Test UDP Packages Send
 
-<code>
+```
 #include <WiFi.h>
 #include <WiFiUdp.h>
 
@@ -380,12 +380,12 @@ void loop(){
   //Wait for 1 second
   delay(1000);
 }
-</code>
+```
 
 ## Example Simple OSC Sensor Data
 
 You also need an {{ :tamlab:projects:internal:taco:osc.zip | alternative OSC Arduino Library}} for ESP32 it is a slightly modified version of the [[https://github.com/CNMAT/OSC | official version]]. The official version does not work. (Nov 2018)
-<code>
+```
 #include <WiFi.h>
 #include <WiFiUdp.h>
 #include <OSCMessage.h>
@@ -475,7 +475,7 @@ void WiFiEvent(WiFiEvent_t event){
           break;
     }
 }
-</code>
+```
 
 ## MIDI OVER BLE (IN PROGRESS)
 
@@ -494,7 +494,7 @@ The code also provides a solution to hardreset the board when it has been badly 
 Schematic of the code:
 {{ :tamlab:projects:internal:taco:schem_code.jpg?400 |}}
 
-<code>
+```
 
 /////////////////////////////////////////////////////////////////////////
 /// ESP32 Tangible Core  . OSC Client Generic Solution                 //
@@ -1345,7 +1345,7 @@ String IpAddress2String(const IPAddress& ipAddress){
 }
 
 
-</code>
+```
 
 
 ## WIFI MIDI
@@ -1366,7 +1366,7 @@ Use:
 This is an example of how it worked for me:
 {{:tamlab:projects:internal:taco:screenshot_2018-12-19_at_11.51.03.png?400|}}
 
-<code>
+```
 // These need to be included when using standard Ethernet
 #include <WiFi.h>
 #include <WiFiClient.h>
@@ -1500,7 +1500,7 @@ void OnAppleMidiNoteOff(byte channel, byte note, byte velocity) {
   Serial.print(velocity);
   Serial.println();
 }
-</code>
+```
 
 
 
@@ -1526,7 +1526,7 @@ Examples and resources: https://www.xtronical.com/testing-the-dacaudio-hardware/
 
 For example, a triangular wave form:
 
-<code>
+```
 void setup()
 {
 }
@@ -1538,7 +1538,7 @@ void loop()
   for(int i=254;i>0;i--)
     dacWrite(25,i);
 }
-</code>
+```
 
 2) Alternative 2: with a I2S audio interface. ESP32 has two I2S peripherals. They can be configured to input and output sample data. They also supports DMA to stream sample data without needing CPU operations. I2S output can also be routed directly to the Digital to Analog Converter output (GPIO25 and GPIO26) without needing external I2S codec.
 
@@ -1546,7 +1546,7 @@ In this case I used a PCM5102 I2S audio codec, with BCK pin = 26, LRCK pin = 25,
 
 {{ :tamlab:projects:internal:taco:i2s_foto.jpg?400 |}}
 
-<code>
+```
 #include "driver/i2s.h"
 #include "freertos/queue.h"
 #include <pgmspace.h>
@@ -1612,7 +1612,7 @@ void loop() {
 
 
 }
-</code>
+```
 
 and the sound data (soundsample.h you need to include): 
 {{ :tamlab:projects:internal:taco:soundsample.zip |}}
@@ -1628,7 +1628,7 @@ It is possible to create a responder and query.
 
 This is an example of announcing and finding services:
 
-<code>
+```
 #include <WiFi.h>
 #include <ESPmDNS.h>
 
@@ -1698,7 +1698,7 @@ void browseService(const char * service, const char * proto){
     }
     Serial.println();
 }
-</code>
+```
 
 
 ## OTA (On-the-Air) Updater of Arduino firmware 
@@ -1719,7 +1719,7 @@ This is an example...
 5) The progress bar will show the flashing process. Finally the esp32 will restart automatically with the new firmware 
 
 
-<code>
+```
 #include <WiFi.h>
 #include <WiFiClient.h>
 #include <WebServer.h>
@@ -1888,5 +1888,5 @@ void loop(void) {
  digitalWrite(led,  ledState);
  }
 }
-</code>
+```
 
