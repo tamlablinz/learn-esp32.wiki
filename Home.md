@@ -4,6 +4,12 @@ Code mostly written by Enrique Tomás with additions from code snippets around t
 Enrique.Tomas@ufg.at
 2019-2020
 
+We will program the ESP32:
+
+![alt text](https://hackster.imgix.net/uploads/attachments/503278/esp-wroom-32_VBjXREd7Ic.jpg?auto=compress%2Cformat&w=1280&h=960&fit=max)
+
+using developer boards and the Arduino Environment. 
+
 ## Resources 
 
 - Espressif ESP32: [[https://www.espressif.com/en/products/hardware/esp32/overview | https://www.espressif.com/en/products/hardware/esp32/overview]]
