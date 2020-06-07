@@ -381,7 +381,10 @@ void loop(){
 
 ## Example Simple OSC Sensor Data
 
-You also need an {{ :tamlab:projects:internal:taco:osc.zip | alternative OSC Arduino Library}} for ESP32 it is a slightly modified version of the [[https://github.com/CNMAT/OSC | official version]]. The official version does not work. (Nov 2018)
+For running this code you also need to install the OSC library in Arduino. 
+
+How? Menu Sketch -> Include Library -> Manage Libraries -> search OSC -> find OSC by Adrian Freed (only this one) and Install  
+
 ```
 #include <WiFi.h>
 #include <WiFiUdp.h>
