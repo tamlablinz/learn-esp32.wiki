@@ -33,7 +33,7 @@ A0 is pin 33, so to read AO use analogRead(33); (if analogRead(A0) is not recogn
 {{ :tamlab:projects:internal:taco:esp32_doit_devkit_v1_pinout.png?400 |}}
 
 
-3) ESP32 WROOM ([[https://tamcloud.ufg.at/wiki/doku.php?id=tamlab:projects:internal:taco:esp32-wroom | we have a separate page for it]])
+3) ESP32 WROOM: we have a separate page for it: https://github.com/ultranoise/learn-esp32/wiki/esp32-learn-WROOM-examples
 
 4) ESP32 Dev MODULE (Arduino Board name) (38 pins!!)
 {{ :tamlab:projects:internal:taco:esp32-dev-module-pinout.png?500 |}}
