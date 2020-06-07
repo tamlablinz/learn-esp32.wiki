@@ -17,7 +17,8 @@ When using the ESP32 with the Arduino IDE, you should use the ESP32 I2C default 
 
 Example of complete code for WROOM with Wifi, OSC, I2C and webserver from the embodied gestures project (pins can be differently labeled to other kits!):
 
-´´´
+```
+
 #include <WiFi.h>
 #include <WiFiUdp.h>
 #include <OSCMessage.h>
@@ -300,5 +301,5 @@ void wifiserver(){
     Serial.println("Client Disconnected.");
   }
 }
- 
-´´´
+
+```
