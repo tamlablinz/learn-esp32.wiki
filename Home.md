@@ -384,7 +384,125 @@ void loop(){
 }
 ```
 
-## Example Simple OSC Sensor Data
+## Example Simple OSC Sensor Data with ESP32 as Access Point
+For running this code you also need to install the OSC library in Arduino. 
+
+How? Menu Sketch -> Include Library -> Manage Libraries -> search OSC -> find OSC by Adrian Freed (only this one) and Install  
+
+```
+#include <WiFi.h>
+#include <WiFiUdp.h>
+#include <OSCMessage.h>
+#include <WiFiAP.h>
+
+
+//IP address to send UDP data to:
+// either use the ip address of the server or 
+// a network broadcast address
+IPAddress udpAddress(192, 168, 0, 2);  //just a dummy, it can be configured via browser
+int udpPort = 44444;                   //just a dummy, it can be configured via browser
+
+// Your name for access point.
+const char *APssid = "Martin";
+
+
+//The udp library class
+WiFiUDP udp;
+
+int touchValue = 0;
+
+boolean connected = false;     //wifi connection
+bool accesspoint = true;       //acccess point mode
+boolean APconnected = false;   //access point connected
+bool registered = false;       //wifi handler registration
+
+
+// Set your Static IP address (dummy values initialization)
+IPAddress staIP(192,168,0,129);         //Board static IP
+IPAddress staGateway(192,168,0,1);      //Gateway IP
+IPAddress staSubnet(255,255,255,0);     //Subnet range
+IPAddress primaryDNS(192, 168, 0, 1);   //optional
+IPAddress secondaryDNS(8, 8, 4, 4);     //optional
+
+
+void setup(){
+  // Initilize hardware serial:
+  Serial.begin(115200);
+
+  Serial.println();
+  Serial.println("Configuring access point...");
+
+  //register event handler
+  if(!registered){
+    registered = true;
+    WiFi.onEvent(WiFiEvent);
+  }
+
+ //Create Access Point
+    WiFi.mode(WIFI_AP);
+    WiFi.softAP(APssid);
+    Serial.println("Wait 100 ms for AP_START...");
+    delay(100);
+
+    Serial.println("Set softAPConfig");
+    IPAddress Ip(192, 168, 0, 1);       //We fix an IP easy to recover without serial monitor
+    IPAddress NMask(255, 255, 255, 0);
+    WiFi.softAPConfig(Ip, Ip, NMask);
+  
+    IPAddress myIP1 = WiFi.softAPIP();
+    Serial.print("Access Point Created!!");
+    Serial.print("IP address: ");
+    Serial.println(myIP1);
+    APconnected = true;
+    connected = true;
+}
+
+void loop(){
+  //only send data when connected
+  if(connected){
+    //Send a packet
+    
+    touchValue = touchRead(T3);  //GPIO 15
+    Serial.print("touch: ");
+    Serial.print(touchValue);
+    Serial.println("");
+  
+    OSCMessage msg("/esp");
+    msg.add((unsigned int) millis());
+    msg.add((float) touchValue);
+    
+    udp.beginPacket(udpAddress, udpPort);
+    msg.send(udp);
+    udp.endPacket();
+    msg.empty();
+  }
+  //Wait for 25ms
+  delay(25);
+}
+
+
+
+//wifi event handler
+void WiFiEvent(WiFiEvent_t event){
+    switch(event) {
+      case SYSTEM_EVENT_STA_GOT_IP:
+          //When connected set 
+          Serial.print("WiFi connected! IP address: ");
+          Serial.println(WiFi.localIP());  
+          //initializes the UDP state
+          //This initializes the transfer buffer
+          udp.begin(WiFi.localIP(),udpPort);
+          connected = true;
+          break;
+      case SYSTEM_EVENT_STA_DISCONNECTED:
+          Serial.println("WiFi lost connection");
+          connected = false;
+          break;
+    }
+}
+```
+
+## Example Simple OSC Sensor Data with ESP32 connecting to router (STA Mode)
 
 For running this code you also need to install the OSC library in Arduino. 
 
