@@ -26,7 +26,7 @@ https://randomnerdtutorials.com/installing-the-esp32-board-in-arduino-ide-window
 
 The ESP32 API for Arduino is in continuous development, with many many bugs which are being solved. Please check for updates at least every month! (Tools-Boards-Boards Managers...). 
 
-**Installing in Mac Big Sur (15/12/2020)**
+### **Installing in Mac Big Sur (15/12/2020)**
 It seems Big Sur python is a bit buggy and does not allow compiling for esp32. A typical error is 
 
 > ValueError: dlsym(RTLD_DEFAULT, kIOMasterPortDefault): symbol not foundFailed to execute script esptool
