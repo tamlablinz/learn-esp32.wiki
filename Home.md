@@ -26,6 +26,38 @@ https://randomnerdtutorials.com/installing-the-esp32-board-in-arduino-ide-window
 
 The ESP32 API for Arduino is in continuous development, with many many bugs which are being solved. Please check for updates at least every month! (Tools-Boards-Boards Managers...). 
 
+**Installing in Mac Big Sur (15/12/2020)**
+It seems Big Sur python is a bit buggy and does not allow compiling for esp32. A typical error is 
+
+> ValueError: dlsym(RTLD_DEFAULT, kIOMasterPortDefault): symbol not foundFailed to execute script esptool
+
+due to esptool. 
+
+Solution (tested 15/12/2020):
+1.  Use esptool.py instead of esptool. For that (following this discussion https://github.com/espressif/arduino-esp32/issues/4408): 
+
+* Click Arduino Menu => Preferences
+* Find [ArduinoLibraryPath]/preferences.txt at the bottom left of Preferences' Settings Tab, Click to Open
+ArduinoLibrary Folder.
+* Find & Open packages/esp32/hardware/esp32/1.x.x Folder and open platform.txt
+* At the line no 7. replace binary tools.esptool_py.cmd=esptool with tools.esptool_py.cmd=esptool.py and save.
+* Open packages/esp32/hardware/esp32/1.x.x/tools folder.
+* Copy esptool.py and paste to ArduinoLibraryFolder/packages/esp32/tools/esptool_py/2.x.x
+* Quit Arduino IDE and open again. 
+
+2. Change the permission of esptool.py
+
+> chmod +x /Users/XXXXX/Library/Arduino15/packages/esp32/tools/esptool_py/2.6.1/esptool.py
+
+
+If you get an error with pyserial after compiling, typically:
+
+> Traceback (most recent call last): File "/Users/xxxxxxx/Library/Arduino15/packages/esp32/tools/esptool_py/2.6.1/esptool.py", line 37, in <module> import serial ImportError: No module named serial
+
+You need to install pyserial. For that:
+* Install pip if you do not have it already: https://ahmadawais.com/install-pip-macos-os-x-python/
+* Install pyserial with pip: python -m pip install pyserial
+
 ## Boards 
 I have tested the following boards so far (May 2020):
 
