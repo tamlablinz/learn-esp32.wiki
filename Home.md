@@ -1,6 +1,6 @@
 # Learn how to code with ESP32 
 
-Code mostly written by Enrique Tomás with additions from code snippets around the Internet.
+Code and text written by Enrique Tomás based on code snippets around the Internet.
 Enrique.Tomas@ufg.at
 2019-2020
 
