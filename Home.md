@@ -44,13 +44,13 @@ Solution (tested 15/12/2020):
 1.  Use esptool.py instead of esptool. For that make the following (source https://github.com/espressif/arduino-esp32/issues/4408): 
 
 * Click Arduino Menu => Preferences
-* Find [ArduinoLibraryPath]/preferences.txt at the bottom left of Preferences' Settings Tab, Click to Open
-ArduinoLibrary Folder.
-* Find & Open packages/esp32/hardware/esp32/1.x.x Folder and open platform.txt
-* At the line no 7. replace binary tools.esptool_py.cmd=esptool with tools.esptool_py.cmd=esptool.py and save.
-* Open packages/esp32/hardware/esp32/1.x.x/tools folder.
-* Copy esptool.py and paste to ArduinoLibraryFolder/packages/esp32/tools/esptool_py/2.x.x
-* Quit Arduino IDE and open again. 
+* Find the field [ArduinoLibraryPath]/preferences.txt at the bottom left of Preferences' Settings Tab. Click to Open
+ArduinoLibrary folder on Finder.
+* Find & Open the folder _packages/esp32/hardware/esp32/1.x.x_  and open _platform.txt_
+* At the line no 7. replace the text _binary tools.esptool_py.cmd=esptool_ with _tools.esptool_py.cmd=esptool.py_ and save.
+* Open the folder _packages/esp32/hardware/esp32/1.x.x/tools_ .
+* Copy _esptool.py_ and paste it to _ArduinoLibraryFolder/packages/esp32/tools/esptool_py/2.x.x_
+* Quit Arduino IDE and open it again. 
 
 2. Change the permission of esptool.py
 
