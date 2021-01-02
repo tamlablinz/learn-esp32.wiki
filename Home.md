@@ -41,7 +41,7 @@ Now try to upload it pressing on the "upload" button in Arduino.
 
 If you try to upload a new sketch to your ESP32 and you get this error message “A fatal error occurred: Failed to connect to ESP32: Timed out… Connecting…“. It means that your ESP32 is not in flashing/uploading mode.
 
-Having the right board name and COM por selected, follow these steps:
+Having the right board name and port selected, follow these steps:
 
     * Hold-down the “BOOT” button in your ESP32 board
 
