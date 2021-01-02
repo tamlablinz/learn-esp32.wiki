@@ -35,7 +35,7 @@ Try to upload a new Arduino code to the board. Open the example Blink from File 
 
 *  Select your Board in Tools > Board menu (in my case it’s the DOIT ESP32 DEVKIT V1)
 
-*  Select the Port in Tools > Port (if you don’t see the esp32 Port in your Arduino IDE, you need to install the )
+*  Select the Port in Tools > Port (if you don’t see the esp32 Port in your Arduino IDE, you need to install the serial drivers: https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers
 
 Now try to upload it pressing on the "upload" button in Arduino. 
 
