@@ -41,7 +41,7 @@ A typical error in Arduino when trying to upload is
 due to esptool. 
 
 Solution (tested 15/12/2020):
-1.  Use esptool.py instead of esptool. For that (following this discussion https://github.com/espressif/arduino-esp32/issues/4408): 
+1.  Use esptool.py instead of esptool. For that make the following (source https://github.com/espressif/arduino-esp32/issues/4408): 
 
 * Click Arduino Menu => Preferences
 * Find [ArduinoLibraryPath]/preferences.txt at the bottom left of Preferences' Settings Tab, Click to Open
