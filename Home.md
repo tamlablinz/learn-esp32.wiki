@@ -31,7 +31,7 @@ On Windows you should install the USB to Serial driver for your platform:
 
 ## Test
 
-Try to upload a new Arduino code to the board. Open the example Blink from the examples folder. Go to the menu tools and:
+Try to upload a new Arduino code to the board. Open the example Blink from File > Examples > 0.1Basics. Configure Arduino for your board:
 
 *  Select your Board in Tools > Board menu (in my case it’s the DOIT ESP32 DEVKIT V1)
 
