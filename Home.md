@@ -16,12 +16,12 @@ using developer boards and the Arduino Environment.
 
 - Arduino & ESP32:[[https://github.com/espressif/arduino-esp32 | https://github.com/espressif/arduino-esp32]] 
 
-## Installation on the Arduino Environment 
+## Installation
 
 First of all install the arduino environment for programming the board:
 https://www.arduino.cc/en/software
 
-Then follow these instructions on how to add ESP32 to the Arduino IDE Boards Manager: 
+Then follow these instructions on how to add the ESP32 to the Arduino IDE Boards Manager: 
 https://randomnerdtutorials.com/installing-the-esp32-board-in-arduino-ide-windows-instructions/
 
 The ESP32 API for Arduino is in continuous development, with many many bugs which are being solved. Please check for updates at least every month! (Tools-Boards-Boards Managers...). 
