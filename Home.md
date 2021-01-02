@@ -24,6 +24,8 @@ https://www.arduino.cc/en/software
 Then follow these instructions on how to setup the Arduino environment for ESP32 boards: 
 https://randomnerdtutorials.com/installing-the-esp32-board-in-arduino-ide-windows-instructions/
 
+The previous tutorial includes information for testing the board: how to be sure that everything works. Please follow that tutorial until the end.
+
 The ESP32 API for Arduino is in continuous development, with many many bugs which are being solved. Please check for updates at least every month! (Tools-Boards-Boards Managers...). 
  
 On Windows you should install the USB to Serial driver for your platform:
