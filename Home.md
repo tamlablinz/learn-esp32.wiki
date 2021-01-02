@@ -32,7 +32,9 @@ On Windows you should install the USB to Serial driver for your platform:
 
 
 ## **Installing in Mac Big Sur MacOS (15/12/2020)**
-Python on Big Sur MacOS is still a bit buggy and does not allow compiling for esp32. A typical error in Arduino when trying to upload is 
+Esptool on Big Sur MacOS is still a bit buggy and does not directly work after a typical installation. For this reason a few extra steps are required to make Arduino program esp32 boards. 
+
+A typical error in Arduino when trying to upload is 
 
 > ValueError: dlsym(RTLD_DEFAULT, kIOMasterPortDefault): symbol not foundFailed to execute script esptool
 
