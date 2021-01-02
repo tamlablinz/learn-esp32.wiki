@@ -1,4 +1,4 @@
-# Learn ESP32 Wiki
+# Learn how to code with ESP32 
 
 Code mostly written by Enrique Tomás with additions from code snippets around the Internet.
 Enrique.Tomas@ufg.at
@@ -10,23 +10,28 @@ We will program the ESP32:
 
 using developer boards and the Arduino Environment. 
 
-## Resources 
+## Technical Documentation (expert) 
 
 - Espressif ESP32: [[https://www.espressif.com/en/products/hardware/esp32/overview | https://www.espressif.com/en/products/hardware/esp32/overview]]
 
 - Arduino & ESP32:[[https://github.com/espressif/arduino-esp32 | https://github.com/espressif/arduino-esp32]] 
 
 ## Installation on the Arduino Environment 
- 
-Install the USB to Serial driver for your platform:
-[[https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers | https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers]]
 
-Instructions how to add ESP32 to the Arduino IDE Boards Manager: 
+First of all install the arduino environment for programming the board:
+https://www.arduino.cc/en/software
+
+Then follow these instructions on how to add ESP32 to the Arduino IDE Boards Manager: 
 https://randomnerdtutorials.com/installing-the-esp32-board-in-arduino-ide-windows-instructions/
 
 The ESP32 API for Arduino is in continuous development, with many many bugs which are being solved. Please check for updates at least every month! (Tools-Boards-Boards Managers...). 
+ 
+On Windows you should install the USB to Serial driver for your platform:
+[[https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers | https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers]]
 
-### **Installing in Mac Big Sur (15/12/2020)**
+
+
+## **Installing in Mac Big Sur (15/12/2020)**
 It seems Big Sur python is a bit buggy and does not allow compiling for esp32. A typical error is 
 
 > ValueError: dlsym(RTLD_DEFAULT, kIOMasterPortDefault): symbol not foundFailed to execute script esptool
