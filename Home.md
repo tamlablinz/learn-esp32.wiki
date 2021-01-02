@@ -52,7 +52,7 @@ ArduinoLibrary folder on Finder.
 * Copy _esptool.py_ and paste it to _ArduinoLibraryFolder/packages/esp32/tools/esptool_py/2.x.x_
 * Quit Arduino IDE and open it again. 
 
-2. Change the permission of esptool.py
+2. Change the permission of esptool.py. Open Terminal and type:
 
 > chmod +x /Users/XXXXX/Library/Arduino15/packages/esp32/tools/esptool_py/2.6.1/esptool.py
 
