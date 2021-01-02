@@ -29,7 +29,27 @@ The ESP32 API for Arduino is in continuous development, with many many bugs whic
 On Windows you should install the USB to Serial driver for your platform:
 [[https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers | https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers]]
 
+## Test
 
+Try to upload a new Arduino code to the board. Open the example Blink from the examples folder. Go to the menu tools and:
+
+*  Select your Board in Tools > Board menu (in my case it’s the DOIT ESP32 DEVKIT V1)
+
+*  Select the Port in Tools > Port (if you don’t see the COM Port in your Arduino IDE, you need to install the CP210x USB to UART Bridge VCP Drivers)
+
+Now try to upload it pressing on the "upload" button in Arduino. 
+
+If you try to upload a new sketch to your ESP32 and you get this error message “A fatal error occurred: Failed to connect to ESP32: Timed out… Connecting…“. It means that your ESP32 is not in flashing/uploading mode.
+
+Having the right board name and COM por selected, follow these steps:
+
+    * Hold-down the “BOOT” button in your ESP32 board
+
+    * Press the “Upload” button in the Arduino IDE to upload your sketch:
+
+    * After you see the  “Connecting….” message in your Arduino IDE, release the finger from the “BOOT” button
+
+    * After that, you should see the “Done uploading” message
 
 ## **Installing in Mac Big Sur MacOS (15/12/2020)**
 Esptool on Big Sur MacOS is still a bit buggy and does not directly work after a typical installation. For this reason a few extra steps are required to make Arduino program esp32 boards. 
