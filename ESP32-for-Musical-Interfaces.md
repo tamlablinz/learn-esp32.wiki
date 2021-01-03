@@ -1,4 +1,4 @@
-# Learn how to code with ESP32 
+# Learn how to create musical interfaces with ESP32 
 
 Code and text written by Enrique Tomás based on code snippets around the Internet.
 Enrique.Tomas@ufg.at
@@ -663,10 +663,35 @@ void WiFiEvent(WiFiEvent_t event){
 
 ## MIDI OVER BLE (IN PROGRESS)
 
-https://github.com/neilbags/arduino-esp32-BLE-MIDI
+Quite easy using ESP32-BLE-MIDI library available at the libraries manager:
+https://github.com/max22-/ESP32-BLE-MIDI  (install it)
 
-https://github.com/nkolban/esp32-snippets/issues/510
+It includes two possible connection modes: client or host. 
 
+I have tested it in MacOSC and it works flawlessly. First configure the midi device at "Audio & Midi Setup" > click on the Bluetooth icon on the upper bar > connect to the esp32 midi device. It will directly appear as another midi device in your system. Go to the same place to disconnect or every time you need to connect. 
+
+```
+#include <Arduino.h>
+#include <BLEMidi.h>
+
+void setup() {
+  Serial.begin(115200);
+  Serial.println("Initializing bluetooth");
+  BLEMidiServer.begin("Kike MIDI device");
+  Serial.println("Waiting for connections...");
+  //BLEMidiServer.enableDebugging();  // Uncomment if you want to see some debugging output from the library (not much for the server class...)
+}
+
+void loop() {
+  if(BLEMidiServer.isConnected()) {             // If we've got a connection, we send an A4 during one second, at full velocity (127)
+      BLEMidiServer.noteOn(0, 69, 127);
+      delay(1000);
+      BLEMidiServer.noteOff(0, 69, 127);        // Then we make a delay of one second before returning to the beginning of the loop
+      delay(1000);
+  }
+  delay(1);   // we feed the ESP32 watchdog when there is no connection
+}
+```
 
 
 ## GENERIC OSC WIFI SOLUTION (ACCESS POINT AND STA)
