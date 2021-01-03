@@ -179,55 +179,6 @@ void loop()
 ```
 
 
-## analogWrite
-
-analogWrite (from Arduino IDE) does not work on ESP32. You have to use a set of 'ledc' commands instead, e.g.:
-```
-int ledPin = 2;  // pin for PWM signals, e.g. led, motors, etc.
-
-// Initialize channels
-// channels 0-15, resolution 1-16 bits, freq limits depend on resolution
-// ledcSetup(uint8_t channel, uint32_t freq, uint8_t resolution_bits);
-ledcAttachPin(ledPin, 0); // assign Pin to channels: channel 0
-ledcSetup(0, 30000, 8); // 30 kHz PWM, 8-bit resolution
-ledcWrite(0, 254);  // duty cycle
-
-```
-
-
-more info/ tutorial on ESP32 PWM here: {{https://circuits4you.com/2018/12/31/esp32-pwm-example/ | https://circuits4you.com/2018/12/31/esp32-pwm-example/}} 
-
-
-also there is a library, that uses ledc commands to emulate analogWrite for ESP32:
-
-{{https://github.com/ERROPiX/ESP32_AnalogWrite | https://github.com/ERROPiX/ESP32_AnalogWrite}}
-
-Example:
-
-```
-#include <Arduino.h>
-#include <analogWrite.h>
-
-int step = 1;
-int brightness = 0;
-
-void setup() {
-}
-
-void loop() {
-  brightness += brightStep;
-  analogWrite(LED_BUILTIN, brightness);
-
-  if ( brightness == 0 || brightness == 255 ) {
-    brightStep = -brightStep;
-  }
-  
-  delay(10);
-}
-```
-
-
-
 ## Touch Test Example 
 Touch Sensor Design with ESP32: [[https://github.com/espressif/esp-iot-solution/blob/master/documents/touch_pad_solution/touch_sensor_design_en.md | https://github.com/espressif/esp-iot-solution/blob/master/documents/touch_pad_solution/touch_sensor_design_en.md]]
 ```
@@ -2087,4 +2038,52 @@ void loop(void) {
  }
 }
 ```
+
+## analogWrite
+
+analogWrite (from Arduino IDE) does not work on ESP32. You have to use a set of 'ledc' commands instead, e.g.:
+```
+int ledPin = 2;  // pin for PWM signals, e.g. led, motors, etc.
+
+// Initialize channels
+// channels 0-15, resolution 1-16 bits, freq limits depend on resolution
+// ledcSetup(uint8_t channel, uint32_t freq, uint8_t resolution_bits);
+ledcAttachPin(ledPin, 0); // assign Pin to channels: channel 0
+ledcSetup(0, 30000, 8); // 30 kHz PWM, 8-bit resolution
+ledcWrite(0, 254);  // duty cycle
+
+```
+
+
+more info/ tutorial on ESP32 PWM here: {{https://circuits4you.com/2018/12/31/esp32-pwm-example/ | https://circuits4you.com/2018/12/31/esp32-pwm-example/}} 
+
+
+also there is a library, that uses ledc commands to emulate analogWrite for ESP32:
+
+{{https://github.com/ERROPiX/ESP32_AnalogWrite | https://github.com/ERROPiX/ESP32_AnalogWrite}}
+
+Example:
+
+```
+#include <Arduino.h>
+#include <analogWrite.h>
+
+int step = 1;
+int brightness = 0;
+
+void setup() {
+}
+
+void loop() {
+  brightness += brightStep;
+  analogWrite(LED_BUILTIN, brightness);
+
+  if ( brightness == 0 || brightness == 255 ) {
+    brightStep = -brightStep;
+  }
+  
+  delay(10);
+}
+```
+
 
