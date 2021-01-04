@@ -28,6 +28,7 @@ using developer boards and the Arduino Environment.
 * [Sound Synthesis](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course-(Katarina-Gurska)#sound-synthesis)
 * [On the air firmware updater](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course-(Katarina-Gurska)#ota-on-the-air-updater-of-arduino-firmware)
 * [Analog Write](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course-(Katarina-Gurska)#analogwrite)
+* [Webradio and Music Player](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course-(Katarina-Gurska)#webradio-and-music-player)
 
 
 ## Technical Documentation (expert) 
