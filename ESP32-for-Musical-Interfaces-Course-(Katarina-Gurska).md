@@ -612,14 +612,22 @@ void WiFiEvent(WiFiEvent_t event){
 }
 ```
 
-## MIDI OVER BLE (IN PROGRESS)
+## MIDI OVER BLE (Bluetooth MIDI)
 
 Quite easy using ESP32-BLE-MIDI library available at the libraries manager:
 https://github.com/max22-/ESP32-BLE-MIDI  (install it)
 
 It includes two possible connection modes: client or host. 
 
+**MacOS:**
+
 I have tested it in MacOSC and it works flawlessly. First configure the midi device at "Audio & Midi Setup" > click on the Bluetooth icon on the upper bar > connect to the esp32 midi device. It will directly appear as another midi device in your system. Go to the same place to disconnect or every time you need to connect. 
+
+**Windows:** 
+
+It seems is necessary to use additional software to route bluetooth midi to our favourite audio software. In particular it is necessary to use Midiberry (https://www.microsoft.com/de-at/p/midiberry/9n39720h2m05?rtc=1&activetab=pivot:overviewtab) to get Midi Bluetooth which is able to deliver these data to another MIDI port. For this reason it is necessary to use a virtual MIDI server (like loopMidi http://www.tobias-erichsen.de/software/loopmidi.html) which finally will communicate to the audio software. The idea would be ESP32 > Midiberry > Loopback > Live Ableton. You can follow this tutorial: http://newbodyfresher.linclip.com/how-to-use-with-daw
+
+Here the basic code for all platforms:
 
 ```
 #include <Arduino.h>
