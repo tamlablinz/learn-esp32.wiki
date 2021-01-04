@@ -2114,4 +2114,19 @@ void loop() {
 }
 ```
 
+## Webradio and Music Player
 
+I have tested i2S possibilities with the makerfabs board (integrating SD card slot, i2S decoder, amplifier and lcd). Here some notes:
+
+Working with this boards: https://www.makerfabs.com/eps32-audio-player.html
+
+Everything works by default (audio and wifi), and with mycropython main.py can be easily edited for our purposes with Thony.
+
+* It is possible to code in micropython: https://www.makerfabs.com/wiki/index.php?title=MakaPython_Audio and for that it is necessary to flash the board with a custom firmware as the I2S module is not included in the default micropython firmware. It is necessary to install the .bin from https://github.com/miketeachman/micropython-esp32-i2s-examples For installing it I used ./esptool.py --chip esp32 --port /dev/cu.usbserial-020F1184 write_flash -z 0x1000 esp32-idf3-i2s-2020-05-13-v1-12.bin
+
+I run the example play-mono-wav-from-sdcard.py with Thony and it worked well reading wav from sdcard. 
+More infos about micropython here: https://github.com/Makerfabs/Makerfabs_FAQ/tree/master/MakePython
+
+* There are as well Arduino options working ok: https://www.instructables.com/ESP32-Audio-Player/ and https://github.com/Makerfabs/Project_MakePython_Audio_Music however it is not clear:
+how to import Audio.h , the I2S lib
+which board should be used for compiling on Arduino -> explained here: https://github.com/Makerfabs/Makerfabs_FAQ/tree/master/Arduino_ESP32
