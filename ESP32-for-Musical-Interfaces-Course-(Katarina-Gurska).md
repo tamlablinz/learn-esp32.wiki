@@ -10,6 +10,10 @@ We will program the ESP32:
 
 using developer boards and the Arduino Environment. 
 
+##Contents
+
+* [Midi over Bluetooth (BLE)](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course-(Katarina-Gurska)#midi-over-ble-bluetooth-midi)
+
 ## Technical Documentation (expert) 
 
 - Espressif ESP32: [[https://www.espressif.com/en/products/hardware/esp32/overview | https://www.espressif.com/en/products/hardware/esp32/overview]]
