@@ -12,7 +12,7 @@ using developer boards and the Arduino Environment.
 
 ## Contents
 
-* [Installation](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course-(Katarina-Gurska)#installation)
+* [Installation](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course-(@Katarina-Gurska)#installation)
 * [Boards](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course-(Katarina-Gurska)#boards) 
 * [Blinking LED + Serial](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course-(Katarina-Gurska)#blinking-led--serial)
 * [Touch Test Example](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course-(Katarina-Gurska)#touch-test-example)
