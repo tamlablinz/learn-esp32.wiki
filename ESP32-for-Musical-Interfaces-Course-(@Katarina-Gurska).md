@@ -18,6 +18,7 @@ using developer boards and the Arduino Environment.
 * [Touch Test Example](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course-(@Katarina-Gurska)#touch-test-example)
 * [Analog Read](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course-(@Katarina-Gurska)#analog-read-example-range-0-4095)
 * [Webserver basic for controlling LEDs](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course-(@Katarina-Gurska)#iot-example-web-server-where-you-can-switch-onoff-the-onboard-led)
+* [A more complex webserver with buttons](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course-(@Katarina-Gurska)#a-more-complex-webserver-with-buttons-and-in-access-point-mode)
 * [UDP Package Send](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course-(@Katarina-Gurska)#test-udp-packages-send)
 * [OSC sensor data send as Access Point](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course-(@Katarina-Gurska)#example-simple-osc-sensor-data-with-esp32-as-access-point)
 * [Osc sensor data send using existing Wifi](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course-(@Katarina-Gurska)#example-simple-osc-sensor-data-with-esp32-connecting-to-router-sta-mode)
