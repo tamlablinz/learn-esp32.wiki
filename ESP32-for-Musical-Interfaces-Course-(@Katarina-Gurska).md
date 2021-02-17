@@ -583,12 +583,11 @@ void WiFiEvent(WiFiEvent_t event){
     }
 }
 
+```
+
 ## Captive Portal in access point mode
 ```
-/*********
-  Rui Santos
-  Complete project details at https://randomnerdtutorials.com  
-*********/
+
 
 // Load Wi-Fi library
 #include <WiFi.h>
