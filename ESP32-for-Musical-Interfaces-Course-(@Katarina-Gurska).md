@@ -76,6 +76,9 @@ Having the right board name and port selected, follow these steps:
 
     * After that, you should see the “Done uploading” message
 
+## **MacOS High Sierra users**
+Please install the CH34x drivers from https://github.com/adrianmihalko/ch340g-ch34g-ch34x-mac-os-x-driver
+
 ## **Installing in Mac Big Sur MacOS (15/12/2020)**
 Esptool on Big Sur MacOS is still a bit buggy and does not directly work after a typical installation. For this reason a few extra steps are required to make Arduino program esp32 boards. 
 
