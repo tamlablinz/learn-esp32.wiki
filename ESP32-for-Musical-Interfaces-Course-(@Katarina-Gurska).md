@@ -79,6 +79,13 @@ Having the right board name and port selected, follow these steps:
 ## **MacOS High Sierra users**
 Please install the CH34x drivers from https://github.com/adrianmihalko/ch340g-ch34g-ch34x-mac-os-x-driver
 
+## **MacOs Mojave users**
+Do not install the last Silicon Labs driver. Instead, try then to install the following driver:
+
+[Silicon Labs Version 4]
+http://www.silabs.com/Support%20Documents/Software/Mac_OSX_VCP_Driver_10_6.zip
+
+
 ## **Installing in Mac Big Sur MacOS (15/12/2020)**
 Esptool on Big Sur MacOS is still a bit buggy and does not directly work after a typical installation. For this reason a few extra steps are required to make Arduino program esp32 boards. 
 
