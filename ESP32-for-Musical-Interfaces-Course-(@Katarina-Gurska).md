@@ -54,6 +54,15 @@ The ESP32 API for Arduino is in continuous development, with many many bugs whic
 On Windows you should install the USB to Serial driver for your platform:
 [[https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers | https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers]]
 
+## **MacOS High Sierra users**
+Please install the CH34x drivers from https://github.com/adrianmihalko/ch340g-ch34g-ch34x-mac-os-x-driver
+
+## **MacOs Mojave users**
+Do not install the last Silicon Labs driver. Instead, try then to install the following driver:
+
+[Silicon Labs Version 4]
+http://www.silabs.com/Support%20Documents/Software/Mac_OSX_VCP_Driver_10_6.zip
+
 ## Test
 
 Try to upload a new Arduino code to the board. Open the example Blink from File > Examples > 0.1Basics. Configure Arduino for your board:
@@ -75,15 +84,6 @@ Having the right board name and port selected, follow these steps:
     * After you see the  “Connecting….” message in your Arduino IDE, release the finger from the “BOOT” button
 
     * After that, you should see the “Done uploading” message
-
-## **MacOS High Sierra users**
-Please install the CH34x drivers from https://github.com/adrianmihalko/ch340g-ch34g-ch34x-mac-os-x-driver
-
-## **MacOs Mojave users**
-Do not install the last Silicon Labs driver. Instead, try then to install the following driver:
-
-[Silicon Labs Version 4]
-http://www.silabs.com/Support%20Documents/Software/Mac_OSX_VCP_Driver_10_6.zip
 
 
 ## **Installing in Mac Big Sur MacOS (15/12/2020)**
