@@ -63,28 +63,6 @@ Do not install the last Silicon Labs driver. Instead, try then to install the fo
 [Silicon Labs Version 4]
 http://www.silabs.com/Support%20Documents/Software/Mac_OSX_VCP_Driver_10_6.zip
 
-## Test
-
-Try to upload a new Arduino code to the board. Open the example Blink from File > Examples > 0.1Basics. Configure Arduino for your board:
-
-*  Select your Board in Tools > Board menu (in my case it’s the DOIT ESP32 DEVKIT V1)
-
-*  Select the Port in Tools > Port (if you don’t see the esp32 Port in your Arduino IDE, you need to install the serial drivers: https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers
-
-Now try to upload it pressing on the "upload" button in Arduino. 
-
-If you try to upload a new sketch to your ESP32 and you get this error message “A fatal error occurred: Failed to connect to ESP32: Timed out… Connecting…“. It means that your ESP32 is not in flashing/uploading mode.
-
-Having the right board name and port selected, follow these steps:
-
-    * Hold-down the “BOOT” button in your ESP32 board
-
-    * Press the “Upload” button in the Arduino IDE to upload your sketch:
-
-    * After you see the  “Connecting….” message in your Arduino IDE, release the finger from the “BOOT” button
-
-    * After that, you should see the “Done uploading” message
-
 
 ## **Installing in Mac Big Sur MacOS (15/12/2020)**
 Esptool on Big Sur MacOS is still a bit buggy and does not directly work after a typical installation. For this reason a few extra steps are required to make Arduino program esp32 boards. 
@@ -119,6 +97,29 @@ If you get an error with pyserial after compiling, typically:
 You need to install pyserial. For that:
 * Install pip if you do not have it already: https://ahmadawais.com/install-pip-macos-os-x-python/
 * Install pyserial with pip: python -m pip install pyserial
+
+## Test
+
+Try to upload a new Arduino code to the board. Open the example Blink from File > Examples > 0.1Basics. Configure Arduino for your board:
+
+*  Select your Board in Tools > Board menu (in my case it’s the DOIT ESP32 DEVKIT V1)
+
+*  Select the Port in Tools > Port (if you don’t see the esp32 Port in your Arduino IDE, you need to install the serial drivers: https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers
+
+Now try to upload it pressing on the "upload" button in Arduino. 
+
+If you try to upload a new sketch to your ESP32 and you get this error message “A fatal error occurred: Failed to connect to ESP32: Timed out… Connecting…“. It means that your ESP32 is not in flashing/uploading mode.
+
+Having the right board name and port selected, follow these steps:
+
+    * Hold-down the “BOOT” button in your ESP32 board
+
+    * Press the “Upload” button in the Arduino IDE to upload your sketch:
+
+    * After you see the  “Connecting….” message in your Arduino IDE, release the finger from the “BOOT” button
+
+    * After that, you should see the “Done uploading” message
+
 
 ## Boards 
 I have tested the following boards so far (May 2020):
