@@ -2469,7 +2469,7 @@ Typical Problems: https://randomnerdtutorials.com/esp32-cam-troubleshooting-guid
 
 ### Definition TTGO-Camera Plus (1.3Inch IPS ST7789) 
 
-<code>
+```
 #elif defined(CAMERA_MODEL_TTGO_CAMERA_PLUS)
 #define PWDN_GPIO_NUM     -1
 #define RESET_GPIO_NUM    -1
@@ -2488,7 +2488,7 @@ Typical Problems: https://randomnerdtutorials.com/esp32-cam-troubleshooting-guid
 #define VSYNC_GPIO_NUM     5
 #define HREF_GPIO_NUM     27
 #define PCLK_GPIO_NUM     25
-</code>
+```
 
 Interesting code
 
@@ -2507,7 +2507,7 @@ https://github.com/eloquentarduino/EloquentVision/blob/master/examples/EasyMotio
 
 ## Motion Detection with TTGO-CAMERA-PLUS and OSC sender
 
-<code>
+```
 #define CAMERA_MODEL_TTGO_CAMERA_PLUS
 
 #include "esp_camera.h"
@@ -2570,9 +2570,6 @@ void update_frame();
 void print_frame(uint16_t frame[H][W]);
 
 
-/**
- *
- */
 void setup() {
     Serial.begin(115200);
     Serial.println(setup_camera(FRAME_SIZE) ? "OK" : "ERR INIT");
@@ -2605,9 +2602,7 @@ void setup() {
     connected = true;
 }
 
-/**
- *
- */
+
 void loop() {
     
 
@@ -2637,9 +2632,7 @@ void loop() {
 }
 
 
-/**
- *
- */
+
 bool setup_camera(framesize_t frameSize) {
     camera_config_t config;
 
@@ -2675,9 +2668,7 @@ bool setup_camera(framesize_t frameSize) {
     return ok;
 }
 
-/**
- * Capture image and do down-sampling
- */
+
 bool capture_still() {
     camera_fb_t *frame_buffer = esp_camera_fb_get();
 
@@ -2718,10 +2709,7 @@ bool capture_still() {
 }
 
 
-/**
- * Compute the number of different blocks
- * If there are enough, then motion happened
- */
+
 int motion_detect() {
     uint16_t changes = 0;
     const uint16_t blocks = (WIDTH * HEIGHT) / (BLOCK_SIZE * BLOCK_SIZE);
@@ -2754,9 +2742,7 @@ int motion_detect() {
 }
 
 
-/**
- * Copy current frame to previous
- */
+
 void update_frame() {
     for (int y = 0; y < H; y++) {
         for (int x = 0; x < W; x++) {
@@ -2765,10 +2751,7 @@ void update_frame() {
     }
 }
 
-/**
- * For serial debugging
- * @param frame
- */
+
 void print_frame(uint16_t frame[H][W]) {
     for (int y = 0; y < H; y++) {
         for (int x = 0; x < W; x++) {
@@ -2798,11 +2781,11 @@ void WiFiEvent(WiFiEvent_t event){
           break;
     }
 }
-</code>
+```
 
 with camera_pins.h :
 
-<code>
+```
 #if defined(CAMERA_MODEL_WROVER_KIT)
 #define PWDN_GPIO_NUM    -1
 #define RESET_GPIO_NUM   -1
@@ -2844,5 +2827,5 @@ with camera_pins.h :
 #else
 #error "Camera model not selected"
 #endif
-</code>
+```
 
