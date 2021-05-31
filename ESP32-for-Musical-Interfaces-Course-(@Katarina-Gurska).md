@@ -2457,9 +2457,7 @@ More infos about micropython here: https://github.com/Makerfabs/Makerfabs_FAQ/tr
 how to import Audio.h , the I2S lib
 which board should be used for compiling on Arduino -> explained here: https://github.com/Makerfabs/Makerfabs_FAQ/tree/master/Arduino_ESP32
 
-====== ESP32 CAMERAS ======
-
-===== Info =====
+## ESP32 CAMERAS
 
 http://www.lilygo.cn/prod_view.aspx?TypeId=50030&Id=1272&FId=t3:50030:3
 
@@ -2469,7 +2467,7 @@ https://www.youtube.com/watch?v=m4Go1i1oBZM
 
 Typical Problems: https://randomnerdtutorials.com/esp32-cam-troubleshooting-guide/
 
-===== Definition TTGO-Camera Plus (1.3Inch IPS ST7789) =====
+### Definition TTGO-Camera Plus (1.3Inch IPS ST7789) 
 
 <code>
 #elif defined(CAMERA_MODEL_TTGO_CAMERA_PLUS)
@@ -2507,7 +2505,7 @@ https://raw.githubusercontent.com/eloquentarduino/EloquentArduino/master/example
 https://github.com/eloquentarduino/EloquentVision/blob/master/examples/EasyMotionDetectionGrayscale/EasyMotionDetectionGrayscale.ino
 
 
-===== Motion Detection with TTGO-CAMERA-PLUS and OSC sender =====
+## Motion Detection with TTGO-CAMERA-PLUS and OSC sender
 
 <code>
 #define CAMERA_MODEL_TTGO_CAMERA_PLUS
