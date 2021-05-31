@@ -2456,3 +2456,395 @@ More infos about micropython here: https://github.com/Makerfabs/Makerfabs_FAQ/tr
 * There are as well Arduino options working ok: https://www.instructables.com/ESP32-Audio-Player/ and https://github.com/Makerfabs/Project_MakePython_Audio_Music however it is not clear:
 how to import Audio.h , the I2S lib
 which board should be used for compiling on Arduino -> explained here: https://github.com/Makerfabs/Makerfabs_FAQ/tree/master/Arduino_ESP32
+
+====== ESP32 CAMERAS ======
+
+===== Info =====
+
+http://www.lilygo.cn/prod_view.aspx?TypeId=50030&Id=1272&FId=t3:50030:3
+
+https://github.com/lewisxhe/esp32-camera-screen
+
+https://www.youtube.com/watch?v=m4Go1i1oBZM
+
+Typical Problems: https://randomnerdtutorials.com/esp32-cam-troubleshooting-guide/
+
+===== Definition TTGO-Camera Plus (1.3Inch IPS ST7789) =====
+
+<code>
+#elif defined(CAMERA_MODEL_TTGO_CAMERA_PLUS)
+#define PWDN_GPIO_NUM     -1
+#define RESET_GPIO_NUM    -1
+#define XCLK_GPIO_NUM      4
+#define SIOD_GPIO_NUM     18
+#define SIOC_GPIO_NUM     23
+
+#define Y9_GPIO_NUM       36
+#define Y8_GPIO_NUM       37
+#define Y7_GPIO_NUM       38
+#define Y6_GPIO_NUM       39
+#define Y5_GPIO_NUM       35
+#define Y4_GPIO_NUM       26
+#define Y3_GPIO_NUM       13
+#define Y2_GPIO_NUM       34
+#define VSYNC_GPIO_NUM     5
+#define HREF_GPIO_NUM     27
+#define PCLK_GPIO_NUM     25
+</code>
+
+Interesting code
+
+Motion Detection
+
+https://eloquentarduino.github.io/2020/01/motion-detection-with-esp32-cam-only-arduino-version/
+
+https://eloquentarduino.github.io/2020/05/easier-faster-pure-video-esp32-cam-motion-detection/
+
+https://eloquentarduino.github.io/2021/01/esp32-cam-motion-detection-with-photo-capture-rgb-version/
+
+https://raw.githubusercontent.com/eloquentarduino/EloquentArduino/master/examples/Vision/MotionDetection/MotionDetectionRGBExample/MotionDetectionRGBExample.ino
+
+https://github.com/eloquentarduino/EloquentVision/blob/master/examples/EasyMotionDetectionGrayscale/EasyMotionDetectionGrayscale.ino
+
+
+===== Motion Detection with TTGO-CAMERA-PLUS and OSC sender =====
+
+<code>
+#define CAMERA_MODEL_TTGO_CAMERA_PLUS
+
+#include "esp_camera.h"
+#include "camera_pins.h"
+
+#include <WiFi.h>
+#include <WiFiUdp.h>
+#include <OSCMessage.h>
+#include <WiFiAP.h>
+
+#define FRAME_SIZE FRAMESIZE_QVGA
+#define WIDTH 320
+#define HEIGHT 240
+#define BLOCK_SIZE 8    // THE PARAMETER TO CHANGE
+#define W (WIDTH / BLOCK_SIZE)
+#define H (HEIGHT / BLOCK_SIZE)
+#define BLOCK_DIFF_THRESHOLD 0.2
+#define IMAGE_DIFF_THRESHOLD 0.1
+#define DEBUG 0
+
+
+uint16_t prev_frame[H][W] = { 0 };
+uint16_t current_frame[H][W] = { 0 };
+
+int blocks_changed;
+
+//IP address to send UDP data to:
+// either use the ip address of the server or 
+// a network broadcast address
+IPAddress udpAddress(192, 168, 0, 2);  //just a dummy, it can be configured via browser
+int udpPort = 44444;                   //just a dummy, it can be configured via browser
+
+// Your name for access point.
+const char *APssid = "paquito";
+
+
+//The udp library class
+WiFiUDP udp;
+
+int touchValue = 0;
+
+boolean connected = false;     //wifi connection
+bool accesspoint = true;       //acccess point mode
+boolean APconnected = false;   //access point connected
+bool registered = false;       //wifi handler registration
+
+
+// Set your Static IP address (dummy values initialization)
+IPAddress staIP(192,168,0,129);         //Board static IP
+IPAddress staGateway(192,168,0,1);      //Gateway IP
+IPAddress staSubnet(255,255,255,0);     //Subnet range
+IPAddress primaryDNS(192, 168, 0, 1);   //optional
+IPAddress secondaryDNS(8, 8, 4, 4);     //optional
+
+
+bool setup_camera(framesize_t);
+bool capture_still();
+int motion_detect();
+void update_frame();
+void print_frame(uint16_t frame[H][W]);
+
+
+/**
+ *
+ */
+void setup() {
+    Serial.begin(115200);
+    Serial.println(setup_camera(FRAME_SIZE) ? "OK" : "ERR INIT");
+
+    Serial.println();
+    Serial.println("Configuring access point...");
+
+  //register event handler
+  if(!registered){
+    registered = true;
+    WiFi.onEvent(WiFiEvent);
+  }
+
+  //Create Access Point
+    WiFi.mode(WIFI_AP);
+    WiFi.softAP(APssid);
+    Serial.println("Wait 100 ms for AP_START...");
+    delay(100);
+
+    Serial.println("Set softAPConfig");
+    IPAddress Ip(192, 168, 0, 1);       //We fix an IP easy to recover without serial monitor
+    IPAddress NMask(255, 255, 255, 0);
+    WiFi.softAPConfig(Ip, Ip, NMask);
+  
+    IPAddress myIP1 = WiFi.softAPIP();
+    Serial.print("Access Point Created!!");
+    Serial.print("IP address: ");
+    Serial.println(myIP1);
+    APconnected = true;
+    connected = true;
+}
+
+/**
+ *
+ */
+void loop() {
+    
+
+    if (!capture_still()) {
+        Serial.println("Failed capture");
+        delay(3000);
+
+        return;
+    }
+    //only send data when connected
+    if(connected){
+      //Send a packet
+      
+      blocks_changed = motion_detect();
+    
+      OSCMessage msg("/esp");
+      msg.add((int) blocks_changed);
+      
+      udp.beginPacket(udpAddress, udpPort);
+      msg.send(udp);
+      udp.endPacket();
+      msg.empty();
+    }
+     
+    update_frame();
+    Serial.println("=================");
+}
+
+
+/**
+ *
+ */
+bool setup_camera(framesize_t frameSize) {
+    camera_config_t config;
+
+    config.ledc_channel = LEDC_CHANNEL_0;
+    config.ledc_timer = LEDC_TIMER_0;
+    config.pin_d0 = Y2_GPIO_NUM;
+    config.pin_d1 = Y3_GPIO_NUM;
+    config.pin_d2 = Y4_GPIO_NUM;
+    config.pin_d3 = Y5_GPIO_NUM;
+    config.pin_d4 = Y6_GPIO_NUM;
+    config.pin_d5 = Y7_GPIO_NUM;
+    config.pin_d6 = Y8_GPIO_NUM;
+    config.pin_d7 = Y9_GPIO_NUM;
+    config.pin_xclk = XCLK_GPIO_NUM;
+    config.pin_pclk = PCLK_GPIO_NUM;
+    config.pin_vsync = VSYNC_GPIO_NUM;
+    config.pin_href = HREF_GPIO_NUM;
+    config.pin_sscb_sda = SIOD_GPIO_NUM;
+    config.pin_sscb_scl = SIOC_GPIO_NUM;
+    config.pin_pwdn = PWDN_GPIO_NUM;
+    config.pin_reset = RESET_GPIO_NUM;
+    config.xclk_freq_hz = 20000000;
+    config.pixel_format = PIXFORMAT_GRAYSCALE;
+    config.frame_size = frameSize;
+    config.jpeg_quality = 12;
+    config.fb_count = 1;
+
+    bool ok = esp_camera_init(&config) == ESP_OK;
+
+    sensor_t *sensor = esp_camera_sensor_get();
+    sensor->set_framesize(sensor, frameSize);
+
+    return ok;
+}
+
+/**
+ * Capture image and do down-sampling
+ */
+bool capture_still() {
+    camera_fb_t *frame_buffer = esp_camera_fb_get();
+
+    if (!frame_buffer)
+        return false;
+
+    // set all 0s in current frame
+    for (int y = 0; y < H; y++)
+        for (int x = 0; x < W; x++)
+            current_frame[y][x] = 0;
+
+
+    // down-sample image in blocks
+    for (uint32_t i = 0; i < WIDTH * HEIGHT; i++) {
+        const uint16_t x = i % WIDTH;
+        const uint16_t y = floor(i / WIDTH);
+        const uint8_t block_x = floor(x / BLOCK_SIZE);
+        const uint8_t block_y = floor(y / BLOCK_SIZE);
+        const uint8_t pixel = frame_buffer->buf[i];
+        const uint16_t current = current_frame[block_y][block_x];
+
+        // average pixels in block (accumulate)
+        current_frame[block_y][block_x] += pixel;
+    }
+
+    // average pixels in block (rescale)
+    for (int y = 0; y < H; y++)
+        for (int x = 0; x < W; x++)
+            current_frame[y][x] /= BLOCK_SIZE * BLOCK_SIZE;
+
+#if DEBUG
+    Serial.println("Current frame:");
+    print_frame(current_frame);
+    Serial.println("---------------");
+#endif
+
+    return true;
+}
+
+
+/**
+ * Compute the number of different blocks
+ * If there are enough, then motion happened
+ */
+int motion_detect() {
+    uint16_t changes = 0;
+    const uint16_t blocks = (WIDTH * HEIGHT) / (BLOCK_SIZE * BLOCK_SIZE);
+
+    for (int y = 0; y < H; y++) {
+        for (int x = 0; x < W; x++) {
+            float current = current_frame[y][x];
+            float prev = prev_frame[y][x];
+            float delta = abs(current - prev) / prev;
+
+            if (delta >= BLOCK_DIFF_THRESHOLD) {
+#if DEBUG
+                Serial.print("diff\t");
+                Serial.print(y);
+                Serial.print('\t');
+                Serial.println(x);
+#endif
+
+                changes += 1;
+            }
+        }
+    }
+
+    Serial.print("Changed ");
+    Serial.print(changes);
+    Serial.print(" out of ");
+    Serial.println(blocks);
+
+    return changes;
+}
+
+
+/**
+ * Copy current frame to previous
+ */
+void update_frame() {
+    for (int y = 0; y < H; y++) {
+        for (int x = 0; x < W; x++) {
+            prev_frame[y][x] = current_frame[y][x];
+        }
+    }
+}
+
+/**
+ * For serial debugging
+ * @param frame
+ */
+void print_frame(uint16_t frame[H][W]) {
+    for (int y = 0; y < H; y++) {
+        for (int x = 0; x < W; x++) {
+            Serial.print(frame[y][x]);
+            Serial.print('\t');
+        }
+
+        Serial.println();
+    }
+}
+
+//wifi event handler
+void WiFiEvent(WiFiEvent_t event){
+    switch(event) {
+      case SYSTEM_EVENT_STA_GOT_IP:
+          //When connected set 
+          Serial.print("WiFi connected! IP address: ");
+          Serial.println(WiFi.localIP());  
+          //initializes the UDP state
+          //This initializes the transfer buffer
+          udp.begin(WiFi.localIP(),udpPort);
+          connected = true;
+          break;
+      case SYSTEM_EVENT_STA_DISCONNECTED:
+          Serial.println("WiFi lost connection");
+          connected = false;
+          break;
+    }
+}
+</code>
+
+with camera_pins.h :
+
+<code>
+#if defined(CAMERA_MODEL_WROVER_KIT)
+#define PWDN_GPIO_NUM    -1
+#define RESET_GPIO_NUM   -1
+#define XCLK_GPIO_NUM    21
+#define SIOD_GPIO_NUM    26
+#define SIOC_GPIO_NUM    27
+
+#define Y9_GPIO_NUM      35
+#define Y8_GPIO_NUM      34
+#define Y7_GPIO_NUM      39
+#define Y6_GPIO_NUM      36
+#define Y5_GPIO_NUM      19
+#define Y4_GPIO_NUM      18
+#define Y3_GPIO_NUM       5
+#define Y2_GPIO_NUM       4
+#define VSYNC_GPIO_NUM   25
+#define HREF_GPIO_NUM    23
+#define PCLK_GPIO_NUM    22
+
+#elif defined(CAMERA_MODEL_TTGO_CAMERA_PLUS)
+#define PWDN_GPIO_NUM     -1
+#define RESET_GPIO_NUM    -1
+#define XCLK_GPIO_NUM      4
+#define SIOD_GPIO_NUM     18
+#define SIOC_GPIO_NUM     23
+
+#define Y9_GPIO_NUM       36
+#define Y8_GPIO_NUM       37
+#define Y7_GPIO_NUM       38
+#define Y6_GPIO_NUM       39
+#define Y5_GPIO_NUM       35
+#define Y4_GPIO_NUM       26
+#define Y3_GPIO_NUM       13
+#define Y2_GPIO_NUM       34
+#define VSYNC_GPIO_NUM     5
+#define HREF_GPIO_NUM     27
+#define PCLK_GPIO_NUM     25
+
+#else
+#error "Camera model not selected"
+#endif
+</code>
+
