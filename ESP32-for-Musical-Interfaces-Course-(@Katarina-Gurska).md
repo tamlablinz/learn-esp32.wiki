@@ -912,7 +912,6 @@ void loop(){
     Serial.println("");
   
     OSCMessage msg("/esp");
-    msg.add((unsigned int) millis());
     msg.add((float) touchValue);
     
     udp.beginPacket(udpAddress, udpPort);
