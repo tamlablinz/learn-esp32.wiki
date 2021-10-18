@@ -144,6 +144,9 @@ A0 is pin 33, so to read AO use analogRead(33); (if analogRead(A0) is not recogn
 3) ESP32 WROOM: we have a separate page for it: https://github.com/ultranoise/learn-esp32/wiki/esp32-learn-WROOM-examples
 
 4) ESP32 Dev MODULE (Arduino Board name) (38 pins!!)
+
+led pin = 1;
+
 ![alt text](https://components101.com/sites/default/files/component_pin/ESP32-Pinout.png)
 
 5) WEMOS D1 MINI ESP32 (40 pins)
