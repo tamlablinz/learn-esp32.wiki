@@ -829,7 +829,6 @@ void loop(){
     Serial.println("");
   
     OSCMessage msg("/esp");
-    msg.add((unsigned int) millis());
     msg.add((float) touchValue);
     
     udp.beginPacket(udpAddress, udpPort);
@@ -873,8 +872,6 @@ How? Menu Sketch -> Include Library -> Manage Libraries -> search OSC -> find OS
 #include <WiFi.h>
 #include <WiFiUdp.h>
 #include <OSCMessage.h>
-
-#include <Wire.h>
 
 
 // WiFi network name and password:
