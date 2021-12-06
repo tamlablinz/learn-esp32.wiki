@@ -178,19 +178,10 @@ ESP32 Wroom32 DevKit has total 25 GPIOs out of that few pins are Input only Pins
 
 
 
-### Input Only Pins: 
+### Input Only Pins (DO NOT HAVE PULL-UP/DOWN): 
 
 GPIO 34, 35, 36, 39
 
-
-### Pins with internal pull up INPUT_PULLUP: ==
-
-GPIO 14, 16, 17, 18, 19, 21, 22, 23
-
-
-### Pins without internal pull up: ==
-
-GPIO 13, 25, 26, 27, 32, 33
 
 
 ## Blinking LED + Serial 
