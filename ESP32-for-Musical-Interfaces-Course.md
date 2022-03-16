@@ -2895,4 +2895,22 @@ Receive the values in your computer with:
 
 and make a noise with these examples.  
 
-### Exercise 4: 
+### Exercise 4: Bluetooth MIDI
+
+MIDI can be implemented over any transport protocol (USB, Serial, Wifi, Bluetooth, etc). Here we will test and check the functionality of MIDI over Bluetooth. 
+
+First: check the two examples I provide [here](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course#midi-over-ble-bluetooth-midi)
+
+Second: adapt your USB MIDI sequencer for using Bluetooth. 
+
+### Exercise 5: 
+
+Deadline 6 April
+
+Practice USB MIDI and OSC together: Build a gestural controller plus a sequencer
+
+1) Take three sensors from the box of sensors. Design an OSC gestural controller with them. You can transmit BT-MIDI or OSC-MIDI. 
+
+2) Find a Sound Mapping for this gestural controller: make it sound. Practice how to scale, adapt or filter the values of the sensors to obtain the values you need for the mapping. 
+
+2) Combine your USB MIDI sequencer with the gestural controller and prepare a two minutes improvisation with them. 
