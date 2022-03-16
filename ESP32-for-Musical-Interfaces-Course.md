@@ -1006,6 +1006,30 @@ void loop() {
 }
 ```
 
+Now try this code for sending control change data: 
+
+```
+#include <Arduino.h>
+#include <BLEMidi.h>
+
+void setup() {
+  Serial.begin(115200);
+  Serial.println("Initializing bluetooth");
+  BLEMidiServer.begin("Kike MIDI device");
+  Serial.println("Waiting for connections...");
+  //BLEMidiServer.enableDebugging();  // Uncomment if you want to see some debugging output from the library (not much for the server class...)
+}
+
+void loop() {
+  if(BLEMidiServer.isConnected()) {             // If we've got a connection, we send an A4 during one second, at full velocity (127)
+
+      BLEMidiServer.controlChange(0, 122, touchRead(T3));
+    
+      delay(20); 
+  }
+  delay(1);   // we feed the ESP32 watchdog when there is no connection
+}
+```
 
 ## GENERIC OSC WIFI SOLUTION (ACCESS POINT AND STA)
 
