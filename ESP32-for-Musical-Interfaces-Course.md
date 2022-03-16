@@ -2841,11 +2841,34 @@ with camera_pins.h :
 
 First of all, install the necessary software for programming the board following [these instructions](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course#installation)
 
-### Exercise 1: 
+### Exercise 1: Intro
 Find your ESP32 model, and look for the pinout of your board [here](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course#boards) . Understand the pins of your ESP32. 
 
-### Exercise 3: 
+### Exercise 2: Analog Input 
+With how many bits is the analog input encoded in ESP32?
+
+Connect a potentiometer to one analog Pin of the ESP32 and read the minimum and maximum value. Calculate the number of bits for encoding the analog input. 
+
+### Exercise 3: Open Sound Control
+
+Unlike the teensy, the ESP32 does not offer USB host possibilities. Although we can program it via USB and transmit/receive serial messages, it is not possible to directly use USB MIDI or connect external USB devices (keyboards, mouse, USB Storage devices, printers, etc). ESP32 is usually interfaced using WLAN or Bluetooth. 
+
+For WLAN we can:
+
+- create an access point in the ESP32: your laptop will connect to this access point
+
+- connect the ESP32 to an existing wireless network (STA mode): your laptop and the ESP32 will connect to this network
+
+Try the [following code](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course#example-simple-osc-sensor-data-with-esp32-as-access-point) for creating an access point with you ESP32 and transmitting one value via OSC from the board to your computer.
+
+Receive the values in your computer with:
+
+- Pure Data
+
+- Max Msp
+
+- Live 
+
+and make a noise.  
 
 ### Exercise 4: 
-
-### Exercise 5: 
