@@ -2903,7 +2903,70 @@ First: check the two examples I provide [here](https://github.com/ultranoise/lea
 
 Second: adapt your USB MIDI sequencer for using Bluetooth. 
 
-### Exercise 5: 
+### Exercise 5: Preparing for mapping: Scaling and Adaptative Filtering
+
+Quickly reading your sensors doesn't mean that the values obtained:
+
+- match the expected range of values used in your synthesizer -> you need to scale them
+
+- are not noisy -> you have to filter inherent noise
+
+- change in a way which makes it difficult to create expressive gestures (too linear, too exponential, etc) -> you need to remap them
+
+1) Test the EWMA adapative filtering library. Here is the [documentation](https://github.com/jonnieZG/EWMA)
+
+```
+#include <Arduino.h>
+#include <Ewma.h>
+
+Ewma adcFilter1(0.1);   // Less smoothing - faster to detect changes, but more prone to noise
+Ewma adcFilter2(0.01);  // More smoothing - less prone to noise, but slower to detect changes
+
+void setup()
+{
+    Serial.begin(115200);
+}
+
+void loop()
+{
+    int raw = analogRead(15);
+    float filtered1 = adcFilter1.filter(raw);
+    float filtered2 = adcFilter2.filter(raw);
+    Serial.printf("Raw=%d, Filter1=%.3f, Filter2=%.3f", raw, filtered1, filtered2);
+    
+    delay(100);
+}
+```
+
+2) Practice linear scaling using the [map()](https://www.arduino.cc/reference/en/language/functions/math/map/) function of arduino
+
+```
+#include <Arduino.h>
+#include <Ewma.h>
+
+Ewma adcFilter1(0.1);   // Less smoothing - faster to detect changes, but more prone to noise
+Ewma adcFilter2(0.01);  // More smoothing - less prone to noise, but slower to detect changes
+
+void setup()
+{
+    Serial.begin(115200);
+}
+
+void loop()
+{
+    int raw = analogRead(15);
+    raw = map(raw, 0, 4095, 0, 255);  //linearly change the range from 4096 to 256 values
+    float filtered1 = adcFilter1.filter(raw);
+    float filtered2 = adcFilter2.filter(raw);
+    Serial.printf("Raw=%d, Filter1=%.3f, Filter2=%.3f", raw, filtered1, filtered2);
+    
+    delay(100);
+}
+```
+
+
+
+### Exercise 6: Project
 
 Deadline 6 April
 
