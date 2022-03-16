@@ -57,6 +57,10 @@ On Windows you should install the USB to Serial driver for your platform:
 ## **MacOS High Sierra users**
 Please install the CH34x drivers from https://github.com/adrianmihalko/ch340g-ch34g-ch34x-mac-os-x-driver
 
+## **MacOS Sierra users**
+Please install install the following USB to Serial driver for your platform:
+[[https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers | https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers]]
+
 ## **MacOs Mojave users**
 Do not install the last Silicon Labs driver. Instead, try then to install the following driver:
 
@@ -2833,3 +2837,5 @@ with camera_pins.h :
 #endif
 ```
 
+## **Exercises**
+Do not in
