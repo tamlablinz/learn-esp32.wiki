@@ -2863,12 +2863,12 @@ Try the [following code](https://github.com/ultranoise/learn-esp32/wiki/ESP32-fo
 
 Receive the values in your computer with:
 
-- Pure Data
+- Pure Data: download an example [here](https://github.com/ultranoise/learn-esp32/archive/refs/heads/master.zip)
 
-- Max Msp
+- Max Msp: download an example [here](https://github.com/ultranoise/learn-esp32/archive/refs/heads/master.zip)
 
-- Live 
+- Live: download the [Connection Kit](https://www.ableton.com/en/packs/connection-kit/) and use the object TouchOSC 
 
-and make a noise.  
+and make a noise with these examples.  
 
 ### Exercise 4: 
