@@ -32,6 +32,7 @@ using developer boards and the Arduino Environment.
 * [Analog Write](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course#analogwrite)
 * [Webradio and Music Player](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course#webradio-and-music-player)
 * [ESP32 for motion detection/measurements](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course#motion-detection-with-ttgo-camera-plus-and-osc-sender)
+* [In class exercises](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course#Exercises)
 
 ## Technical Documentation (expert) 
 
