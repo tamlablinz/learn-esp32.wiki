@@ -2964,6 +2964,15 @@ void loop()
 }
 ```
 
+3) Non-linear mapping is usually made implementing functions of various libraries: 
+
+- In Arduino: [Multimap]https://playground.arduino.cc/Main/MultiMap/ or [fscale](https://playground.arduino.cc/Main/Fscale/) or [multipoint](http://interface.khm.de/index.php/lab/interfaces-advanced/nonlinear-mapping/index.html)
+
+- In Pd you can use the "mapping" library
+
+- In Max you can use the mapping toolbox by IRCAM
+
+
 
 
 ### Exercise 6: Project
