@@ -1,8 +1,7 @@
 # Learn how to create musical interfaces with ESP32 
 
-Code and text written by Enrique Tomás based on code snippets around the Internet.
+Code and text written by Enrique Tomás based on code snippets around the Internet (authors cited when known).
 Enrique.Tomas@ufg.at
-2019-2020
 
 We will program the ESP32:
 
