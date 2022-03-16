@@ -2840,4 +2840,5 @@ with camera_pins.h :
 
 ## **Exercises**
 
-### ## Exercise 1: Find your ESP32 model, and look for the pinout of your board [here](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course#boards) . Understand the pins of your ESP32. 
+### ## Exercise 1: 
+Find your ESP32 model, and look for the pinout of your board [here](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course#boards) . Understand the pins of your ESP32. 
