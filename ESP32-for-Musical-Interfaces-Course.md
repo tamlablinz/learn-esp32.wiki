@@ -759,7 +759,7 @@ For running this code you also need to install the OSC library in Arduino.
 
 How? Menu Sketch -> Include Library -> Manage Libraries -> search OSC -> find OSC by Adrian Freed (only this one) and Install  
 
-If you want to test it with Pure Data or Max, you can download a pd or max patch. 
+If you want to test it with Pure Data or Max, you can download a [receiver patch](https://github.com/ultranoise/learn-esp32/tree/master/OSCreceivers). 
 
 
 ```
@@ -880,7 +880,7 @@ For running this code you also need to install the OSC library in Arduino.
 
 How? Menu Sketch -> Include Library -> Manage Libraries -> search OSC -> find OSC by Adrian Freed (only this one) and click Install  
 
-If you want to test it with Pure Data or Max, you can download a pd or max patch. 
+If you want to test it with Pure Data or Max, you can download a [receiver patch](https://github.com/ultranoise/learn-esp32/tree/master/OSCreceivers). 
 
 ```
 #include <WiFi.h>
