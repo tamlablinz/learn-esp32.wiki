@@ -759,6 +759,9 @@ For running this code you also need to install the OSC library in Arduino.
 
 How? Menu Sketch -> Include Library -> Manage Libraries -> search OSC -> find OSC by Adrian Freed (only this one) and Install  
 
+If you want to test it with Pure Data or Max, you can download a pd or max patch. 
+
+
 ```
 #include <WiFi.h>
 #include <WiFiUdp.h>
@@ -875,7 +878,9 @@ void WiFiEvent(WiFiEvent_t event){
 
 For running this code you also need to install the OSC library in Arduino. 
 
-How? Menu Sketch -> Include Library -> Manage Libraries -> search OSC -> find OSC by Adrian Freed (only this one) and Install  
+How? Menu Sketch -> Include Library -> Manage Libraries -> search OSC -> find OSC by Adrian Freed (only this one) and click Install  
+
+If you want to test it with Pure Data or Max, you can download a pd or max patch. 
 
 ```
 #include <WiFi.h>
