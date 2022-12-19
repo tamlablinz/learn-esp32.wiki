@@ -69,7 +69,7 @@ Do not install the last Silicon Labs driver. Instead, try then to install the fo
 http://www.silabs.com/Support%20Documents/Software/Mac_OSX_VCP_Driver_10_6.zip
 
 
-## **Installing in Mac Big Sur MacOS (15/12/2020)**
+## **Installing in Mac Big Sur MacOS (15/12/2020 DEPRECATED?)**
 Esptool on Big Sur MacOS is still a bit buggy and does not directly work after a typical installation. For this reason a few extra steps are required to make Arduino program esp32 boards. 
 
 A typical error in Arduino when trying to upload is 
