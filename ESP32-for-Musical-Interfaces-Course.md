@@ -2054,12 +2054,29 @@ void OnAppleMidiNoteOff(byte channel, byte note, byte velocity) {
 
 
 ## USB MIDI
-ESP32 seems (in general) to not have this possibility:
-https://github.com/cnlohr/espusb/issues/45
 
-Only the ESP32-S2 model allows usb hosting. 
+Only the ESP32-S2 and ESP32-S3 model allows usb hosting. ESP32 (S1?)seems (in general) to not have this possibility:
+https://github.com/cnlohr/espusb/issues/45 However for ESP32-S1 you can always use an external USB host: https://create.arduino.cc/projecthub/139994/plug-any-usb-device-on-an-esp8266-e0ca8a
 
-However you can always use an external USB host: https://create.arduino.cc/projecthub/139994/plug-any-usb-device-on-an-esp8266-e0ca8a
+We succedded using the ESP32-S3 with Adafruit Tiny USB library for Arduino (https://github.com/adafruit/Adafruit_TinyUSB_Arduino)
+
+* Install Adafruit's TinyUSB library
+
+* Install the MIDI Library by Forty Seven Effects (https://github.com/FortySevenEffects/arduino_midi_library) as it is shown in the picture:
+
+* Connect the board to the USB port labelled USB (not the COM)
+
+* Configure the board in Arduino as in the following caption:
+
+* Open Adafruit TinyUSB MIDI midi_test.ino example (from Arduino/File/Examples or from https://github.com/adafruit/Adafruit_TinyUSB_Arduino/blob/master/examples/MIDI/midi_test/midi_test.ino)
+
+* Upload this example and RESET the board. 
+
+* Run a DAW to receive MIDI data
+
+
+
+
 
 ## SOUND SYNTHESIS
 
