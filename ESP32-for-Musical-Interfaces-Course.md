@@ -2083,7 +2083,9 @@ How to:
 
 ![alt text](https://github.com/ultranoise/learn-esp32/blob/master/images/live-result.png?auto=compress%2Cformat&w=1280&h=960&fit=max)
 
+* To upload code again, it is necessary to enter boot mode. If not, no serial port will be available in Arduino. For that, press and hold BOOT button, then press and release RESET Button, and finally release BOOT. The serial port will be accessible again. Do not forget to reset the board to run the new code. 
 
+To use Control Change: simply type somthing like MIDI.sendControlChange(11, random(60,90), 1);
 
 ## SOUND SYNTHESIS
 
