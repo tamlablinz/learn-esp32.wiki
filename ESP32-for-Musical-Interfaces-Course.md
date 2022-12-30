@@ -2059,14 +2059,21 @@ Only the ESP32-S2 and ESP32-S3 model allows usb hosting. ESP32 (S1?)seems (in ge
 https://github.com/cnlohr/espusb/issues/45 However for ESP32-S1 you can always use an external USB host: https://create.arduino.cc/projecthub/139994/plug-any-usb-device-on-an-esp8266-e0ca8a
 
 We succedded using the ESP32-S3 with Adafruit Tiny USB library for Arduino (https://github.com/adafruit/Adafruit_TinyUSB_Arduino)
+![alt text](https://lzd-img-global.slatic.net/g/p/a36620afcf07744baf1e439917630dc9.jpg_2200x2200q80.jpg_.webp?auto=compress%2Cformat&w=1280&h=960&fit=max)
+
+How to:
 
 * Install Adafruit's TinyUSB library
 
 * Install the MIDI Library by Forty Seven Effects (https://github.com/FortySevenEffects/arduino_midi_library) as it is shown in the picture:
 
+![alt text](https://github.com/FortySevenEffects/arduino_midi_library/raw/master/res/library-manager.png?auto=compress%2Cformat&w=1280&h=960&fit=max)
+
 * Connect the board to the USB port labelled USB (not the COM)
 
 * Configure the board in Arduino as in the following caption:
+
+![alt text](https://github.com/ultranoise/learn-esp32/blob/master/images/s3-conf.png?auto=compress%2Cformat&w=1280&h=960&fit=max)
 
 * Open Adafruit TinyUSB MIDI midi_test.ino example (from Arduino/File/Examples or from https://github.com/adafruit/Adafruit_TinyUSB_Arduino/blob/master/examples/MIDI/midi_test/midi_test.ino)
 
@@ -2074,7 +2081,7 @@ We succedded using the ESP32-S3 with Adafruit Tiny USB library for Arduino (http
 
 * Run a DAW to receive MIDI data
 
-
+![alt text](https://github.com/ultranoise/learn-esp32/blob/master/images/live-result.png?auto=compress%2Cformat&w=1280&h=960&fit=max)
 
 
 
