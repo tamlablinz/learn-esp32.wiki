@@ -2085,7 +2085,11 @@ How to:
 
 * To upload code again, it is necessary to enter boot mode. If not, no serial port will be available in Arduino. For that, press and hold BOOT button, then press and release RESET Button, and finally release BOOT. The serial port will be accessible again. Do not forget to reset the board to run the new code. 
 
-To use Control Change: simply type somthing like MIDI.sendControlChange(11, random(60,90), 1);
+* To use Control Change: simply type something like MIDI.sendControlChange(11, random(60,90), 1);
+
+Here an example of receiving CC11 and notes and the same time in Live Ableton:
+
+![alt text](https://github.com/ultranoise/learn-esp32/blob/master/images/midi-s3.png?auto=compress%2Cformat&w=1280&h=960&fit=max)
 
 ## SOUND SYNTHESIS
 
