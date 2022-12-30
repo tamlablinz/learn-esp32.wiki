@@ -2055,7 +2055,7 @@ void OnAppleMidiNoteOff(byte channel, byte note, byte velocity) {
 
 ## USB MIDI
 
-Only the ESP32-S2 and ESP32-S3 model allows usb hosting. ESP32 (S1?)seems (in general) to not have this possibility:
+Only the ESP32-S2 and ESP32-S3 models allow native USB MIDI communication. Prvious ESP32 models do not allow this possibility:
 https://github.com/cnlohr/espusb/issues/45 However for ESP32-S1 you can always use an external USB host: https://create.arduino.cc/projecthub/139994/plug-any-usb-device-on-an-esp8266-e0ca8a
 
 We succedded using the ESP32-S3 with Adafruit Tiny USB library for Arduino (https://github.com/adafruit/Adafruit_TinyUSB_Arduino)
