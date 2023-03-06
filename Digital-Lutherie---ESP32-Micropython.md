@@ -133,10 +133,23 @@ while True:
         print(touch.raw_value)
     time.sleep(0.05)
 ```
+## Analog Input test
+
+```
+import time
+import board
+from analogio import AnalogIn
+
+analog_in = AnalogIn(board.IO4)
+
+while True:
+    print(analog_in.value)
+    time.sleep(0.1)
+```
 
 ## MIDI note on/off test
 
-Write in boot.py 👍 
+Write in boot.py
 
 ```
 import usb_midi
@@ -385,7 +398,7 @@ while True:
 
 ```
 
-## Assignment: Program a 16 step sequencer with three analog controllable inputs (capacitive touch, LDR, etc): tempo, timbre and volume AND use the RGB LED as indicator: sync blink to tempo and use a different color per step. 
+## Assignment: Program a NON-BLOCKING 16 step sequencer with three analog controllable inputs (capacitive touch, LDR, etc): tempo, timbre and volume AND use the RGB LED as indicator: sync blink to tempo and use a different color per step. 
 If possible -> explore more possibilities: arpegios, modulations, chords, etc. Add more and more controls.... an enclosure etc :)
 
 ```
