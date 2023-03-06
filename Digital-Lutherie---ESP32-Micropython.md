@@ -48,9 +48,10 @@ Typically these can be used, but you need to make sure they are not in the wrong
 
 ** Connect the board to the USB labelled port (not COM) and check:
 
-- there is a new mass storage folder in your files browser
+- you see a new mass storage folder called "CIRCUITPY" at your files browser
 
-- in Thonny's preferences you see the ESP32 port 
+- at Thonny's preferences interpreter you see the ESP32 port. Also select "CircuitPython (generic)" as your interpreter. 
+
 
 # Code
 
