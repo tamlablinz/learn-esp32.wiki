@@ -395,3 +395,38 @@ If possible -> explore more possibilities: arpegios, modulations, chords, etc. A
 
 ## OSC
 
+In boot.py
+
+```
+def wifi_connect():
+    import network
+    wlan = network.WLAN(network.STA_IF)
+    wlan.active(True)
+    if not wlan.isconnected():
+        print('connecting to network...')
+        wlan.connect('tamlab', 'windsteiger')
+
+        while not wlan.isconnected():
+            pass
+    print('network config:', wlan.ifconfig())
+```
+
+and in code.py
+```
+from uosc.client import Client
+from machine import Pin, TouchPad
+from time import sleep
+
+touch0 = TouchPad(Pin(4))
+
+wifi_connect();
+
+osc = Client('10.0.0.7', 9001)
+
+
+while True:
+  touch_value = touch0.read()
+  print(touch_value)
+  osc.send('/touch', touch_value)
+  sleep(0.1)
+```
