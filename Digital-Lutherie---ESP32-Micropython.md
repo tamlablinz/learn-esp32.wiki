@@ -65,6 +65,7 @@ If you are missing some module or external module, please [download the library 
 ## Hello World RGB LED
 
 The RGB LED is accessible on pin 48, and it is programmable through the neopixel library. 
+More info about neopixel usage can be found [here](https://docs.circuitpython.org/projects/neopixel/en/latest/index.html).
 
 ```
 import board
