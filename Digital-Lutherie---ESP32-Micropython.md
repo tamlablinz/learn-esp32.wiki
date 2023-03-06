@@ -181,5 +181,8 @@ while True:
 
 ```
 
+More information about usb_midi can be found [here](https://docs.circuitpython.org/en/latest/shared-bindings/usb_midi/index.html).
+More information about adafruit_midi can be found [here](https://docs.circuitpython.org/projects/midi/en/latest/api.html). 
+
 ## OSC
 
