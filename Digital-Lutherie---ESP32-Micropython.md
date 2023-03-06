@@ -11,9 +11,9 @@ It is similar to the original Espressif ESP32-S3-DevKit-1
 
 ![ESP32-S3](https://ae01.alicdn.com/kf/Sbc5b2bf0ef764315aaf5eeed266e6cc1G.jpg)
 
-Pinout:
+Pinout (although this is a different board, their pinouts are the same):
 
-![esp32-s3 pinout](https://github.com/bdring/FluidNC/wiki/images/ESP32-S3_DevKitC-1_pinlayout.jpg)
+![](https://blocs.xtec.cat/tecno/files/2022/07/ESP32-S3-DevKitC-1-Pin-Layout.png)
 
 
 RGB LED | Addressable RGB LED, driven by GPIO48.
