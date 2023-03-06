@@ -46,9 +46,12 @@ Connect the board to the USB labelled port (not COM) and check:
 
 - you see a new mass storage folder called "CIRCUITPY" at your files browser
 
+- copy to the /CIRCUITPY/lib folder the contents of the following file (not the zip file)
+
 - at Thonny's preferences interpreter you see the ESP32 port. Also select "CircuitPython (generic)" as your interpreter. 
 
 ![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/thonny1.png)
+
 
 # CircuitPython
 We are using CircuitPython as our programming language. It is python, a wrap of micropython with plenty of libraries already included in the main package for our usage with microcontrollers. 
