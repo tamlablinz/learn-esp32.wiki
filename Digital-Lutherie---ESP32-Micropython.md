@@ -21,10 +21,6 @@ RGB LED | Addressable RGB LED, driven by GPIO48.
 USB Port | ESP32-S3 full-speed USB OTG interface, compliant with the USB 1.1  specification. The interface is used for power supply to the board, for  flashing applications to the chip, for communication with the chip  using USB 1.1 protocols, as well as for JTAG debugging.
 
 
-
-
-
-
 **Do Not Use (generally)**
 
     gpio.43 Used for USB/Serial U0TXD
@@ -53,6 +49,11 @@ Connect the board to the USB labelled port (not COM) and check:
 - at Thonny's preferences interpreter you see the ESP32 port. Also select "CircuitPython (generic)" as your interpreter. 
 
 ![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/thonny1.png)
+
+# CircuitPython
+We are using CircuitPython as our programming language. It is python, a wrap of micropython with plenty of libraries already included in the main package for our usage with microcontrollers. 
+
+If you want to know more, visit the [CircuitPython Essentials Documentation](https://learn.adafruit.com/circuitpython-essentials/circuitpython-essentials). 
 
 # Code
 
