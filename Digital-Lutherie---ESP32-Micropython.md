@@ -192,6 +192,48 @@ More information about adafruit_midi can be found [here](https://docs.circuitpyt
 
 ```
 
+## Play MIDI notes from a list
+
+```
+# SPDX-FileCopyrightText: 2021 ladyada for Adafruit Industries
+# SPDX-License-Identifier: MIT
+# simple_test
+# modified by enrique tomas
+
+import time
+import random
+import usb_midi
+
+import adafruit_midi
+from adafruit_midi.control_change import ControlChange
+from adafruit_midi.note_off import NoteOff
+from adafruit_midi.note_on import NoteOn
+
+#set MIDI ports
+print(usb_midi.ports)
+midi = adafruit_midi.MIDI(
+    midi_in=usb_midi.ports[0], in_channel=0, midi_out=usb_midi.ports[1], out_channel=0
+)
+print("Midi test: send a note on/off")
+
+# Convert channel numbers at the presentation layer to the ones musicians use
+print("Default output channel:", midi.out_channel + 1)
+print("Listening on input channel:", midi.in_channel + 1)
+
+notes_list = [60, 62, 63, 65, 67, 68, 70] #a scale 
+
+i = 0 #index to read the list
+while True:
+    midi.send(NoteOn(notes_list[i], 120))  # G sharp 2nd octave
+    time.sleep(0.5)
+    # note how a list of messages can be used
+    midi.send(NoteOff(notes_list[i], 120))
+    time.sleep(0.5)
+    i = (i + 1) % 7  # run from 0 to 6
+    print(i)
+```
+
+
 ## MIDI Control Change with Capacitive Touch
 
 ```
@@ -336,7 +378,14 @@ while True:
 
 ```
 
-## Exercise 2: Play a sequence of 8 MIDI notes and modify their pitch with a LDR
+## Exercise 2: Play MIDI notes using the non-blocking method and modify their pitch with capacitive touch
+
+```
+
+
+```
+
+## Assignment: Program a 16 step sequencer with three analog controllable variables: tempo, timbre and volume. Explore more possibilities: arpegios, modulations, chords, etc if possible. 
 
 ```
 
