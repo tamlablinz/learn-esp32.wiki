@@ -55,6 +55,8 @@ We are using CircuitPython as our programming language. It is python, a wrap of 
 
 If you want to know more, visit the [CircuitPython Essentials Documentation](https://learn.adafruit.com/circuitpython-essentials/circuitpython-essentials). 
 
+If you are missing some module or external module, please [download the library bundle](https://circuitpython.org/libraries), look for the missing library and copy it to your /lib folder in the mass storage folder CIRCUITPY. 
+
 # Code
 
 ## Hello World RGB LED
