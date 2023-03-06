@@ -108,6 +108,30 @@ Finally, get the list of available modules:
 ```
 help("modules")
 ```
+## Capacitive Touch
+
+Read and detect capacitive touch on one pin (here IO4)
+
+```
+# SPDX-FileCopyrightText: 2018 Kattni Rembor for Adafruit Industries
+#
+# SPDX-License-Identifier: MIT
+
+"""CircuitPython Essentials Capacitive Touch example"""
+import time
+import board
+import touchio
+
+touch_pad = board.IO4
+
+touch = touchio.TouchIn(touch_pad)
+
+while True:
+    if touch.value:
+        print("Touched!")
+        print(touch.raw_value)
+    time.sleep(0.05)
+```
 
 ## MIDI
 
