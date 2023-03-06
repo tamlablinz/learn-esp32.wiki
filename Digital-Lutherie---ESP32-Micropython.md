@@ -135,6 +135,17 @@ while True:
 
 ## MIDI
 
+Write in boot.py 👍 
+
+```
+import usb_midi
+import usb_hid
+
+usb_hid.disable()
+usb_midi.enable()
+```
+and then the following in code.py and the reset manually the board presing RST button:
+
 ```
 # SPDX-FileCopyrightText: 2021 ladyada for Adafruit Industries
 # SPDX-License-Identifier: MIT
