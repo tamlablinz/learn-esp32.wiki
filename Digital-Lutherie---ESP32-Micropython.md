@@ -184,6 +184,13 @@ while True:
 More information about usb_midi can be found [here](https://docs.circuitpython.org/en/latest/shared-bindings/usb_midi/index.html).
 More information about adafruit_midi can be found [here](https://docs.circuitpython.org/projects/midi/en/latest/api.html). 
 
+## Exercise 1: Trigger a random MIDI note after touching a pin
+
+```
+
+
+```
+
 ## MIDI Control Change with Capacitive Touch
 
 ```
@@ -224,6 +231,13 @@ while True:
     print(int(touch.raw_value/512))
     midi.send(ControlChange(3,int(touch.raw_value/512))) #65536 ->128
     time.sleep(0.05)
+
+```
+
+## Exercise 2: Play a sequence of 8 MIDI notes and modify their pitch with a LDR
+
+```
+
 
 ```
 
