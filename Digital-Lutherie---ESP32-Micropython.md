@@ -89,50 +89,6 @@ while True:
 
 ```
 
-## Non-blocking Hello World
-
-```
-# SPDX-FileCopyrightText: 2020 FoamyGuy for Adafruit Industries
-#
-# SPDX-License-Identifier: MIT
-
-"""
-Using time.monotonic() to blink the built-in LED.
-
-Instead of "wait until" think "Is it time yet?"
-"""
-import time
-import digitalio
-import board
-
-# How long we want the LED to stay on
-BLINK_ON_DURATION = 0.5
-
-# How long we want the LED to stay off
-BLINK_OFF_DURATION = 0.25
-
-# When we last changed the LED state
-LAST_BLINK_TIME = -1
-
-# Setup the LED pin.
-led = digitalio.DigitalInOut(board.D13)
-led.direction = digitalio.Direction.OUTPUT
-
-while True:
-    # Store the current time to refer to later.
-    now = time.monotonic()
-    if not led.value:
-        # Is it time to turn on?
-        if now >= LAST_BLINK_TIME + BLINK_OFF_DURATION:
-            led.value = True
-            LAST_BLINK_TIME = now
-    if led.value:
-        # Is it time to turn off?
-        if now >= LAST_BLINK_TIME + BLINK_ON_DURATION:
-            led.value = False
-            LAST_BLINK_TIME = now
-
-```
 
 ## Discover the name of your pins and your available modules
 
@@ -276,6 +232,107 @@ while True:
     print(int(touch.raw_value/512))
     midi.send(ControlChange(3,int(touch.raw_value/512))) #65536 ->128
     time.sleep(0.05)
+
+```
+## ## Non-blocking Blinking Hello World
+
+```
+# SPDX-FileCopyrightText: 2020 FoamyGuy for Adafruit Industries
+#
+# SPDX-License-Identifier: MIT
+# modified by enrique tomas
+
+"""
+Using time.monotonic() to blink the built-in LED.
+"""
+import time
+import digitalio
+import board
+import neopixel
+
+# How long we want the LED to stay on
+BLINK_ON_DURATION = 0.5
+# How long we want the LED to stay off
+BLINK_OFF_DURATION = 0.5
+# When we last changed the LED state
+LAST_BLINK_TIME = -1
+
+print(board.NEOPIXEL)
+
+led = neopixel.NeoPixel(board.NEOPIXEL, 1)
+led.brightness = 0.3
+ledState = True
+
+while True:
+    # Store the current time to refer to later.
+    now = time.monotonic()
+    if not ledState:
+        # Is it time to turn on?
+        if now >= LAST_BLINK_TIME + BLINK_OFF_DURATION:
+            led[0] = (255, 0, 0)
+            ledState = True
+            LAST_BLINK_TIME = now
+    if ledState:
+        # Is it time to turn off?
+        if now >= LAST_BLINK_TIME + BLINK_ON_DURATION:
+            led[0] = (0, 0, 0)
+            ledState = False
+            LAST_BLINK_TIME = now
+
+```
+
+## Non-blocking MIDI player
+
+```
+# SPDX-FileCopyrightText: 2020 FoamyGuy for Adafruit Industries
+#
+# SPDX-License-Identifier: MIT
+# modified by enrique tomas
+
+"""
+Using time.monotonic() to blink the built-in LED.
+"""
+import time
+import usb_midi
+
+import adafruit_midi
+from adafruit_midi.control_change import ControlChange
+from adafruit_midi.note_off import NoteOff
+from adafruit_midi.note_on import NoteOn
+
+# How long we want the note to stay on
+NOTE_ON_DURATION = 0.5
+# How long we want the note to stay off
+NOTE_OFF_DURATION = 1.5
+# Variable to store when we last changed the note state
+NOTE_PLAY_TIME = -1
+
+
+#set MIDI ports
+print(usb_midi.ports)
+midi = adafruit_midi.MIDI(
+    midi_in=usb_midi.ports[0], in_channel=0, midi_out=usb_midi.ports[1], out_channel=0
+)
+
+
+noteState = True
+
+while True:
+    # Store the current time to refer to later.
+    now = time.monotonic()
+    if not noteState:
+        # Is it time to turn on?
+        if now >= NOTE_PLAY_TIME + NOTE_OFF_DURATION:
+            midi.send(NoteOn(44, 120))
+            noteState = True
+            NOTE_PLAY_TIME = now
+    if noteState:
+        # Is it time to turn off?
+        if now >= NOTE_PLAY_TIME + NOTE_ON_DURATION:
+            midi.send(NoteOff(44, 120))
+            noteState = False
+            NOTE_PLAY_TIME = now
+
 
 ```
 
