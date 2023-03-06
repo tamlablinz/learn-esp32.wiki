@@ -385,7 +385,8 @@ while True:
 
 ```
 
-## Assignment: Program a 16 step sequencer with three analog controllable variables: tempo, timbre and volume. Explore more possibilities: arpegios, modulations, chords, etc if possible. 
+## Assignment: Program a 16 step sequencer with three analog controllable variables: tempo, timbre and volume AND use the RGB LED as indicator: sync blink to tempo and use a different color per step. 
+If possible -> explore more possibilities: arpegios, modulations, chords, etc. Add more and more controls.... an enclosure etc :)
 
 ```
 
