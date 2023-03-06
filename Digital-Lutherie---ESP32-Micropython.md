@@ -46,7 +46,7 @@ Connect the board to the USB labelled port (not COM) and check:
 
 - you see a new mass storage folder called "CIRCUITPY" at your files browser
 
-- copy to the /CIRCUITPY/lib folder the contents of the following file (not the zip file)
+- Download [this ZIP file](https://github.com/ultranoise/learn-esp32/raw/master/images/lib.zip), extract it and copy its contents (and not the zip file) to the folder /CIRCUITPY/lib in the ESP32.
 
 - at Thonny's preferences interpreter you see the ESP32 port. Also select "CircuitPython (generic)" as your interpreter. 
 
