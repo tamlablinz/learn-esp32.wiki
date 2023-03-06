@@ -61,6 +61,27 @@ If you are missing some module or external module, please [download the library 
 
 ## Hello World RGB LED
 
+The RGB LED is accessible on pin 48, and it is programmable through the neopixel library. 
+
+```
+import board
+import neopixel
+import time
+from rainbowio import colorwheel
+
+print(board.NEOPIXEL)
+
+led = neopixel.NeoPixel(board.NEOPIXEL, 1)
+
+led.brightness = 0.2
+
+i = 0
+while True:
+    i = (i + 1) % 256  # run from 0 to 255
+    led.fill(colorwheel(i))
+    time.sleep(0.01)
+```
+
 ## MIDI
 
 ## OSC
