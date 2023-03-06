@@ -76,13 +76,16 @@ print(board.NEOPIXEL)
 
 led = neopixel.NeoPixel(board.NEOPIXEL, 1)
 
-led.brightness = 0.2
+led.brightness = 0.3
 
-i = 0
 while True:
-    i = (i + 1) % 256  # run from 0 to 255
-    led.fill(colorwheel(i))
-    time.sleep(0.01)
+    led[0] = (255, 0, 0)
+    time.sleep(0.5)
+    led[0] = (0, 255, 0)
+    time.sleep(0.5)
+    led[0] = (0, 0, 255)
+    time.sleep(0.5)
+
 ```
 
 ## Discover the name of your pins and your available modules
