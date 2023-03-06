@@ -134,7 +134,7 @@ while True:
     time.sleep(0.05)
 ```
 ## Analog Input test
-
+Connect a potentiometer to IO4. 
 ```
 import time
 import board
