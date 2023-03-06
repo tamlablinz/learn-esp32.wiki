@@ -15,11 +15,28 @@ Pinout:
 
 ![esp32-s3 pinout](https://github.com/bdring/FluidNC/wiki/images/ESP32-S3_DevKitC-1_pinlayout.jpg)
 
+**Do Not Use (generally)**
+
+    gpio.43 Used for USB/Serial U0TXD
+    gpio.44 Used for USB Serial U0RXD
+    gpio.19 Used for native USB D-
+    gpio.20 Used for native USB D+
+
+**Strapping Pins**
+
+Typically these can be used, but you need to make sure they are not in the wrong state during boot.
+
+    gpio.0 Boot Mode. Weak pullup during reset. (Boot Mode 0=Boot from Flash, 1=Download)
+    gpio.3 JTAG Mode. Weak pull down during reset. (JTAG Config)
+    gpio.45 SPI voltage. Weak pull down during reset. (SPI Voltage 0=3.3v 1=1.8v)
+    gpio.46 Boot mode. Weak pull down during reset. (Enabling/Disabling ROM Messages Print During Booting)
+
+
 # Installation
 
-**Install Thonny for your platform:** [download](https://thonny.org/)
+** Install Thonny for your platform:** [download](https://thonny.org/)
 
-**Connect the board to the USB labelled port (not COM) and check:
+** Connect the board to the USB labelled port (not COM) and check:
 
 - there is a new mass storage folder in your files browser
 
