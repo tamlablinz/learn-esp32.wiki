@@ -378,14 +378,14 @@ while True:
 
 ```
 
-## Exercise 2: Play MIDI notes using the non-blocking method and modify their pitch with capacitive touch
+## Exercise 2: Play a list of MIDI notes using the non-blocking method and modify their pitch with capacitive touch
 
 ```
 
 
 ```
 
-## Assignment: Program a 16 step sequencer with three analog controllable variables: tempo, timbre and volume AND use the RGB LED as indicator: sync blink to tempo and use a different color per step. 
+## Assignment: Program a 16 step sequencer with three analog controllable inputs (capacitive touch, LDR, etc): tempo, timbre and volume AND use the RGB LED as indicator: sync blink to tempo and use a different color per step. 
 If possible -> explore more possibilities: arpegios, modulations, chords, etc. Add more and more controls.... an enclosure etc :)
 
 ```
