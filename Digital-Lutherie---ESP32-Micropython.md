@@ -15,11 +15,10 @@ Pinout:
 
 ![esp32-s3 pinout](https://github.com/bdring/FluidNC/wiki/images/ESP32-S3_DevKitC-1_pinlayout.jpg)
 
--- | --
+
 RGB LED | Addressable RGB LED, driven by GPIO48.
 -- | --
 USB Port | ESP32-S3 full-speed USB OTG interface, compliant with the USB 1.1  specification. The interface is used for power supply to the board, for  flashing applications to the chip, for communication with the chip  using USB 1.1 protocols, as well as for JTAG debugging.
--- | --
 
 
 
