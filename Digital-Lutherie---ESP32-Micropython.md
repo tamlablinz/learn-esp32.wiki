@@ -184,5 +184,48 @@ while True:
 More information about usb_midi can be found [here](https://docs.circuitpython.org/en/latest/shared-bindings/usb_midi/index.html).
 More information about adafruit_midi can be found [here](https://docs.circuitpython.org/projects/midi/en/latest/api.html). 
 
+## MIDI Control Change with Capacitive Touch
+
+```
+# SPDX-FileCopyrightText: 2021 ladyada for Adafruit Industries
+# SPDX-License-Identifier: MIT
+# simple_test
+# modified by enrique tomas
+
+import time
+import random
+import usb_midi
+
+import board
+import touchio
+
+import adafruit_midi
+from adafruit_midi.control_change import ControlChange
+from adafruit_midi.note_off import NoteOff
+from adafruit_midi.note_on import NoteOn
+
+#set MIDI ports
+print(usb_midi.ports)
+midi = adafruit_midi.MIDI(
+    midi_in=usb_midi.ports[0], in_channel=0, midi_out=usb_midi.ports[1], out_channel=0
+)
+print("Midi test: send a note on/off")
+
+# Convert channel numbers at the presentation layer to the ones musicians use
+print("Default output channel:", midi.out_channel + 1)
+print("Listening on input channel:", midi.in_channel + 1)
+
+# Prepare capacitive touch input
+touch_pad = board.IO4
+touch = touchio.TouchIn(touch_pad)
+
+while True:
+    # note how a list of messages can be used
+    print(int(touch.raw_value/512))
+    midi.send(ControlChange(3,int(touch.raw_value/512))) #65536 ->128
+    time.sleep(0.05)
+
+```
+
 ## OSC
 
