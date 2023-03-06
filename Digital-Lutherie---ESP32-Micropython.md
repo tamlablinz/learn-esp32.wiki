@@ -44,14 +44,15 @@ Typically these can be used, but you need to make sure they are not in the wrong
 
 # Installation
 
-** Install Thonny for your platform:** [download](https://thonny.org/)
+Install Thonny for your platform: [download](https://thonny.org/)
 
-** Connect the board to the USB labelled port (not COM) and check:
+Connect the board to the USB labelled port (not COM) and check:
 
 - you see a new mass storage folder called "CIRCUITPY" at your files browser
 
 - at Thonny's preferences interpreter you see the ESP32 port. Also select "CircuitPython (generic)" as your interpreter. 
 
+![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/thonny1.png)
 
 # Code
 
