@@ -444,3 +444,7 @@ while True:
   osc.send('/touch', touch_value)
   sleep(0.1)
 ```
+
+## Waveforms
+
+https://learn.adafruit.com/cpx-midi-controller/basic-synthesizer
