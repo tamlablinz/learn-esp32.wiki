@@ -3,9 +3,15 @@
 This page serves as tutorial and code repository for those interested in learning how to design musical interfaces with ESP32 boards under micropython. 
 Looking for Arduino code? Please check my other page [here](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course) for a similar wiki with Arduino. 
 
-# Board Pinouts
+# Boards Pinouts
 
-We are using a ESP32-S3 WROOM-1 N8R2 with two USB-C ports. It has Wi-Fi + Bluetooth LE, 2 MB PSRAM and 8 MB SPI Flash.
+We are using two boards:
+
+1) a ESP32-S3 WROOM-1 N8R2 with two USB-C ports. It has Wi-Fi + Bluetooth LE, 2 MB PSRAM and 8 MB SPI Flash.
+
+2) a ESP32-S2 WROOM with one microUSB port
+
+### ESP32-S3 N8R2
 
 It is similar to the original Espressif ESP32-S3-DevKit-1
 
@@ -38,6 +44,16 @@ Typically these can be used, but you need to make sure they are not in the wrong
     gpio.46 Boot mode. Weak pull down during reset. (Enabling/Disabling ROM Messages Print During Booting)
 
 If reflashing is needed (only admin) open this page with chrome: https://circuitpython.org/board/espressif_esp32s3_devkitc_1_n8r2/
+
+### ESP32-S2
+
+![ESP32- S2 board by Olimex](https://www.olimex.com/Products/IoT/ESP32-S2/ESP32-S2-DevKit-Lipo-USB/images/ESP32-S2-DevKitLipo-USB-b.jpg)
+
+![ESP32-S2 pinout](https://www.olimex.com/Products/IoT/ESP32-S2/ESP32-S2-DevKit-Lipo-USB/resources/ESP32-S2-DevKitLiPo-GPIO.png)
+
+Circuit Python Install with [https://circuitpython.org/board/lilygo_ttgo_t8_esp32_s2_wroom/](https://circuitpython.org/board/lilygo_ttgo_t8_esp32_s2_wroom/)
+
+RGB LED: board.IO18
 
 # Installation
 
