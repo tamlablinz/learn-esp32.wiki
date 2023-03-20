@@ -362,9 +362,7 @@ while True:
 # SPDX-License-Identifier: MIT
 # modified by enrique tomas
 
-"""
-Using time.monotonic() to blink the built-in LED.
-"""
+
 import time
 import usb_midi
 
@@ -374,11 +372,9 @@ from adafruit_midi.note_off import NoteOff
 from adafruit_midi.note_on import NoteOn
 
 # How long we want the note to stay on
-NOTE_ON_DURATION = 0.5
-# How long we want the note to stay off
-NOTE_OFF_DURATION = 1.5
-# Variable to store when we last changed the note state
-NOTE_PLAY_TIME = -1
+NOTE_ON_DURATION = 3.5
+# Variable to store when we last played the last note
+LAST_NOTE_TIME = -1
 
 
 #set MIDI ports
@@ -388,23 +384,23 @@ midi = adafruit_midi.MIDI(
 )
 
 
-noteState = True
+playing = False
 
 while True:
     # Store the current time to refer to later.
     now = time.monotonic()
-    if not noteState:
-        # Is it time to turn on?
-        if now >= NOTE_PLAY_TIME + NOTE_OFF_DURATION:
-            midi.send(NoteOn(44, 120))
-            noteState = True
-            NOTE_PLAY_TIME = now
-    if noteState:
+    if not playing:
+        midi.send(NoteOn(44, 120))
+        print("on")
+        LAST_NOTE_TIME = now
+        playing = True
+    if playing:
         # Is it time to turn off?
-        if now >= NOTE_PLAY_TIME + NOTE_ON_DURATION:
+        if now > LAST_NOTE_TIME + NOTE_ON_DURATION:
             midi.send(NoteOff(44, 120))
-            noteState = False
-            NOTE_PLAY_TIME = now
+            print("off")
+            playing = False
+            LAST_NOTE_TIME = now
 
 
 ```
