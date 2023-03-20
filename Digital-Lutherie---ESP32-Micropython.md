@@ -74,9 +74,10 @@ import neopixel
 import time
 from rainbowio import colorwheel
 
-print(board.NEOPIXEL)
+//print(board.NEOPIXEL)
 
-led = neopixel.NeoPixel(board.NEOPIXEL, 1)
+led = neopixel.NeoPixel(board.NEOPIXEL, 1)  # for S3 boards
+#led = neopixel.NeoPixel(board.IO18, 1) # for S2 boards only
 
 led.brightness = 0.3
 
