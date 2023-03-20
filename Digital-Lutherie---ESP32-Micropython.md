@@ -223,7 +223,7 @@ More information about adafruit_midi can be found [here](https://docs.circuitpyt
 
 ```
 
-## Play MIDI notes from a list
+## Play in loop MIDI notes from a list
 
 ```
 # SPDX-FileCopyrightText: 2021 ladyada for Adafruit Industries
@@ -405,7 +405,7 @@ while True:
 
 ```
 
-## Exercise 2: Play a list of MIDI notes using the non-blocking method and modify their pitch with capacitive touch
+## Exercise 2: Play a list of MIDI notes in loop using the non-blocking method and modify their pitch with capacitive touch
 
 ```
 
