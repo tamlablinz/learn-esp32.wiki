@@ -141,7 +141,7 @@ led pin = 1 !!
 LED PIN= 2;!!
 
 
-![alt text](https://elektro.turanis.de/html/prj135/esp32_pinout.png)
+![alt text](https://lastminuteengineers.b-cdn.net/wp-content/uploads/iot/ESP32-Pinout.png)
 
 A0 is pin 33, so to read AO use analogRead(33); (if analogRead(A0) is not recognized)
 
