@@ -54,7 +54,7 @@ If reflashing is needed (only admin) open this page with chrome: https://circuit
 - The installer first creates a boot drive called S3DKC1BOOT but it can only be accessed when the USB cable is at the USB Port (not at COM). When the installer asks for the S3DKC1BOOT Drive change the cable to the USB Port, wait a few seconds, and the drive will appear in your Finder or Windows browser. Select it. 
 - The installer will install the adafruit libraries and will rename the boot drive as CIRCUITPY. Please select it when a pop-up window requires it. 
 - Add the WIFI details if wanted and check if the board can be accessed with Thonny. 
-- 
+- If you are flashing many boards, the webpage sometimes needs to be reloaded to find the serial port. 
 
 
 ### ESP32-S2
