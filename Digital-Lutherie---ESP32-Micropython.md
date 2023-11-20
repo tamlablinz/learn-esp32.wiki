@@ -124,7 +124,7 @@ import neopixel
 import time
 from rainbowio import colorwheel
 
-//print(board.NEOPIXEL)
+#print(board.NEOPIXEL)
 
 led = neopixel.NeoPixel(board.NEOPIXEL, 1)  # for S3 boards
 #led = neopixel.NeoPixel(board.IO18, 1) # for S2 boards only
@@ -151,7 +151,7 @@ Read and detect capacitive touch on one pin (here IO4)
 #
 # SPDX-License-Identifier: MIT
 
-"""CircuitPython Essentials Capacitive Touch example"""
+#CircuitPython Essentials Capacitive Touch example
 import time
 import board
 import touchio
