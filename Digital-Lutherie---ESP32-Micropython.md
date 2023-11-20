@@ -43,6 +43,8 @@ Typically these can be used, but you need to make sure they are not in the wrong
     gpio.45 SPI voltage. Weak pull down during reset. (SPI Voltage 0=3.3v 1=1.8v)
     gpio.46 Boot mode. Weak pull down during reset. (Enabling/Disabling ROM Messages Print During Booting)
 
+**Reflashing this ESP32-S3**
+
 If reflashing is needed (only admin) open this page with chrome: https://circuitpython.org/board/espressif_esp32s3_devkitc_1_n8r2/
 
 ### ESP32-S2
