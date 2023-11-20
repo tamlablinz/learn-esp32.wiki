@@ -204,7 +204,7 @@ while True:
 
 ## MIDI note on/off test
 
-Write in boot.py
+Write in boot.py (create this file if necessary)
 
 ```
 import usb_midi
@@ -213,7 +213,7 @@ import usb_hid
 usb_hid.disable()
 usb_midi.enable()
 ```
-and then the following in code.py and the reset manually the board presing RST button:
+reset the board by presing RST button. Then create another .py file with the following code and run it:
 
 ```
 # SPDX-FileCopyrightText: 2021 ladyada for Adafruit Industries
