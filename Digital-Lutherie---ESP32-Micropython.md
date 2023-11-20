@@ -91,6 +91,28 @@ If you are missing some module or external module, please [download the library 
 
 # Code
 
+
+## Discover the name of your pins and your available modules
+
+This is how you will call them in CircuitPython
+```
+import board
+dir(board)
+```
+
+The pin names available to you in the CircuitPython ```board``` module are not the same as the names of the pins on the microcontroller itself. The board pin names are aliases to the microcontroller pin names. If you look at the datasheet for your microcontroller, you'll likely find a pinout with a series of pin names, such as "PA18" or "GPIO5". If you want to get to the actual microcontroller pin name in CircuitPython:
+
+```
+import microcontroller
+dir(microcontroller.pin)
+```
+
+Finally, get the list of available modules:
+```
+help("modules")
+```
+
+
 ## Blinking RGB LED
 
 The RGB LED is accessible on pin 48, and it is programmable through the neopixel library. 
@@ -120,25 +142,6 @@ while True:
 ```
 
 
-## Discover the name of your pins and your available modules
-
-This is how you will call them in CircuitPython
-```
-import board
-dir(board)
-```
-
-The pin names available to you in the CircuitPython ```board``` module are not the same as the names of the pins on the microcontroller itself. The board pin names are aliases to the microcontroller pin names. If you look at the datasheet for your microcontroller, you'll likely find a pinout with a series of pin names, such as "PA18" or "GPIO5". If you want to get to the actual microcontroller pin name in CircuitPython:
-
-```
-import microcontroller
-dir(microcontroller.pin)
-```
-
-Finally, get the list of available modules:
-```
-help("modules")
-```
 ## Capacitive Touch
 
 Read and detect capacitive touch on one pin (here IO4)
