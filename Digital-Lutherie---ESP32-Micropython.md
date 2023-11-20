@@ -460,7 +460,7 @@ If possible -> explore more possibilities: arpegios, modulations, chords, etc. A
 
 ```
 
-## OSC
+## OSC and ESPNOW
 
 OSC requires uosc, a OSC version for micropython (https://github.com/SpotlightKid/micropython-osc). Download and copy it to the /lib folder of your board. However, we recommend using "espnow" instead of "OSC". More information here: https://docs.circuitpython.org/en/latest/shared-bindings/espnow/index.html
 
