@@ -189,15 +189,17 @@ while True:
 ## Connecting Buttons
 
 ```
+import time
+import board
 import digitalio
 
 #buttons definition
-button1 = digitalio.DigitalInOut(board.IO2)
+button1 = digitalio.DigitalInOut(board.IO13)
 button1.switch_to_input(pull=digitalio.Pull.UP)
 
 while True:
     print(button1.value)
-    time.sleep(0.5)
+    time.sleep(0.1)
 ```
 
 ## MIDI note on/off test
