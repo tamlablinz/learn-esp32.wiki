@@ -47,6 +47,16 @@ Typically these can be used, but you need to make sure they are not in the wrong
 
 If reflashing is needed (only admin) open this page with chrome: https://circuitpython.org/board/espressif_esp32s3_devkitc_1_n8r2/
 
+- connect USB-C cable to the COM port of the ESP32-S3
+- Run the installer from the website clicking on "Open Installer"
+- In the first pop-up window, click on Connect and select your Serial Port (I selected the wchusb version)
+- Click Next and the process of erasing and flashing the board will begin
+- The installer first creates a boot drive called S3DKC1BOOT but it can only be accessed when the USB cable is at the USB Port (not at COM). When the installer asks for the S3DKC1BOOT Drive change the cable to the USB Port, wait a few seconds, and the drive will appear in your Finder or Windows browser. Select it. 
+- The installer will install the adafruit libraries and will rename the boot drive as CIRCUITPY. Please select it when a pop-up window requires it. 
+- Add the WIFI details if wanted and check if the board can be accessed with Thonny. 
+- 
+
+
 ### ESP32-S2
 
 ![ESP32- S2 board by Olimex](https://www.olimex.com/Products/IoT/ESP32-S2/ESP32-S2-DevKit-Lipo-USB/images/ESP32-S2-DevKitLipo-USB-b.jpg)
