@@ -170,16 +170,19 @@ while True:
     time.sleep(0.05)
 ```
 ## Analog Input test
-Connect a potentiometer to IO4. 
+Connect a potentiometer to IO14. 
 ```
 import time
 import board
 from analogio import AnalogIn
 
-analog_in = AnalogIn(board.IO4)
+analog_in = AnalogIn(board.IO14)
+
+def get_voltage(pin):
+    return (pin.value * 3.3) / 65536  # max voltage and digital value
 
 while True:
-    print(analog_in.value)
+    print((analog_in.value,get_voltage(analog_in)))
     time.sleep(0.1)
 ```
 
