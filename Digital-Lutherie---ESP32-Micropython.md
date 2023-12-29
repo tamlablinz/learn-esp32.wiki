@@ -3,6 +3,38 @@
 This page serves as tutorial and code repository for those interested in learning how to design musical interfaces with ESP32 boards under micropython. 
 Looking for Arduino code? Please check my other page [here](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course) for a similar wiki with Arduino. 
 
+# Installation
+
+Flashing and Reflashing:
+
+First time flashing? Your board needs to be enabled by pressing this combination of two buttons: 
+
+* Press button "0" and do not release
+
+* Press button "RST" and release
+
+* Release button "0"
+
+Your board will be now enabled to be flashed with Circuit Python. 
+
+
+If reflashing is needed (only admin) open this page with chrome: https://circuitpython.org/board/espressif_esp32s3_devkitc_1_n8r2/
+
+* connect USB-C cable to the COM port of the ESP32-S3
+
+* Run the installer from the website clicking on "Open Installer"
+
+* In the first pop-up window, click on Connect and select your Serial Port (I selected the wchusb version)
+
+* Click Next and the process of erasing and flashing the board will begin. The installer first creates a boot drive called S3DKC1BOOT (or S2MINI or similar) but it can only be accessed when the USB cable is at the USB Port labelled "USB" (not at COM). When the installer asks for the S3DKC1BOOT Drive disconnect the cable to the USB Port or just unplug and plug it again, wait a few seconds, and the drive will appear in your Finder or Windows browser. Select it.
+
+* The installer will install the adafruit libraries and will rename the boot drive as CIRCUITPY. Please select it when a pop-up window requires it.
+
+*Add the WIFI details if wanted and check if the board can be accessed with Thonny.
+
+*If you are flashing many boards, the webpage sometimes needs to be reloaded to find the serial port.
+
+
 # Boards Pinouts
 
 We are using two boards:
