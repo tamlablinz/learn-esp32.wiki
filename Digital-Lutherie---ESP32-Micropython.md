@@ -41,6 +41,25 @@ If reflashing Circuit Python is needed open this page preferably with Chrome: ht
 *If you are flashing many boards, the webpage sometimes needs to be reloaded to find the serial port.
 
 
+# IDE Installation
+
+Install Thonny for your platform: [download](https://thonny.org/)
+
+Connect the board to the USB labelled port (not COM) and check:
+
+- you see a new mass storage folder called "CIRCUITPY" at your files browser
+
+- Download [this ZIP file](https://github.com/ultranoise/learn-esp32/raw/master/images/lib.zip), extract it and copy its contents (and not the zip file) to the folder /CIRCUITPY/lib in the ESP32.
+
+- at Thonny's preferences interpreter you see the ESP32 port. Also select "CircuitPython (generic)" as your interpreter. 
+
+![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/thonny1.png)
+
+# Other Libraries
+
+If you are missing some module or external module, or want to install your own libraries, you can [download the library bundle](https://circuitpython.org/libraries) or look for the missing library and copy it to your /lib folder in the mass storage folder CIRCUITPY. 
+
+
 # Boards Pinouts
 
 We are using two boards:
@@ -105,24 +124,6 @@ Circut Python installation: https://circuitpython.org/board/lolin_s2_mini/
 Circuit Python Install with [https://circuitpython.org/board/lilygo_ttgo_t8_esp32_s2_wroom/](https://circuitpython.org/board/lilygo_ttgo_t8_esp32_s2_wroom/)
 
 RGB LED: board.IO18
-
-# IDE Installation
-
-Install Thonny for your platform: [download](https://thonny.org/)
-
-Connect the board to the USB labelled port (not COM) and check:
-
-- you see a new mass storage folder called "CIRCUITPY" at your files browser
-
-- Download [this ZIP file](https://github.com/ultranoise/learn-esp32/raw/master/images/lib.zip), extract it and copy its contents (and not the zip file) to the folder /CIRCUITPY/lib in the ESP32.
-
-- at Thonny's preferences interpreter you see the ESP32 port. Also select "CircuitPython (generic)" as your interpreter. 
-
-![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/thonny1.png)
-
-# Other Libraries
-
-If you are missing some module or external module, or want to install your own libraries, you can [download the library bundle](https://circuitpython.org/libraries) or look for the missing library and copy it to your /lib folder in the mass storage folder CIRCUITPY. 
 
 
 # Code
