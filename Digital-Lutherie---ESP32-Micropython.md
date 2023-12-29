@@ -538,3 +538,27 @@ while True:
 ## Waveforms
 
 https://learn.adafruit.com/cpx-midi-controller/basic-synthesizer
+
+# More sensors
+
+## MPU-6050 Accel and Gyro
+
+Connect the sensor to 3V, GND, SCL and SDA. Most ESP32s allow using any pin as SCL and SDL. In this case we use SCL->IO9 and SDA->IO8.
+
+```
+import time
+import busio
+import board
+import adafruit_mpu6050
+
+i2c = busio.I2C(board.IO9, board.IO8)
+
+mpu = adafruit_mpu6050.MPU6050(i2c)
+
+while True:
+    print("Acceleration: X:%.2f, Y: %.2f, Z: %.2f m/s^2" % (mpu.acceleration))
+    print("Gyro X:%.2f, Y: %.2f, Z: %.2f rad/s" % (mpu.gyro))
+    print("Temperature: %.2f C" % mpu.temperature)
+    print("")
+    time.sleep(1)
+```
