@@ -57,7 +57,7 @@ Connect the board to the USB labelled port (not COM) and check:
 
 # Other Libraries
 
-If you are missing some module or external module, or want to install your own libraries, you can [download the library bundle](https://circuitpython.org/libraries) or look for the missing library and copy it to your /lib folder in the mass storage folder CIRCUITPY. 
+If you are missing some module or external module, or want to install your own libraries, you can [download the library bundle](https://circuitpython.org/libraries) or look for the missing library and copy it to your /lib folder in the mass storage folder CIRCUITPY. You can also read a tutorial about libraries in circuit python: https://learn.adafruit.com/adafruit-pyportal/circuitpython-libraries
 
 
 # Boards Pinouts
