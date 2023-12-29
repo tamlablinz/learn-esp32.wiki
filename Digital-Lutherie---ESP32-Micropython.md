@@ -243,8 +243,6 @@ while True:
 ```
 import ipaddress
 import wifi
-import socketpool
-import adafruit_requests
 
 ssid="himbeer"
 passwd="elsaElsa123!"
