@@ -543,7 +543,7 @@ https://learn.adafruit.com/cpx-midi-controller/basic-synthesizer
 
 ## MPU-6050 Accel and Gyro
 
-Connect the sensor to 3V, GND, SCL and SDA. Most ESP32s allow using any pin as SCL and SDL. In this case we use SCL->IO9 and SDA->IO8.
+Copy the adafruit_mpu6050 library to the lib folder.Connect the sensor to 3V, GND, SCL and SDA. Most ESP32s allow using any pin as SCL and SDL. In this case we use SCL->IO9 and SDA->IO8.
 
 If you want to know more about how circuit python deals with I2C you can visit: https://docs.circuitpython.org/en/latest/shared-bindings/busio/#busio.I2C and https://learn.adafruit.com/circuitpython-basics-i2c-and-spi/i2c-devices
 
@@ -563,4 +563,39 @@ while True:
     print("Temperature: %.2f C" % mpu.temperature)
     print("")
     time.sleep(1)
+```
+
+## VL53LOx distance sensor
+
+Copy the adafruit_vl53l0x library to the lib folder. Connect the sensor to 3V, GND, SCL and SDA.  Most ESP32s allow using any pin as SCL and SDL. In this case we use SCL->IO9 and SDA->IO8. 
+
+More information about this library can be found here: https://github.com/adafruit/Adafruit_CircuitPython_VL53L0X
+
+```
+
+import time
+
+import board
+import busio
+
+import adafruit_vl53l0x
+
+# Initialize I2C bus and sensor.
+i2c = busio.I2C(board.IO9, board.IO8)
+vl53 = adafruit_vl53l0x.VL53L0X(i2c)
+
+# Optionally adjust the measurement timing budget to change speed and accuracy.
+# See the example here for more details:
+#   https://github.com/pololu/vl53l0x-arduino/blob/master/examples/Single/Single.ino
+# For example a higher speed but less accurate timing budget of 20ms:
+# vl53.measurement_timing_budget = 20000
+# Or a slower but more accurate timing budget of 200ms:
+# vl53.measurement_timing_budget = 200000
+# The default timing budget is 33ms, a good compromise of speed and accuracy.
+
+# Main loop will read the range and print it every second.
+while True:
+    print("Range: {0}mm".format(vl53.range))
+    time.sleep(1.0)
+
 ```
