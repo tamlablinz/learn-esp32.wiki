@@ -3,9 +3,7 @@
 This page serves as tutorial and code repository for those interested in learning how to design musical interfaces with ESP32 boards under micropython. 
 Looking for Arduino code? Please check my other page [here](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course) for a similar wiki with Arduino. 
 
-# Installation
-
-Flashing and Reflashing:
+# Flashing and Reflashing Circuit Python
 
 First time flashing? Your board needs to be enabled by pressing this combination of two buttons: 
 
@@ -18,7 +16,7 @@ First time flashing? Your board needs to be enabled by pressing this combination
 Your board will be now enabled to be flashed with Circuit Python. 
 
 
-If reflashing is needed (only admin) open this page preferably with Chrome: https://circuitpython.org/downloads and look for your board. In the following sections links to particular boards we use are provided. 
+If reflashing Circuit Python is needed open this page preferably with Chrome: https://circuitpython.org/downloads and look for your board. In the following sections links to particular boards we use are provided. 
 
 * connect USB-C cable to the COM port of the ESP32-S3
 
