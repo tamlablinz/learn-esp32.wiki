@@ -18,7 +18,7 @@ First time flashing? Your board needs to be enabled by pressing this combination
 Your board will be now enabled to be flashed with Circuit Python. 
 
 
-If reflashing is needed (only admin) open this page with chrome: https://circuitpython.org/board/espressif_esp32s3_devkitc_1_n8r2/
+If reflashing is needed (only admin) open this page preferably with Chrome: https://circuitpython.org/downloads and look for your board. In the following sections links to particular boards we use are provided. 
 
 * connect USB-C cable to the COM port of the ESP32-S3
 
