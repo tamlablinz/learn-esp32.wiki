@@ -199,9 +199,10 @@ touch = touchio.TouchIn(touch_pad)
 touch.threshold = 20000
 
 while True:
+    print(touch.raw_value)
     if touch.value:
         print("Touched!")
-        print(touch.raw_value)
+        
     time.sleep(0.05)
 ```
 ## Analog Input test
