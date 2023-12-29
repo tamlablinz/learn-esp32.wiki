@@ -3,6 +3,14 @@
 This page serves as tutorial and code repository for those interested in learning how to design musical interfaces with ESP32 boards under micropython. 
 Looking for Arduino code? Please check my other page [here](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course) for a similar wiki with Arduino. 
 
+# CircuitPython
+In this tutorial CircuitPython will be our programming language. It is a micro version of python, or a micropython wrap with plenty of sensor and hardware libraries already included in the main package for our creative use of microcontrollers and microprocessors. 
+
+If you want to know more, visit the [CircuitPython Essentials Documentation](https://learn.adafruit.com/circuitpython-essentials/circuitpython-essentials). 
+
+The reference of each core module can be found here: https://docs.circuitpython.org/en/latest/shared-bindings/index.html#modules
+
+
 # Flashing and Reflashing Circuit Python
 
 First time flashing? Your board needs to be enabled by pressing this combination of two buttons: 
@@ -112,15 +120,10 @@ Connect the board to the USB labelled port (not COM) and check:
 
 ![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/thonny1.png)
 
+# Other Libraries
 
-# CircuitPython
-We are using CircuitPython as our programming language. It is python, a wrap of micropython with plenty of libraries already included in the main package for our usage with microcontrollers. 
+If you are missing some module or external module, or want to install your own libraries, you can [download the library bundle](https://circuitpython.org/libraries) or look for the missing library and copy it to your /lib folder in the mass storage folder CIRCUITPY. 
 
-If you want to know more, visit the [CircuitPython Essentials Documentation](https://learn.adafruit.com/circuitpython-essentials/circuitpython-essentials). 
-
-The reference of each core module can be found here: https://docs.circuitpython.org/en/latest/shared-bindings/index.html#modules
-
-If you are missing some module or external module, please [download the library bundle](https://circuitpython.org/libraries), look for the missing library and copy it to your /lib folder in the mass storage folder CIRCUITPY. 
 
 # Code
 
