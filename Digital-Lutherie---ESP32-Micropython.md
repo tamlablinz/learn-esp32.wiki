@@ -545,6 +545,8 @@ https://learn.adafruit.com/cpx-midi-controller/basic-synthesizer
 
 Connect the sensor to 3V, GND, SCL and SDA. Most ESP32s allow using any pin as SCL and SDL. In this case we use SCL->IO9 and SDA->IO8.
 
+If you want to know more about how circuit python deals with I2C you can visit: https://docs.circuitpython.org/en/latest/shared-bindings/busio/#busio.I2C
+
 ```
 import time
 import busio
