@@ -238,6 +238,30 @@ while True:
     time.sleep(0.1)
 ```
 
+## Connect to Wifi
+
+```
+import ipaddress
+import wifi
+import socketpool
+import adafruit_requests
+
+ssid="himbeer"
+passwd="elsaElsa123!"
+
+print('Hello World!')
+
+for network in wifi.radio.start_scanning_networks():
+    print(network, network.ssid, network.channel)
+wifi.radio.stop_scanning_networks()
+
+print("joining network...")
+print(wifi.radio.connect(ssid=ssid,password=passwd))
+# the above gives "ConnectionError: Unknown failure" if ssid/passwd is wrong
+
+print("my IP addr:", wifi.radio.ipv4_address)
+```
+
 ## MIDI note on/off test
 
 Write in boot.py (create this file if necessary)
