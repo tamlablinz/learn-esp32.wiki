@@ -518,45 +518,55 @@ If possible -> explore more possibilities: arpegios, modulations, chords, etc. A
 
 ```
 
-## OSC and ESPNOW
+## OSC
 
-OSC requires uosc, a OSC version for micropython (https://github.com/SpotlightKid/micropython-osc). Download and copy it to the /lib folder of your board. However, we recommend using "espnow" instead of "OSC". More information here: https://docs.circuitpython.org/en/latest/shared-bindings/espnow/index.html
+OSC requires the library microosc, found in Circuit Python community Bundle (https://circuitpython.org/libraries). We have included it into our particular lib.zip file. 
 
-In boot.py
 
 ```
-def wifi_connect():
-    import network
-    wlan = network.WLAN(network.STA_IF)
-    wlan.active(True)
-    if not wlan.isconnected():
-        print('connecting to network...')
-        wlan.connect('tamlab', 'xxxxx')
+# SPDX-FileCopyrightText: 2017 Scott Shawcroft, written for Adafruit Industries
+# SPDX-FileCopyrightText: Copyright (c) 2023 Tod Kurt
+#
+# SPDX-License-Identifier: Unlicense
 
-        while not wlan.isconnected():
-            pass
-    print('network config:', wlan.ifconfig())
-```
+"""Demonstrate MicroOSC library in CircuitPython, assumes native `wifi` support"""
 
-and in code.py
-```
-from uosc.client import Client
-from machine import Pin, TouchPad
-from time import sleep
+import time
+import os
+import wifi
+import socketpool
 
-touch0 = TouchPad(Pin(4))
+import microosc
 
-wifi_connect();
+UDP_HOST = ""  # set to empty string to auto-set unicast UDP
+# UDP_HOST = "224.0.0.1"  # multicast UDP
+UDP_PORT = 5000
 
-osc = Client('10.0.0.7', 9001)
+wifi.radio.connect("Mxxxx","qGxxxxx")
+print("my ip address:", wifi.radio.ipv4_address)
 
+socket_pool = socketpool.SocketPool(wifi.radio)
 
+if not UDP_HOST:
+    # fall back to non-multicast UDP on my IP addr
+    UDP_HOST = str(wifi.radio.ipv4_address)
+
+osc_client = microosc.OSCClient(socket_pool, "192.168.1.34", 5000)
+
+msg = microosc.OscMsg( "/xy", [0.99, 0.3, ], ("f", "f", ) )  # fmt: skip
+
+i = 100
 while True:
-  touch_value = touch0.read()
-  print(touch_value)
-  osc.send('/touch', touch_value)
-  sleep(0.1)
+    msg.args[0] = i * 0.01  # move the value a bit
+    pkt_size = osc_client.send(msg)
+    time.sleep(1)
+    i -= 1
+
 ```
+
+## ESPNOW
+
+We recommend using "espnow" instead of "OSC". More information here: https://docs.circuitpython.org/en/latest/shared-bindings/espnow/index.html
 
 ## Waveforms
 
