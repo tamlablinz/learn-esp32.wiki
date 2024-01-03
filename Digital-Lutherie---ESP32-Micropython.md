@@ -8,6 +8,8 @@ In this tutorial CircuitPython will be our programming language. It is a micro v
 
 If you want to know more, visit the [CircuitPython Essentials Documentation](https://learn.adafruit.com/circuitpython-essentials/circuitpython-essentials). 
 
+The documentation of the core modules is here: https://docs.circuitpython.org/en/latest/docs/index.html
+
 The reference of each core module can be found here: https://docs.circuitpython.org/en/latest/shared-bindings/index.html#modules
 
 
@@ -303,10 +305,13 @@ while True:
     
 ```
 
+## MIDI Communication
 
-## MIDI note on/off test
+ESP S2 and S3 models provide USB Host capabilities. Therefore it is possible to implement the USB MIDI protocol (https://docs.circuitpython.org/en/latest/shared-bindings/usb_midi/index.html). 
 
-Write in boot.py (create this file if necessary)
+The general information about circuit python and USB can be found here: https://learn.adafruit.com/customizing-usb-devices-in-circuitpython/circuitpy-midi-serial
+
+An important detail with USB MIDI is that it is only possible to configure USB devices in the boot.py file. If you try to configure or change the USB device after boot.py you will get an error. For this reason, it is mandatory to have a boot.py file (create this file if necessary) with the following:
 
 ```
 import usb_midi
@@ -315,8 +320,51 @@ import usb_hid
 usb_hid.disable()
 usb_midi.enable()
 ```
-reset the board by presing RST button. Then create another .py file with the following code and run it:
 
+Everytime you change the boot.py it is necessary to hard reset the board by presing RST button. 
+
+
+## MIDI: sensor value to Control Change
+
+Once you have the boot.py file as it is explained in the previous section, you can create another .py file with:
+
+```
+# SPDX-FileCopyrightText: 2021 ladyada for Adafruit Industries
+# SPDX-License-Identifier: MIT
+# simple_test
+# modified by enrique tomas
+
+import time
+import random
+import usb_midi
+import board
+import touchio
+import adafruit_midi
+from adafruit_midi.control_change import ControlChange
+
+
+#set MIDI ports
+print(usb_midi.ports)
+midi = adafruit_midi.MIDI(
+    midi_in=usb_midi.ports[0], in_channel=0, midi_out=usb_midi.ports[1], out_channel=0
+)
+
+
+# Prepare capacitive touch input
+touch_pad = board.IO4
+touch = touchio.TouchIn(touch_pad)
+
+while True:
+    # note how a list of messages can be used
+    print(int(touch.raw_value/512))
+    midi.send(ControlChange(3,int(touch.raw_value/512))) #65536 ->128
+    time.sleep(0.1)
+```
+
+
+## MIDI note on/off test
+
+(do not forget the boot.py file)
 ```
 # SPDX-FileCopyrightText: 2021 ladyada for Adafruit Industries
 # SPDX-License-Identifier: MIT
