@@ -246,8 +246,8 @@ while True:
 import ipaddress
 import wifi
 
-ssid="himbeer"
-passwd="elsaElsa123!"
+ssid="xxxxx"
+passwd="xxxxxxx"
 
 print('Hello World!')
 
