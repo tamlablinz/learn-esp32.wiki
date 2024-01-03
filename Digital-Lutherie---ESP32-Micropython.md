@@ -262,7 +262,7 @@ print("my IP addr:", wifi.radio.ipv4_address)
 
 ## OSC communication
 
-OSC requires the library ```microosc``` (https://circuitpython-microosc.readthedocs.io/en/latest/), which can be downloaded from Circuit Python community bundle (https://circuitpython.org/libraries). We have also included it into our particular lib.zip bundle. 
+OSC requires the library ```microosc``` (https://circuitpython-microosc.readthedocs.io/en/latest/), which can be downloaded with the Circuit Python community bundle (https://circuitpython.org/libraries). We have also included it into our particular lib.zip bundle. 
 
 ```
 """send capacitive touch value with OSC, assumes native `wifi` support"""
