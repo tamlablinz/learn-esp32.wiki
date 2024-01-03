@@ -260,6 +260,50 @@ print(wifi.radio.connect(ssid=ssid,password=passwd))
 print("my IP addr:", wifi.radio.ipv4_address)
 ```
 
+## OSC communication
+
+OSC requires the library ```microosc``` (https://circuitpython-microosc.readthedocs.io/en/latest/), which can be downloaded from Circuit Python community bundle (https://circuitpython.org/libraries). We have also included it into our particular lib.zip bundle. 
+
+```
+"""send capacitive touch value with OSC, assumes native `wifi` support"""
+
+import time
+import os
+import wifi
+import socketpool
+
+import microosc
+
+import board
+import touchio
+
+
+#capacitive touch pin definition
+touch_pad = board.IO4
+touch = touchio.TouchIn(touch_pad)
+touch.threshold = 20000
+
+#Connect to the network
+wifi.radio.connect("MOVISTAR_3740","qG28QAPoJhMYi9CjSByD")
+print("my ip address:", wifi.radio.ipv4_address)
+
+socket_pool = socketpool.SocketPool(wifi.radio)
+osc_client = microosc.OSCClient(socket_pool, "192.168.1.34", 5000)
+
+#message definition
+msg = microosc.OscMsg( "/capacitive", [0,], ("f",) ) 
+#msg = microosc.OscMsg( "/capacitive", [0.99, 3, ], ("f", "i", ) ) #for more
+
+
+while True:
+   
+    msg.args[0] = touch.raw_value
+    osc_client.send(msg)
+    time.sleep(0.1)
+    
+```
+
+
 ## MIDI note on/off test
 
 Write in boot.py (create this file if necessary)
@@ -518,51 +562,7 @@ If possible -> explore more possibilities: arpegios, modulations, chords, etc. A
 
 ```
 
-## OSC
 
-OSC requires the library microosc, found in Circuit Python community Bundle (https://circuitpython.org/libraries). We have included it into our particular lib.zip file. 
-
-
-```
-# SPDX-FileCopyrightText: 2017 Scott Shawcroft, written for Adafruit Industries
-# SPDX-FileCopyrightText: Copyright (c) 2023 Tod Kurt
-#
-# SPDX-License-Identifier: Unlicense
-
-"""Demonstrate MicroOSC library in CircuitPython, assumes native `wifi` support"""
-
-import time
-import os
-import wifi
-import socketpool
-
-import microosc
-
-UDP_HOST = ""  # set to empty string to auto-set unicast UDP
-# UDP_HOST = "224.0.0.1"  # multicast UDP
-UDP_PORT = 5000
-
-wifi.radio.connect("Mxxxx","qGxxxxx")
-print("my ip address:", wifi.radio.ipv4_address)
-
-socket_pool = socketpool.SocketPool(wifi.radio)
-
-if not UDP_HOST:
-    # fall back to non-multicast UDP on my IP addr
-    UDP_HOST = str(wifi.radio.ipv4_address)
-
-osc_client = microosc.OSCClient(socket_pool, "192.168.1.34", 5000)
-
-msg = microosc.OscMsg( "/xy", [0.99, 0.3, ], ("f", "f", ) )  # fmt: skip
-
-i = 100
-while True:
-    msg.args[0] = i * 0.01  # move the value a bit
-    pkt_size = osc_client.send(msg)
-    time.sleep(1)
-    i -= 1
-
-```
 
 ## ESPNOW
 
