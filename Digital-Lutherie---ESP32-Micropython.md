@@ -262,6 +262,35 @@ print(wifi.radio.connect(ssid=ssid,password=passwd))
 print("my IP addr:", wifi.radio.ipv4_address)
 ```
 
+## Create Access Point with ESP32
+
+More info on the ```wifi``` module: https://docs.circuitpython.org/en/latest/shared-bindings/wifi/index.html# or https://learn.adafruit.com/pico-w-wifi-with-circuitpython/pico-w-basic-wifi-test
+
+```
+# import wifi module
+import wifi
+
+# set access point credentials
+ap_ssid = "myAP"
+ap_password = "password123"
+
+# You may also need to enable the wifi radio with wifi.radio.enabled(true)
+
+# configure access point
+wifi.radio.start_ap(ssid=ap_ssid, password=ap_password)
+
+"""
+start_ap arguments include: ssid, password, channel, authmode, and max_connections
+"""
+
+# print access point settings
+print("Access point created with SSID: {}, password: {}".format(ap_ssid, ap_password))
+
+# print IP address
+print("My IP address is", wifi.radio.ipv4_address)
+
+```
+
 ## OSC communication
 
 OSC requires the library ```microosc``` (https://circuitpython-microosc.readthedocs.io/en/latest/), which can be downloaded with the Circuit Python community bundle (https://circuitpython.org/libraries). We have also included it into our particular lib.zip bundle. 
