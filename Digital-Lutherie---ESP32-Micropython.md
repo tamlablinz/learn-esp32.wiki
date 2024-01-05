@@ -262,7 +262,7 @@ print(wifi.radio.connect(ssid=ssid,password=passwd))
 print("my IP addr:", wifi.radio.ipv4_address)
 ```
 
-## Create Access Point with ESP32
+## Create Access Point
 
 More info on the ```wifi``` module: https://docs.circuitpython.org/en/latest/shared-bindings/wifi/index.html# or https://learn.adafruit.com/pico-w-wifi-with-circuitpython/pico-w-basic-wifi-test
 
@@ -291,7 +291,14 @@ print("My IP address is", wifi.radio.ipv4_address)
 
 ```
 
-## OSC communication
+## OSC communication as access point
+
+```
+
+```
+
+
+## OSC communication with external router
 
 OSC requires the library ```microosc``` (https://circuitpython-microosc.readthedocs.io/en/latest/), which can be downloaded with the Circuit Python community bundle (https://circuitpython.org/libraries). We have also included it into our particular lib.zip bundle. 
 
@@ -315,7 +322,7 @@ touch = touchio.TouchIn(touch_pad)
 touch.threshold = 20000
 
 #Connect to the network
-wifi.radio.connect("MOVISTAR_3740","qG28QAPoJhMYi9CjSByD")
+wifi.radio.connect("xxxxx","xxxxxxxx")
 print("my ip address:", wifi.radio.ipv4_address)
 
 socket_pool = socketpool.SocketPool(wifi.radio)
