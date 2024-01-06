@@ -130,6 +130,9 @@ RGB LED: board.IO18
 
 # Code
 
+## Specifics for ESP32 
+
+There are plenty specificities of Circuit Python for ESP32. Take a look: https://learn.adafruit.com/circuitpython-with-esp32-quick-start/
 
 ## Discover the name of your pins and your available modules
 
