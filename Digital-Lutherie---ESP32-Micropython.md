@@ -59,7 +59,7 @@ Connect the board to the USB labelled port (not COM) and check:
 
 # Other Libraries
 
-If you are missing some module or external module, or want to install your own libraries, you can [download the library bundle](https://circuitpython.org/libraries) or look for the missing library and copy it to your /lib folder in the mass storage folder CIRCUITPY. You can also read a tutorial about libraries in circuit python: https://learn.adafruit.com/adafruit-pyportal/circuitpython-libraries
+If you are missing some module or external module, or want to install your own libraries, you can download libraries from https://circuitpython.org/libraries (also from the community bundle). You just have to copy the .mpy files to the /lib folder in the mass storage folder CIRCUITPY. You can also read a tutorial about libraries in circuit python: https://learn.adafruit.com/adafruit-pyportal/circuitpython-libraries
 
 
 # Boards Pinouts
@@ -69,6 +69,8 @@ We are using two boards:
 1) a ESP32-S3 WROOM-1 N8R2 with two USB-C ports. It has Wi-Fi + Bluetooth LE, 2 MB PSRAM and 8 MB SPI Flash.
 
 2) a ESP32-S2 WROOM with one microUSB port
+
+3) a ESP32-S2 with USB-C port 
 
 ### ESP32-S3 N8R2
 
