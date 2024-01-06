@@ -127,6 +127,12 @@ Circuit Python Install with [https://circuitpython.org/board/lilygo_ttgo_t8_esp3
 
 RGB LED: board.IO18
 
+# Behavior
+
+* ```boot.py``` (if it exists) runs only once on start up before workflows are initialized. This lays the ground work for configuring USB at startup rather than it being fixed. Since serial is not available, output is written to boot_out.txt.
+
+* ```code.py``` (or main.py) is run after every reload until it finishes or is interrupted. After it is done running, the vm and hardware is reinitialized. 
+
 
 # Code
 
