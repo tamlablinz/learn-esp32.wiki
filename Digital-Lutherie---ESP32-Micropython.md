@@ -297,6 +297,67 @@ print("My IP address is", wifi.radio.ipv4_address)
 ## OSC communication as access point
 
 ```
+# import wifi module
+import wifi
+import time
+import os
+import socketpool
+
+import microosc
+
+import board
+import touchio
+
+# set access point credentials
+ap_ssid = "myAP2"
+ap_password = "password123"
+
+# You may also need to enable the wifi radio with wifi.radio.enabled(true)
+
+# configure access point
+wifi.radio.start_ap(ssid=ap_ssid, password=ap_password)
+
+"""
+start_ap arguments include: ssid, password, channel, authmode, and max_connections
+"""
+
+# print access point settings
+print("Access point created with SSID: {}, password: {}".format(ap_ssid, ap_password))
+
+# print IP address
+
+print("AP active: ", wifi.radio.ap_active)
+print("My ipv4_address_ap address is", wifi.radio.ipv4_address_ap)
+
+# esp32: 192.168.4.1
+# connected laptop: 192.168.4.2
+
+time.sleep(0.2)
+
+print("Listening for connections...")
+
+socket_pool = socketpool.SocketPool(wifi.radio)
+osc_client = microosc.OSCClient(socket_pool, "192.168.4.2", 5000)
+msg = microosc.OscMsg( "/capacitive", [0,], ("f",) )
+
+#capacitive touch pin definition
+touch_pad = board.IO4
+touch = touchio.TouchIn(touch_pad)
+touch.threshold = 20000
+
+
+while True:
+    try:
+        msg.args[0] = touch.raw_value
+        osc_client.send(msg)
+        time.sleep(0.1)
+
+    except Exception as e:
+        print("Error:", e)
+
+#wifi.radio.stop_ap()
+#print("AP active: ", wifi.radio.ap_active)
+#time.sleep(3)
 
 ```
 
