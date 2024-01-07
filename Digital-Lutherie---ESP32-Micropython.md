@@ -821,9 +821,9 @@ print(response.text[:2500])
 
 # Internet of Things
 
-```
 ## Connect to Adafruit IO via MQTT
 
+```
 # SPDX-FileCopyrightText: 2021 ladyada for Adafruit Industries
 # SPDX-License-Identifier: MIT
 
