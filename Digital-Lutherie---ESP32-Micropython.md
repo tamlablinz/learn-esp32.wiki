@@ -737,6 +737,46 @@ while True:
     time.sleep(1)
 ```
 
+calculate inclination angles between X and Y
+
+```
+import time
+import busio
+import board
+from math import atan2, degrees
+import adafruit_mpu6050
+
+i2c = busio.I2C(board.IO9, board.IO8)
+
+sensor = adafruit_mpu6050.MPU6050(i2c)
+
+def vector_2_degrees(x, y,l=False):
+    if l:
+        angle = degrees(atan2(y, x))
+    else:
+        angle = degrees(atan2(y, x))
+    if angle < 0:
+        angle += 360
+    return angle
+
+def get_inclination(_sensor):
+    x, y, z = _sensor.acceleration
+    return vector_2_degrees(x, z,True), vector_2_degrees(y, z), int(x),int(y),int(z)
+
+
+x,y,z=0,0,0
+
+
+while True:
+    
+    turn, ac,x,y,z = get_inclination(sensor)
+    turn=int(turn)
+    ac=int(ac)
+    
+    print(turn,ac,x,y,z,sep=" : ")
+    time.sleep(0.1)
+```
+
 ## VL53LOx distance sensor
 
 Copy the adafruit_vl53l0x library to the lib folder. Connect the sensor to 3V, GND, SCL and SDA.  Most ESP32s allow using any pin as SCL and SDL. In this case we use SCL->IO9 and SDA->IO8. 
