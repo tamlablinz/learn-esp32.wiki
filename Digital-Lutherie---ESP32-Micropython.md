@@ -135,6 +135,12 @@ RGB LED: board.IO18
 
 * ```code.py``` (or main.py) is run after every reload until it finishes or is interrupted. After it is done running, the vm and hardware is reinitialized. 
 
+# Pure Data Examples
+
+A few pure data examples to practice mapping can be downloaded from here: https://github.com/tamlablinz/learn-esp32/tree/master/pd-patches
+
+If you need to install Pure Data: https://puredata.info/downloads/pure-data
+
 
 # Code
 
