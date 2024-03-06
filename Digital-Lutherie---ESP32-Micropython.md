@@ -655,8 +655,10 @@ from adafruit_midi.control_change import ControlChange
 from adafruit_midi.note_off import NoteOff
 from adafruit_midi.note_on import NoteOn
 
-# How long we want the note to stay on
-NOTE_ON_DURATION = 3.5
+# How long we want the note to stay on and off
+NOTE_ON_DURATION = 1.5
+NOTE_OFF_DURATION = 1.5
+
 # Variable to store when we last played the last note
 LAST_NOTE_TIME = -1
 
@@ -673,18 +675,24 @@ playing = False
 while True:
     # Store the current time to refer to later.
     now = time.monotonic()
+    
     if not playing:
-        midi.send(NoteOn(44, 120))
-        print("on")
-        LAST_NOTE_TIME = now
-        playing = True
+        # Is it time to Note on?
+        if now >= LAST_NOTE_TIME + NOTE_OFF_DURATION:
+            midi.send(NoteOn(44, 120))
+            print("midi Note On")
+            playing = True
+            LAST_NOTE_TIME = now      
+        
+        
     if playing:
-        # Is it time to turn off?
+        # Is it time to Note off?
         if now > LAST_NOTE_TIME + NOTE_ON_DURATION:
             midi.send(NoteOff(44, 120))
-            print("off")
+            print("midi Note Off")
             playing = False
             LAST_NOTE_TIME = now
+
 
 
 ```
