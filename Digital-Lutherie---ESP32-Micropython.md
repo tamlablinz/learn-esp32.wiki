@@ -715,11 +715,6 @@ If possible -> explore more possibilities: arpegios, modulations, chords, etc. A
 
 ```
 
-## FFT Piezo Analysis/Trigger
-
-Analysis/Trigger of Piezo connected to an analog Pin and GND. It requires a 1MOHM resistor between the two legs of the piezo. 
-
-```
 import array
 import board
 from analogio import AnalogIn
@@ -734,12 +729,11 @@ led.brightness = 0.3
 
 analog_in = AnalogIn(board.IO17) #piezo pin
 
-#array for the piezo readings
 fft_size = 8
+#array for the piezo readings
 samples_bit = array.array('H', [0] * (fft_size+3))
 
 print("begin_________________")
-
 # Main Loop
 while True:
     #read the piezo
@@ -749,7 +743,7 @@ while True:
     #put in numpy array    
     samples = np.array(samples_bit[3:])
     real,b = np.fft.fft(samples)    
-    #print(real)  #print fft real part
+    print(real)  #print fft real part
     
     if real[0] > 5000.0 : #check over a threshold the first partial
         led[0] = (255, 0, 0)
@@ -759,6 +753,8 @@ while True:
         
     # to see elapsed time
     print("time ", time.monotonic_ns())
+
+
 
 ```
 
