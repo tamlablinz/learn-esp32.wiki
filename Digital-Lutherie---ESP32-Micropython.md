@@ -741,7 +741,7 @@ while True:
     for x in range(fft_size):
         samples_bit[x] = analog_in.value
             
-    #put in numpy array    
+    #put readings in numpy array and calculate FFT   
     samples = np.array(samples_bit[3:])
     real,b = np.fft.fft(samples)    
     print(real)  #print fft real part
