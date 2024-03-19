@@ -715,7 +715,52 @@ If possible -> explore more possibilities: arpegios, modulations, chords, etc. A
 
 ```
 
+## FFT Piezo Analysis/Trigger
 
+Analysis/Trigger of Piezo connected to an analog Pin and GND. It requires a 1MOHM resistor between the two legs of the piezo. 
+
+```
+import array
+import board
+from analogio import AnalogIn
+import neopixel
+
+from ulab import numpy as np
+try:
+    from ulab.utils import spectrogram
+except ImportError:
+    from ulab.scipy.signal import spectrogram
+  
+
+#led 
+led = neopixel.NeoPixel(board.IO18, 1) # for S2 boards only
+#led = neopixel.NeoPixel(board.NEOPIXEL, 1)  # for S3 boards
+led.brightness = 0.3
+
+analog_in = AnalogIn(board.IO17) #piezo pin
+
+fft_size = 8
+#array for the piezo readings
+samples_bit = array.array('H', [0] * (fft_size+3))
+
+# Main Loop
+while True:
+    #read the piezo
+    for x in range(fft_size):
+        samples_bit[x] = analog_in.value
+            
+    #put in numpy array    
+    samples = np.array(samples_bit[3:])
+    result = spectrogram(samples) #calculate spectrogram
+        
+    result = result[1:(fft_size//2)-1] #remove complex part
+    
+    if result[0] > 3000.0 : #check over a threshold
+        led[0] = (255, 0, 0)
+    else:
+        led[0] = (0, 0, 0)
+
+```
 
 ## ESPNOW
 
