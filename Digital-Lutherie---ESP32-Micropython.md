@@ -734,10 +734,12 @@ led.brightness = 0.3
 
 analog_in = AnalogIn(board.IO17) #piezo pin
 
-fft_size = 8
 #array for the piezo readings
+fft_size = 8
 samples_bit = array.array('H', [0] * (fft_size+3))
+
 print("begin_________________")
+
 # Main Loop
 while True:
     #read the piezo
@@ -757,8 +759,6 @@ while True:
         
     # to see elapsed time
     print("time ", time.monotonic_ns())
-
-
 
 ```
 
