@@ -755,8 +755,8 @@ while True:
         
     result = result[1:(fft_size//2)-1] #remove complex part
     
-    if result[0] > 3000.0 : #check over a threshold
-        led[0] = (255, 0, 0)
+    if result[2] > 3000.0 : #check over a threshold third partial
+        led[0] = (255, 0, 0) #blink LED
     else:
         led[0] = (0, 0, 0)
 
