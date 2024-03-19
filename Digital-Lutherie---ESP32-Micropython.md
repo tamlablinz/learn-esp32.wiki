@@ -724,13 +724,8 @@ import array
 import board
 from analogio import AnalogIn
 import neopixel
-
+import time
 from ulab import numpy as np
-try:
-    from ulab.utils import spectrogram
-except ImportError:
-    from ulab.scipy.signal import spectrogram
-  
 
 #led 
 led = neopixel.NeoPixel(board.IO18, 1) # for S2 boards only
@@ -742,7 +737,7 @@ analog_in = AnalogIn(board.IO17) #piezo pin
 fft_size = 8
 #array for the piezo readings
 samples_bit = array.array('H', [0] * (fft_size+3))
-
+print("begin_________________")
 # Main Loop
 while True:
     #read the piezo
@@ -751,14 +746,19 @@ while True:
             
     #put in numpy array    
     samples = np.array(samples_bit[3:])
-    result = spectrogram(samples) #calculate spectrogram
-        
-    result = result[1:(fft_size//2)-1] #remove complex part
+    real,b = np.fft.fft(samples)    
+    #print(real)  #print fft real part
     
-    if result[2] > 3000.0 : #check over a threshold third partial
-        led[0] = (255, 0, 0) #blink LED
+    if real[0] > 5000.0 : #check over a threshold the first partial
+        led[0] = (255, 0, 0)
+        print("ON___________________________")
     else:
         led[0] = (0, 0, 0)
+        
+    # to see elapsed time
+    print("time ", time.monotonic_ns())
+
+
 
 ```
 
