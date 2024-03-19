@@ -710,7 +710,6 @@ Program a NON-BLOCKING 16 step sequencer with three analog controllable inputs (
 
 If possible -> explore more possibilities: arpegios, modulations, chords, etc. Add more and more controls.... an enclosure etc :)
 
-```
 
 ## Piezo Sensor Trigger with FFT
 
