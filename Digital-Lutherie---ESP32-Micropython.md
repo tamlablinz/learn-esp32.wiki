@@ -712,9 +712,11 @@ If possible -> explore more possibilities: arpegios, modulations, chords, etc. A
 
 ```
 
+## Piezo Sensor Trigger with FFT
+
+Connect a Piezo disc to your Analog Input and GND, using a 1 MOhm resistor between both pins. 
 
 ```
-
 import array
 import board
 from analogio import AnalogIn
@@ -753,8 +755,6 @@ while True:
         
     # to see elapsed time
     print("time ", time.monotonic_ns())
-
-
 
 ```
 
