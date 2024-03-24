@@ -759,9 +759,9 @@ while True:
 
 ## ESPNOW
 
-We recommend using "espnow" instead of "OSC". More information here: https://docs.circuitpython.org/en/latest/shared-bindings/espnow/index.html
+"ESPnow" is much more reliable than simple "OSC" through Wifi but it requires two ESP boards: one to transmit and another one to receive. More information here: https://docs.circuitpython.org/en/latest/shared-bindings/espnow/index.html
 
-Transmitter code -> the message is build using a ```struct``` which has to have a known size and combination of types. In this case we transmit an ```int```, a ```float``` and two ```chars``` (1, 1.1, "hi")
+Transmitter code -> the message is built using a ```struct``` which has to have a match in size and combination of types to the struct expected in the receiver. In this case we transmit an ```int```, a ```float``` and two ```chars``` (1, 1.1, "hi")
 
 
 ```
