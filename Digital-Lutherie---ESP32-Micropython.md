@@ -761,22 +761,21 @@ while True:
 
 We recommend using "espnow" instead of "OSC". More information here: https://docs.circuitpython.org/en/latest/shared-bindings/espnow/index.html
 
-Transmitter code:
+Transmitter code -> the message is build using a ```struct``` which has to have a known size and combination of types. In this case we transmit an ```int```, a ```float``` and two ```chars``` (1, 1.1, "hi")
+
 
 ```
 import espnow
 import time
 import struct
 
-print("ESPNOW sender, running and sending to [0x48, 0x27, 0xe2, 0x5e, 0x2a, 0x4e]!")
+e.send("Starting ESPNOW transmitter...")
 
+#create ESPNOW instance
 e = espnow.ESPNow()
-peeradd = bytearray([0x48, 0x27, 0xe2, 0x59, 0x52, 0xe0])
+peeradd = bytearray([0x48, 0x27, 0xe2, 0x59, 0x52, 0xe0])  ## Receiver MAC Address
 peer = espnow.Peer(peeradd)
 e.peers.append(peer)
-
-e.send("Starting ESPNOW transmitter...")
- 
 
 while True:
     # the struct we transmit in the message is:
@@ -788,8 +787,29 @@ while True:
     time.sleep(1)
 ```
 
-Receiver code:
-    
+Receiver code -> receives the message and unpacks it with the known types of the struct (it has to match the sender struct)
+
+```    
+import espnow
+import wifi
+import struct
+
+print("ESP NOW receiver running ")
+print("Receiver MAC addr:", [hex(i) for i in wifi.radio.mac_address]) 
+
+e = espnow.ESPNow()
+
+while True:
+    if e:
+        packet = e.read()
+        var = packet.msg
+        # the struct we expect in the message is:
+        #if2s -> int, float, 2 x chars -> check other types here
+        # https://docs.python.org/3/library/struct.html
+        s = struct.unpack('if2s', var) 
+        print("received: ", s, "from :", packet.mac)
+
+```
 
 
 
