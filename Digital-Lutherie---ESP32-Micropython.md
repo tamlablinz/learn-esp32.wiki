@@ -793,6 +793,18 @@ Receiver code -> receives the message and unpacks it with the known types of the
 import espnow
 import wifi
 import struct
+import usb_midi
+
+import adafruit_midi
+from adafruit_midi.note_off import NoteOff
+from adafruit_midi.note_on import NoteOn
+
+#set MIDI ports
+print(usb_midi.ports)
+midi = adafruit_midi.MIDI(
+    midi_in=usb_midi.ports[0], in_channel=0, midi_out=usb_midi.ports[1], out_channel=0
+)
+print("Midi test: send a note on/off")
 
 print("ESP NOW receiver running ")
 print("Receiver MAC addr:", [hex(i) for i in wifi.radio.mac_address]) 
@@ -808,6 +820,12 @@ while True:
         # https://docs.python.org/3/library/struct.html
         s = struct.unpack('if2s', var) 
         print("received: ", s, "from :", packet.mac)
+        midi.send(NoteOn(44, 120))  # G sharp 2nd octave
+        time.sleep(0.5)
+        # note how a list of messages can be used
+        midi.send(NoteOff("G#2", 120))
+        time.sleep(0.5)
+
 
 ```
 
