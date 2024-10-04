@@ -1143,3 +1143,71 @@ while True:
     time.sleep(5)
 
 ```
+
+## Stepper Motor Control
+
+Use a 28BYJ-48 stepper motor (2048 steps, max 50RPM) with an ESP32 and ULN2003 driver
+
+```
+import time
+import board
+import digitalio
+
+## Define PINS
+pin1 = digitalio.DigitalInOut(board.IO21)
+pin2 = digitalio.DigitalInOut(board.IO18)
+pin3 = digitalio.DigitalInOut(board.IO16)
+pin4 = digitalio.DigitalInOut(board.IO17)
+pin1.direction = digitalio.Direction.OUTPUT
+pin2.direction = digitalio.Direction.OUTPUT
+pin3.direction = digitalio.Direction.OUTPUT
+pin4.direction = digitalio.Direction.OUTPUT
+
+#Define steps per rotation
+stepsperrot = 2048
+
+button1 = digitalio.DigitalInOut(board.IO4)
+
+
+def statefromsteppin(pin, step):
+    #   step 1 2 3 4
+    # pin 1  1 1 0 0
+    # pin 2  0 1 1 0
+    # pin 3  0 0 1 1
+    # pin 4  1 0 0 1
+    #
+    Offset = [1, 0, 3, 2]
+    Timing = [0, 1, 1, 0]
+    TPOS = ((step - 1) % 4 + Offset[pin - 1]) % 4
+    if Timing[TPOS] == 1:
+        return True
+    else:
+        return False
+
+def rotatestepsatrpm(steps, rpm):
+    if steps >= 1:
+        for i in range(1, steps + 1):
+            firepins(i)
+            time.sleep(60 / (rpm * stepsperrot))
+    if steps <= 1:
+        for i in range(-1, steps - 1, -1):
+            firepins(i)
+            time.sleep(60 / (rpm * stepsperrot))
+
+def firepins(nextstep):
+    print("Step:{}".format(nextstep))
+    pin1.value = statefromsteppin(1, nextstep)
+    pin2.value = statefromsteppin(2, nextstep)
+    pin3.value = statefromsteppin(3, nextstep)
+    pin4.value = statefromsteppin(4, nextstep)
+    
+# Rotate Stepper 1 full turn in each direction, pausing 30 sec between directions
+forwardRPM=40
+backwardsRPM=30
+
+rotatestepsatrpm(stepsperrot, forwardRPM)
+time.sleep(2)
+rotatestepsatrpm(-1 * stepsperrot, backwardsRPM)
+time.sleep(2)
+
+```
