@@ -168,6 +168,24 @@ Finally, get the list of available modules:
 help("modules")
 ```
 
+## Blinking LED (S2 board)
+
+Switch onboard LED (pin 15) on and off. 
+
+```
+import time
+import board
+from digitalio import DigitalInOut, Direction
+
+led = DigitalInOut(board.IO15)    #reference to pin GPIO15 in S2 mini
+led.direction = Direction.OUTPUT  #use it as output
+
+while True:
+    led.value = True   #on
+    time.sleep(1.5)	
+    led.value = False  #off
+    time.sleep(1.5)
+```
 
 ## Blinking RGB LED (only S3 board)
 
