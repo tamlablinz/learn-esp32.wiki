@@ -866,6 +866,29 @@ while True:
         analog_out.value = i
 ```
 
+Having fun with chiptunes:
+
+```
+import board
+from analogio import AnalogOut
+
+analog_out = AnalogOut(board.IO17)
+
+while True:
+    # Count up from 0 to 65535, with 64 increment
+    # which ends up corresponding to the DAC's 10-bit range
+    for t in range(0,20):
+        for i in range(0, 65535, 512):
+            analog_out.value = i
+    for t in range(0,20):
+        for i in range(0, 65535, 256):
+            analog_out.value = i
+    for t in range(0,20):
+        for i in range(0, 65535, 512):
+            analog_out.value = i
+```
+
+A synth:
 https://learn.adafruit.com/cpx-midi-controller/basic-synthesizer
 
 # More sensors
