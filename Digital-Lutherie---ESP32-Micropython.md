@@ -676,6 +676,42 @@ while True:
     time.sleep(0.05)
 
 ```
+
+## ## Non-blocking LED blink (S2 board)
+```
+import time
+import board
+from digitalio import DigitalInOut, Direction
+
+# How long we want the LED to stay on
+BLINK_ON_DURATION = 0.5
+# How long we want the LED to stay off
+BLINK_OFF_DURATION = 0.5
+# When we last changed the LED state
+LAST_BLINK_TIME = -1
+
+led = DigitalInOut(board.IO15)    #reference to pin GPIO15 in S2 mini
+led.direction = Direction.OUTPUT  #use it as output
+
+ledState = True
+
+while True:
+    # Store the current time to refer to later.
+    now = time.monotonic()
+    if not ledState:
+        # Is it time to turn on?
+        if now >= LAST_BLINK_TIME + BLINK_OFF_DURATION:
+            led.value = True
+            ledState = True
+            LAST_BLINK_TIME = now
+    if ledState:
+        # Is it time to turn off?
+        if now >= LAST_BLINK_TIME + BLINK_ON_DURATION:
+            led.value = False
+            ledState = False
+            LAST_BLINK_TIME = now
+```
+
 ## ## Non-blocking Blinking RGB LED
 
 ```
