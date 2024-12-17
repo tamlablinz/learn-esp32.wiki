@@ -703,13 +703,13 @@ while True:
         if now >= LAST_BLINK_TIME + BLINK_OFF_DURATION:
             led.value = True
             ledState = True
-            LAST_BLINK_TIME = now
+            LAST_BLINK_TIME = time.monotonic()
     if ledState:
         # Is it time to turn off?
         if now >= LAST_BLINK_TIME + BLINK_ON_DURATION:
             led.value = False
             ledState = False
-            LAST_BLINK_TIME = now
+            LAST_BLINK_TIME = time.monotonic()
 ```
 
 ## ## Non-blocking Blinking RGB LED
