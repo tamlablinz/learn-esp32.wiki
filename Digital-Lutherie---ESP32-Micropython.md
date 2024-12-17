@@ -476,6 +476,73 @@ while True:
     time.sleep(0.1)
 ```
 
+## MIDI Capacitive Value with Calibration Routine
+
+```
+# SPDX-FileCopyrightText: 2021 ladyada for Adafruit Industries
+# SPDX-License-Identifier: MIT
+# simple_test
+# modified by enrique tomas
+
+import time
+import random
+import usb_midi
+import board
+import touchio
+
+import adafruit_midi
+from adafruit_midi.control_change import ControlChange
+
+
+#set MIDI ports
+print(usb_midi.ports)
+midi = adafruit_midi.MIDI(
+    midi_in=usb_midi.ports[0], in_channel=0, midi_out=usb_midi.ports[1], out_channel=0
+)
+
+# Prepare capacitive touch input
+touch_pad = board.IO4
+touch = touchio.TouchIn(touch_pad)
+
+
+
+# Phase de calibration
+print("Calibration : touch the pad during 5 seconds.")
+min_raw = 65535
+max_raw = 0
+
+start_time = time.monotonic()
+calibration_duration = 5  # durée en secondes
+
+# Fonction pour normaliser les données
+def get_normalized_value(touch):
+    raw_value = touch.raw_value
+    print("raw value ",raw_value)
+    constrained_value = max(min_raw, min(raw_value, max_raw))
+    print("normalized value ",int((constrained_value - min_raw) * 127 / (max_raw - min_raw)))
+    return int((constrained_value - min_raw) * 127 / (max_raw - min_raw))
+
+while time.monotonic() - start_time < calibration_duration:
+    raw_value = touch.raw_value
+    min_raw = min(min_raw, raw_value)
+    max_raw = max(max_raw, raw_value)
+    print(f"Calibration running... Min: {min_raw}, Max: {max_raw}")
+    time.sleep(0.1)
+
+print(f"Calibration finished. Min: {min_raw}, Max: {max_raw}")
+
+
+while True:
+
+    touch1_value = get_normalized_value(touch)
+       
+    print("value1", int(touch1_value/512))
+    midi.send(ControlChange(3,int(touch1_value))) #65536 ->128
+    time.sleep(0.1)
+
+```
+
+
 
 ## MIDI note on/off test
 
