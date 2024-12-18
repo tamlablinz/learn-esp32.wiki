@@ -890,8 +890,6 @@ import espnow
 import time
 import struct
 
-e.send("Starting ESPNOW transmitter...")
-
 #create ESPNOW instance
 e = espnow.ESPNow()
 peeradd = bytearray([0x48, 0x27, 0xe2, 0x59, 0x52, 0xe0])  ## Receiver MAC Address
