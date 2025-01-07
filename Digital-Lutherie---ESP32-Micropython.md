@@ -1145,6 +1145,32 @@ while True:
     time.sleep(1.0)
 
 ```
+## ICM20948 9-DOF
+I have tried the adafruit icm20x library, with the pimoroni icm20948 sensor, and it works quite well. However, the default i2c address (0x69) must be changed to 0x68. 
+
+```
+
+import time
+
+import board
+import busio
+import adafruit_icm20x
+
+i2c = board.I2C()  # uses board.SCL and board.SDA
+# i2c = board.STEMMA_I2C()  # For using the built-in STEMMA QT connector on a microcontroller
+
+#i2c = busio.I2C(board.SCL, board.SDA)
+icm = adafruit_icm20x.ICM20948(i2c,address=0x68)
+
+while True:
+    print("Acceleration: X:{:.2f}, Y: {:.2f}, Z: {:.2f} m/s^2".format(*icm.acceleration))
+    print("Gyro X:{:.2f}, Y: {:.2f}, Z: {:.2f} rads/s".format(*icm.gyro))
+    print("Magnetometer X:{:.2f}, Y: {:.2f}, Z: {:.2f} uT".format(*icm.magnetic))
+    print("")
+    time.sleep(0.01)
+```
+
+
 
 ## Website Reading
 
