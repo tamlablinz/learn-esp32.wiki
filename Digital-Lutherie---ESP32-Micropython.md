@@ -168,7 +168,7 @@ Finally, get the list of available modules:
 help("modules")
 ```
 
-## Blinking LED (S2 board)
+## Blinking LED (S2-Mini board)
 
 Switch onboard LED (pin 15) on and off. 
 
