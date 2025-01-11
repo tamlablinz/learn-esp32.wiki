@@ -542,9 +542,13 @@ while True:
 
 ```
 
-## MIDI Analog In & Capactive Toch Calibration
+## MIDI Analog In & Capacitive Toch Calibration
 
 ```
+# SPDX-FileCopyrightText: 2021 ladyada for Adafruit Industries
+# SPDX-License-Identifier: MIT
+# simple_test
+# modified by enrique tomas
 
 import time
 import random
@@ -578,8 +582,7 @@ max_raw_touch = 0
 min_raw_analog = 65535
 max_raw_analog = 0
 
-start_time = time.monotonic()
-calibration_duration = 5  # durée en secondes
+
 
 # Function for getting and normalizing capacitive input value
 def get_normalized_value_touch(touch):
@@ -597,8 +600,11 @@ def get_normalized_value_analogIn(analog):
     print("normalized value ",int((constrained_value - min_raw_analog) * 127 / (max_raw_analog - min_raw_analog)))
     return int((constrained_value - min_raw_analog) * 127 / (max_raw_analog - min_raw_analog))
 
+start_time_touch = time.monotonic()
+calibration_duration = 5  # durée en secondes
+
 #calibration period for capacitive touch at the beginning of the program
-while time.monotonic() - start_time < calibration_duration:
+while time.monotonic() - start_time_touch < calibration_duration:
     raw_value = touch.raw_value
     min_raw_touch = min(min_raw_touch, raw_value)
     max_raw_touch = max(max_raw_touch, raw_value)
@@ -607,8 +613,9 @@ while time.monotonic() - start_time < calibration_duration:
 
 print(f"Touch Calibration finished. Min: {min_raw_touch}, Max: {max_raw_touch}")
 
+start_time_analog = time.monotonic()
 #calibration period for analog input at the beginning of the program
-while time.monotonic() - start_time < calibration_duration:
+while time.monotonic() - start_time_analog < calibration_duration:
     raw_value = analog.value
     min_raw_analog = min(min_raw_analog, raw_value)
     max_raw_analog = max(max_raw_analog, raw_value)
@@ -630,6 +637,8 @@ while True:
     midi.send(ControlChange(3,int(touch1_value))) #65536 ->128
     
     time.sleep(0.1)
+
+
 ```
 
 
