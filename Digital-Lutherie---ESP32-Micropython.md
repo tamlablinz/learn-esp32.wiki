@@ -542,7 +542,7 @@ while True:
 
 ```
 
-##MIDI Analog In & Capactive Toch Calibration
+## MIDI Analog In & Capactive Toch Calibration
 
 ```
 
