@@ -542,6 +542,95 @@ while True:
 
 ```
 
+##MIDI Analog In & Capactive Toch Calibration
+
+```
+
+import time
+import random
+import usb_midi
+import board
+import touchio
+
+import adafruit_midi
+from adafruit_midi.control_change import ControlChange
+
+from analogio import AnalogIn
+
+
+#set MIDI ports
+print(usb_midi.ports)
+midi = adafruit_midi.MIDI(
+    midi_in=usb_midi.ports[0], in_channel=0, midi_out=usb_midi.ports[1], out_channel=0
+)
+
+# Prepare capacitive touch input
+touch_pad = board.IO4
+touch = touchio.TouchIn(touch_pad)
+
+#Prepara analog input
+analog = AnalogIn(board.IO14)
+
+# Phase de calibration
+print("Calibration : touch the pad during 5 seconds.")
+min_raw_touch = 65535
+max_raw_touch = 0
+min_raw_analog = 65535
+max_raw_analog = 0
+
+start_time = time.monotonic()
+calibration_duration = 5  # durée en secondes
+
+# Function for getting and normalizing capacitive input value
+def get_normalized_value_touch(touch):
+    raw_value = touch.raw_value
+    print("raw value ",raw_value)
+    constrained_value = max(min_raw_touch, min(raw_value,max_raw_touch))
+    print("normalized value ",int((constrained_value - min_raw_touch) * 127 / (max_raw_touch - min_raw_touch)))
+    return int((constrained_value - min_raw_touch) * 127 / (max_raw_touch - min_raw_touch))
+
+# Function for getting and normalizing analog input value
+def get_normalized_value_analogIn(analog):
+    raw_value = analog.value
+    print("raw value ",raw_value)
+    constrained_value = max(min_raw_analog, min(raw_value, max_raw_analog))
+    print("normalized value ",int((constrained_value - min_raw_analog) * 127 / (max_raw_analog - min_raw_analog)))
+    return int((constrained_value - min_raw_analog) * 127 / (max_raw_analog - min_raw_analog))
+
+#calibration period for capacitive touch at the beginning of the program
+while time.monotonic() - start_time < calibration_duration:
+    raw_value = touch.raw_value
+    min_raw_touch = min(min_raw_touch, raw_value)
+    max_raw_touch = max(max_raw_touch, raw_value)
+    print(f"Calibration running... Min: {min_raw_touch}, Max: {max_raw_touch}")
+    time.sleep(0.1)
+
+print(f"Touch Calibration finished. Min: {min_raw_touch}, Max: {max_raw_touch}")
+
+#calibration period for analog input at the beginning of the program
+while time.monotonic() - start_time < calibration_duration:
+    raw_value = analog.value
+    min_raw_analog = min(min_raw_analog, raw_value)
+    max_raw_analog = max(max_raw_analog, raw_value)
+    print(f"Calibration running... Min: {min_raw_analog}, Max: {max_raw_analog}")
+    time.sleep(0.1)
+
+print(f"Analog Calibration finished. Min: {min_raw_analog}, Max: {max_raw_analog}")
+
+
+while True:
+
+    touch1_value = get_normalized_value_touch(touch)
+    analog1_value = get_normalized_value_analogIn(analog)
+       
+    print("touch1_value", int(touch1_value))
+    midi.send(ControlChange(3,int(touch1_value))) #65536 ->128
+    
+    print("analog1_value", int(analog1_value))
+    midi.send(ControlChange(3,int(touch1_value))) #65536 ->128
+    
+    time.sleep(0.1)
+```
 
 
 ## MIDI note on/off test
