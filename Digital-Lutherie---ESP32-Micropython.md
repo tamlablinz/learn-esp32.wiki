@@ -919,7 +919,65 @@ while True:
 ## Exercise 2: Play a list of MIDI notes in loop using the non-blocking method and modify their pitch with capacitive touch
 
 ```
+import time
+import usb_midi
+import board
+import touchio
 
+import adafruit_midi
+from adafruit_midi.control_change import ControlChange
+from adafruit_midi.note_off import NoteOff
+from adafruit_midi.note_on import NoteOn
+
+
+#set MIDI ports
+print(usb_midi.ports)
+midi = adafruit_midi.MIDI(
+    midi_in=usb_midi.ports[0], in_channel=0, midi_out=usb_midi.ports[1], out_channel=0
+)
+
+#For the Capacitive Touch
+touch_pad = board.IO4
+touch = touchio.TouchIn(touch_pad)
+
+# How long we want the note to stay on
+NOTE_ON_DURATION = 0.5
+# Variable to store when we last played the last note
+LAST_NOTE_TIME = -1
+
+
+notes_list = [60, 62, 63, 65, 67, 68, 70] #a scale 
+i = 0 #index to read the list
+
+playing = False
+bias_touch = 0
+note = 0
+
+while True:
+    # Store the current time to refer to later.
+    now = time.monotonic()
+    #Send the CC value for touch at pin 4 always
+    midi.send(ControlChange(4,int(touch.raw_value/512))) #65536 ->128
+    
+    bias_touch = int(touch.raw_value/2048)
+    if(bias_touch > 50):
+        bias_touch = 50
+        
+    if not playing:
+        note = notes_list[i] + bias_touch
+        midi.send(NoteOn(note, 120))
+        print("on")
+        LAST_NOTE_TIME = now
+        playing = True
+        print(i)
+    if playing:
+        # Is it time to turn off?
+        if now > LAST_NOTE_TIME + NOTE_ON_DURATION:
+            midi.send(NoteOff(note, 120))
+            print("off")
+            playing = False
+            LAST_NOTE_TIME = now
+            i = (i + 1) % 7  # run from 0 to 6
 
 ```
 
