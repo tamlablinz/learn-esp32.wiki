@@ -1034,6 +1034,139 @@ while True:
 
 ```
 
+## Bluetooth MIDI
+
+Quite easy using adafruit_ble, adafruit_midi anda dafruit_ble_midi libraries available at the libraries bundle (install them)
+
+How to use in your computer:
+
+MacOS:
+
+I have tested it in MacOS and it works flawlessly. You will not discover the Bluetooth device at the Bluetooth System Settings. You have to do it at "Audio and MIDI Setup". First configure the midi device at "Audio & Midi Setup" > click on the Bluetooth icon on the upper bar > connect to the esp32 midi device. It will directly appear as another midi device in your system. Go to the same place to disconnect or every time you need to connect.
+
+Windows:
+
+It seems is necessary to use additional software to route bluetooth midi to our favourite audio software. In particular it is necessary to use Midiberry (https://www.microsoft.com/de-at/p/midiberry/9n39720h2m05?rtc=1&activetab=pivot:overviewtab) to get Midi Bluetooth which is able to deliver these data to another MIDI port. For this reason it is necessary to use a virtual MIDI server (like loopMidi http://www.tobias-erichsen.de/software/loopmidi.html) which finally will communicate to the audio software. The idea would be ESP32 > Midiberry > Loopback > Live Ableton. You can follow this tutorial: http://newbodyfresher.linclip.com/how-to-use-with-daw
+
+For MIDI out:
+
+```
+# SPDX-FileCopyrightText: 2021 ladyada for Adafruit Industries
+# SPDX-License-Identifier: MIT
+
+"""
+This example sends MIDI out. It sends NoteOn and then NoteOff with a random pitch bend.
+"""
+
+import time
+import random
+import adafruit_ble
+from adafruit_ble.advertising.standard import ProvideServicesAdvertisement
+import adafruit_midi
+from adafruit_midi.control_change import ControlChange
+from adafruit_midi.note_off import NoteOff
+from adafruit_midi.note_on import NoteOn
+from adafruit_midi.pitch_bend import PitchBend
+import adafruit_ble_midi
+
+# Use default HID descriptor
+midi_service = adafruit_ble_midi.MIDIService()
+advertisement = ProvideServicesAdvertisement(midi_service)
+advertisement.appearance = 961
+
+ble = adafruit_ble.BLERadio()
+if ble.connected:
+    for c in ble.connections:
+        c.disconnect()
+
+midi = adafruit_midi.MIDI(midi_out=midi_service, out_channel=0)
+
+print("advertising")
+ble.start_advertising(advertisement)
+
+while True:
+    print("Waiting for connection")
+    while not ble.connected:
+        pass
+    print("Connected")
+    # Sleep briefly so client can get ready and send setup
+    # writes to the MIDIService. 0.5secs was insufficient.
+    time.sleep(1.0)
+    # Send one unique NoteOn/Off at the beginning to check that the
+    # delay is sufficient.
+    midi.send(NoteOn(20, 99))
+    midi.send(NoteOff(20, 99))
+    while ble.connected:
+        midi.send(NoteOn(44, 120))  # G sharp 2nd octave
+        time.sleep(0.25)
+        a_pitch_bend = PitchBend(random.randint(0, 16383))
+        midi.send(a_pitch_bend)
+        time.sleep(0.25)
+        # note how a list of messages can be used
+        midi.send([NoteOff("G#2", 120), ControlChange(3, 44)])
+        time.sleep(0.5)
+    print("Disconnected")
+    print()
+    ble.start_advertising(advertisement)
+```
+
+and for MIDI IN:
+
+```
+# SPDX-FileCopyrightText: 2021 ladyada for Adafruit Industries
+# SPDX-License-Identifier: MIT
+
+"""
+This example acts as a keyboard to peer devices.
+"""
+
+import time
+import adafruit_ble
+from adafruit_ble.advertising.standard import ProvideServicesAdvertisement
+import adafruit_midi
+
+# These import auto-register the message type with the MIDI machinery.
+# pylint: disable=unused-import
+from adafruit_midi.control_change import ControlChange
+from adafruit_midi.midi_message import MIDIUnknownEvent
+from adafruit_midi.note_off import NoteOff
+from adafruit_midi.note_on import NoteOn
+from adafruit_midi.pitch_bend import PitchBend
+
+import adafruit_ble_midi
+
+
+# Use default HID descriptor
+midi_service = adafruit_ble_midi.MIDIService()
+advertisement = ProvideServicesAdvertisement(midi_service)
+
+ble = adafruit_ble.BLERadio()
+if ble.connected:
+    for c in ble.connections:
+        c.disconnect()
+
+midi = adafruit_midi.MIDI(midi_out=midi_service, midi_in=midi_service, out_channel=0)
+
+print("advertising")
+ble.start_advertising(advertisement)
+
+while True:
+    print("Waiting for connection")
+    while not ble.connected:
+        pass
+    print("Connected")
+    while ble.connected:
+        midi_in = midi.receive()
+        while midi_in:
+            if not isinstance(midi_in, MIDIUnknownEvent):
+                print(time.monotonic(), midi_in)
+            midi_in = midi.receive()
+    print("Disconnected")
+    print()
+    ble.start_advertising(advertisement)
+```
+
+
 ## ESPNOW
 
 "ESPnow" is much more reliable than simple "OSC" through Wifi but it requires two ESP boards: one to transmit and another one to receive. More information here: https://docs.circuitpython.org/en/latest/shared-bindings/espnow/index.html
