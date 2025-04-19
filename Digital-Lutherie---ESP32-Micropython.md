@@ -1315,6 +1315,8 @@ Copy the adafruit_mpu6050 library to the lib folder.Connect the sensor to 3V, GN
 
 If you want to know more about how circuit python deals with I2C you can visit: https://docs.circuitpython.org/en/latest/shared-bindings/busio/#busio.I2C and https://learn.adafruit.com/circuitpython-basics-i2c-and-spi/i2c-devices
 
+If this code is not able to find the MPU, try the next one after this one:
+
 ```
 import time
 import busio
@@ -1372,6 +1374,88 @@ while True:
     print(turn,ac,x,y,z,sep=" : ")
     time.sleep(0.1)
 ```
+Version for Red LED boards where the MPU is not found by the library, thanks to R1ckp0!
+
+```
+# this works but please refer to the datasheet
+# https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Datasheet1.pdf
+# and the register map
+# https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Register-Map1.pdf
+
+# GYROSCOPE NEEDS REVISION??????????
+
+import board
+import busio
+import time
+
+# initialize i2c bus
+i2c = busio.I2C(board.IO7, board.IO6)
+
+# convert byte pairs into a 16bit signed int
+def convert_to_int16(high, low):
+    value = (high << 8) | low
+    if value & (1 << 15):
+        value -= (1 << 16)
+    return value
+    
+# mpu6050 adresses
+MPU6050_ADDR = 0x68
+PWR_MGMT_1 = 0x6B
+ACCEL_XOUT_H = 0x3B
+TEMP_OUT_H = 0x41
+GYRO_XOUT_H = 0x43
+
+# waking up mpu6050
+i2c.try_lock()
+i2c.writeto(MPU6050_ADDR, bytes([PWR_MGMT_1, 0x00]))
+i2c.unlock()
+
+
+
+while True:
+    i2c.try_lock()
+    
+    # read accel
+    i2c.writeto(MPU6050_ADDR, bytes([ACCEL_XOUT_H]))
+    accel_data = bytearray(6)
+    i2c.readfrom_into(MPU6050_ADDR, accel_data)
+    
+    # read temp
+    i2c.writeto(MPU6050_ADDR, bytes([TEMP_OUT_H]))
+    temp_data = bytearray(2)
+    i2c.readfrom_into(MPU6050_ADDR, temp_data)
+    
+    # read gyro
+    i2c.writeto(MPU6050_ADDR, bytes([GYRO_XOUT_H]))
+    gyro_data = bytearray(6)
+    i2c.readfrom_into(MPU6050_ADDR, gyro_data)
+    
+    i2c.unlock()
+    
+    
+    accel_x = convert_to_int16(accel_data[0], accel_data[1]) / 16384.0 * 9.81  # convert to m/s^2
+    accel_y = convert_to_int16(accel_data[2], accel_data[3]) / 16384.0 * 9.81
+    accel_z = convert_to_int16(accel_data[4], accel_data[5]) / 16384.0 * 9.81
+    
+    temp = convert_to_int16(temp_data[0], temp_data[1]) / 340.0 + 36.53  # convert to ºC
+    
+    
+    # using the default configuration... but dont really know if the output makes any sense
+    
+    gyro_x = convert_to_int16(gyro_data[0], gyro_data[1]) / 131.0  # convert to degrees/second
+    gyro_y = convert_to_int16(gyro_data[2], gyro_data[3]) / 131.0
+    gyro_z = convert_to_int16(gyro_data[4], gyro_data[5]) / 131.0
+    
+
+    # print data!
+    print(f"accel: X={accel_x:.2f}, Y={accel_y:.2f}, Z={accel_z:.2f} m/s^2")
+    print(f"gyro: X={gyro_x:.2f}, Y={gyro_y:.2f}, Z={gyro_z:.2f} degrees/s")
+    print(f"temp: {temp:.2f}°C")
+    print("")
+    time.sleep(0.1)
+```    
+
+
 
 Orientation in MIDI
 
