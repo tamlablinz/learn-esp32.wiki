@@ -1292,7 +1292,7 @@ import time
 import board
 import busio
 
-i2c = busio.I2C(board.IO8, board.IO9)
+i2c = busio.I2C(board.IO8, board.IO9)  ##change here your SCL, SDA pins
 
 while not i2c.try_lock():
     pass
