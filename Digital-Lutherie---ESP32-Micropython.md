@@ -1283,6 +1283,32 @@ https://learn.adafruit.com/cpx-midi-controller/basic-synthesizer
 
 # More sensors
 
+## I2C Sensor Scanner
+
+It is often necessary to scan the I2C bus and check if the sensors are found, and their addresses. Here a code:
+
+```
+import time
+import board
+import busio
+
+i2c = busio.I2C(board.IO8, board.IO9)
+
+while not i2c.try_lock():
+    pass
+
+try:
+    while True:
+        print(
+            "I2C addresses found:",
+            [hex(device_address) for device_address in i2c.scan()],
+        )
+        time.sleep(2)
+
+finally:  # unlock the i2c bus when ctrl-c'ing out of the loop
+    i2c.unlock()
+```
+
 ## MPU-6050 Accel and Gyro
 
 Copy the adafruit_mpu6050 library to the lib folder.Connect the sensor to 3V, GND, SCL and SDA. Most ESP32s allow using any pin as SCL and SDL. In this case we use SCL->IO9 and SDA->IO8.
