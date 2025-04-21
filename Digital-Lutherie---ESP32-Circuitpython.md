@@ -1,6 +1,6 @@
 # Intro
 
-This page serves as tutorial and code repository for those interested in learning how to design musical interfaces with ESP32 boards under micropython. 
+This page serves as tutorial and code repository for those interested in learning how to design musical interfaces with ESP32 boards under Circuitpython. 
 Looking for Arduino code? Please check my other page [here](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course) for a similar wiki with Arduino. 
 
 # CircuitPython
