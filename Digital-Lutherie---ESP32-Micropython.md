@@ -1374,7 +1374,12 @@ while True:
     print(turn,ac,x,y,z,sep=" : ")
     time.sleep(0.1)
 ```
-Version for Red LED boards where the MPU is not found by the library, thanks to R1ckp0!
+
+
+## MPU6500 (Red LED often sold as MPU6050)
+
+Often confused at resellers with the MPU6050 and obviously not usable with the MPU6050 library.
+
 
 ```
 # this works but please refer to the datasheet
@@ -1595,10 +1600,11 @@ with device as bus_device:
 
 print("WHO_AM_I:", hex(result[0]), "decimal:", result[0])
 ```
-Some results:
+WHO_AM_I results:
 
 * MPU6500 + magnetometer ->```0x70``` 
 * MPU6050 ->```0x68``` 
+* ICM20948 ->```0xEA``` 
 
 For 9-DOFs:
 * The 9265 contains a MPU6500 + a magnetometer AK8963
