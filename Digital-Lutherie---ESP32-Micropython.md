@@ -1569,7 +1569,49 @@ while True:
     time.sleep(0.01)
 ```
 
+## 9-Axis IMU (MPUs etc)
+9-Axis MotionTracking has become a key function in many consumer electronics devices including smartphones, tablets, and wearables. However many models are expensive, and the cheaper ones often are fakes of the original, mixing 6-DOF IMUs with other magnetometers. 
 
+Unfortunately, it is often necessary to work with low level register writing/reading as libraries offered by Circuitpython are often not applicable to different models. 
+
+First step is discovering what your I2C device contains reading the WHO_AM_I register, usually at 0x75:
+
+```
+import busio
+import board
+from adafruit_bus_device.i2c_device import I2CDevice
+
+DEVICE_ADDRESS = 0x68  # device address of MPU6500
+WHO_AM_I = 0x75  # device id register -> look the datasheet of your sensor
+
+# The follow is for I2C communications
+comm_port = busio.I2C(board.IO7, board.IO6)
+device = I2CDevice(comm_port, DEVICE_ADDRESS)
+
+with device as bus_device:
+    bus_device.write(bytes([WHO_AM_I]))
+    result = bytearray(1)
+    bus_device.readinto(result)
+
+print("WHO_AM_I:", hex(result[0]), "decimal:", result[0])
+```
+Some results:
+
+* MPU6500 + magnetometer ->```0x70``` 
+* MPU6050 ->```0x68``` 
+
+For 9-DOFs:
+* The 9265 contains a MPU6500 + a magnetometer AK8963
+* The 9250 contains a MPU6050 + a magnetometer AK8963
+
+
+
+
+
+
+
+
+WHO_AM_I 
 
 ## Website Reading
 
