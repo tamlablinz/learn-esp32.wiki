@@ -80,7 +80,7 @@ It is similar to the original Espressif ESP32-S3-DevKit-1
 
 Pinout (although this is a different board, their pinouts are the same):
 
-![ESP32-S3](https://blocs.xtec.cat/tecno/files/2022/07/ESP32-S3-DevKitC-1-Pin-Layout.png)
+![ESP32-S3 pinout](https://github.com/tamlablinz/learn-esp32/blob/master/images/ESP32-S3-DevKitC-1-Pin-Layout.png)
 
 
 RGB LED | Addressable RGB LED, driven by GPIO48.
