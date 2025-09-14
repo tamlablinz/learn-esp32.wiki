@@ -42,7 +42,7 @@ If reflashing Circuit Python is needed open this page preferably with Chrome: ht
 
 *If you are flashing many boards, the webpage sometimes needs to be reloaded to find the serial port.
 
-Nothing worked? Try manual installation from the terminal following these instructions:
+**Nothing worked?** Try a manual installation from the terminal following these instructions:
 
 Download the firmware binary file from [circirtpython.org](https://circuitpython.org/board/seeed_xiao_esp32c3/) After downloading the correct bin file, navigate to the folder, and open a cmd terminal there.
 
