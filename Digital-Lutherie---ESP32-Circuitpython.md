@@ -42,6 +42,23 @@ If reflashing Circuit Python is needed open this page preferably with Chrome: ht
 
 *If you are flashing many boards, the webpage sometimes needs to be reloaded to find the serial port.
 
+Nothing worked? Try manual installation from the terminal following these instructions:
+
+Download the firmware binary file from [circirtpython.org](https://circuitpython.org/board/seeed_xiao_esp32c3/) After downloading the correct bin file, navigate to the folder, and open a cmd terminal there.
+
+```pip install esptool``` (if not already installed)
+
+```ls /dev/cu*``` (check port in MacOS)
+
+```ls /dev/ttyS* /dev/ttyUSB*``` (check port in Linux)
+
+```mode``` (check port in Windows)
+
+```esptool.py --chip esp32s2 --port /dev/cu.usbmodem11301 erase_flash``` (erase flash)
+
+```esptool.py --chip esp32s3 --port /dev/cu.usbmodem11301 --baud 460800 write_flash -z 0x0 adafruit-circuitpython-lolin_esp32s3-en_GB-9.1.1.bin``` (erase flash, use your port name and bin file)
+
+
 
 # IDE Installation
 
