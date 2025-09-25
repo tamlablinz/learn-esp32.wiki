@@ -792,6 +792,58 @@ while True:
 
 ```
 
+## ## Averaged time of typical functions
+
+We can estimate the time your  microcontroller spends at a function  running it several times, in this case 10000 times. 
+
+```
+import time
+import board
+import touchio
+from analogio import AnalogIn
+import digitalio
+import usb_midi
+import adafruit_midi
+from adafruit_midi.control_change import ControlChange
+from adafruit_midi.note_on import NoteOn
+
+
+#set MIDI ports
+print(usb_midi.ports)
+midi = adafruit_midi.MIDI(
+    midi_in=usb_midi.ports[0], in_channel=0, midi_out=usb_midi.ports[1], out_channel=0
+)
+
+#imputs definitions
+button1 = digitalio.DigitalInOut(board.IO13)
+button1.switch_to_input(pull=digitalio.Pull.UP)
+analog_in = AnalogIn(board.IO14)
+touch_pad = board.IO4
+touch = touchio.TouchIn(touch_pad)
+
+#loop counter
+i=0
+
+print("computing operation 10000 times.")
+
+#init time
+start = time.monotonic_ns()
+
+while i < 10000:                       # averaged elapsed time (excluding 5us of counter i+1)
+    button1.value                      # ~3usec
+    #touch.raw_value                   # ~7usec
+    #analog_in.value                   # ~205usec
+    #time.sleep(0.001)                 # ~990usec
+    #midi.send(ControlChange(3,100))   # ~675usec
+    #midi.send(NoteOn(44, 120))        # ~717usec
+    i = i + 1                          # ~5usec
+
+
+end = time.monotonic_ns()
+
+print("Averaged Time of operation (us):", (end - start)/ 1_000_000/10)  
+```
+
 ## ## Non-blocking LED blink (S2 board)
 ```
 import time
