@@ -792,7 +792,7 @@ while True:
 
 ```
 
-## ## Averaged time of typical functions
+## Averaged time of typical functions
 
 We can estimate the time your  microcontroller spends at a function  running it several times, in this case 10000 times. 
 
@@ -844,7 +844,7 @@ end = time.monotonic_ns()
 print("Averaged Time of operation (us):", (end - start)/ 1_000_000/10)  
 ```
 
-## ## Non-blocking LED blink (S2 board)
+## Non-blocking LED blink (S2 board)
 ```
 import time
 import board
@@ -879,7 +879,7 @@ while True:
             LAST_BLINK_TIME = time.monotonic()
 ```
 
-## ## Non-blocking Blinking RGB LED
+## Non-blocking Blinking RGB LED
 
 ```
 # SPDX-FileCopyrightText: 2020 FoamyGuy for Adafruit Industries
