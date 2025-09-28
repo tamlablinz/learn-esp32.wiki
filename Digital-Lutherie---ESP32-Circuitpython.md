@@ -894,35 +894,26 @@ import time
 import digitalio
 import board
 import neopixel
-
-# How long we want the LED to stay on
-BLINK_ON_DURATION = 0.5
-# How long we want the LED to stay off
-BLINK_OFF_DURATION = 0.5
-# When we last changed the LED state
-LAST_BLINK_TIME = -1
-
-print(board.NEOPIXEL)
+import time
+import digitalio
+import board
+import neopixel
 
 led = neopixel.NeoPixel(board.NEOPIXEL, 1)
-led.brightness = 0.3
-ledState = True
+led.brightness = 0.2
+
+BLINK_DURATION = 0.5
+LAST_BLINK_TIME = -1
+led_value=0
 
 while True:
-    # Store the current time to refer to later.
+    
     now = time.monotonic()
-    if not ledState:
-        # Is it time to turn on?
-        if now >= LAST_BLINK_TIME + BLINK_OFF_DURATION:
-            led[0] = (255, 0, 0)
-            ledState = True
-            LAST_BLINK_TIME = now
-    if ledState:
-        # Is it time to turn off?
-        if now >= LAST_BLINK_TIME + BLINK_ON_DURATION:
-            led[0] = (0, 0, 0)
-            ledState = False
-            LAST_BLINK_TIME = now
+    
+    if now >= LAST_BLINK_TIME + BLINK_DURATION:
+        led_value ^= 1  # XOR with 1 alternates between 0 and 1
+        led[0] = (led_value*255, 0, 0)
+        LAST_BLINK_TIME = time.monotonic()
 
 ```
 
