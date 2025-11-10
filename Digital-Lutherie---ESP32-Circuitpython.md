@@ -128,6 +128,8 @@ If reflashing is needed (only admin) open this page with chrome: https://circuit
 
 ### ESP32-S2 MINI (WEMOS, LOLIN, HEILEGE, etc)
 
+![](https://iothook.com/wp-content/uploads/2025/02/ESP32-S2FN4R2-S2-Mini-Pinout.jpeg)
+
 ![](https://www.wemos.cc/en/latest/_images/s2_mini_v1.0.0_1_16x161.jpg)
 
 ![](https://www.studiopieters.nl/wp-content/uploads/2022/08/WEMOS-ESP32-S2-MINI.png)
