@@ -21,17 +21,32 @@ There are many different types of sensors. In regard to their use with microcont
 
 ## Resistive Analog Sensors: 
 * Examples: examples are Light Dependant Resistors LDR, Force Sensing Resistors FSR, potentiometers, etc.
-* Change their nominal resistance with the magnitude (light, force, etc)
-* They usually require voltage dividers to read their values (see next section)
-* We will usually connect them to ADC pins to the microcontroller
-* They usually have 2 legs or pins
+* Change their nominal resistance with the magnitude (light, force, etc).
+* They usually require voltage dividers to read their values (see next section).
+* We will usually connect them to ADC pins in the microcontroller.
+* We will read them with analog read instructions.
+* They usually have 2 legs or pins.
 
 ## Voltage out Analog Sensors:
-* Examples: microphones, infrared distance sensors, etc.
+* Examples: microphones, infrared distance sensors, analog out accelerometers, etc.
 * They usually incorporate some small circuit in the sensor
 * They do not require voltage divider to read their values
-* We will usually connect them to ADC pins to the microcontroller
-* They usually have 3 legs or pins
+* We will usually connect them to ADC pins in the microcontroller.
+* We will read them with analog read instructions.
+* They usually have 3 legs or pins.
+
+## Buttons and Switches
+* They only open and close the circuit at their position.
+* They usually have 2 legs or pins, but often they duplicate them (often 4 or more).
+* We will usually connect them to GPIO pins in the microcontroller.
+* We will read them with digital read instructions. 
+
+## Digital Out Continuous Sensors
+* Examples: MPU6050 accelerometers, VLX5013 Distance Sensor, etc
+* They are a digital implementation of typical analog sensors
+* They usually incorporate some small circuit in the sensor
+* They usually implement communication via some bus or protocol: I2C, SPI, etc
+
 
 
 # Musical Inteface Design with Microcontrollers
