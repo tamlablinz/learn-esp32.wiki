@@ -36,6 +36,14 @@ For example, a musical interface will load our program at memory and run it at t
 
 The operation of a microcontroller is a continuous loop of reading and executing instructions from the program we will write. When powered on, the CPU begins by fetching the first instruction from its program memory. Microcontrollers can execute thousands or millions of times per second, allowing the it to monitor inputs and change outputs in real-time.    
 
+# The microcontroller board: ESP32
+
+ESP32 is a 32-bit microcontroller with integrated Wi-Fi + Bluetooth features that targets a wide range of applications. It is a series of low-power and low-cost developed by [Espressif Systems](https://en.wikipedia.org/w/index.php?title=Espressif_Systems&action=edit&redlink=1).
+
+There is a vast catalogue of ESP32 boards with different features. It is powerful enough to run complicated routines, and sufficient memory to deal with basic signal processing. It can be used to communicate with other devices via MIDI, OSC, Bluetooth, and other protocols. Or it can be configured as a human device interface (mouse, keyboard, joystick, etc). Its low price (typically 3 - 5 euro) and availability make it ideal for learning how to design musical interfaces. 
+
+ESP32 can be programmed with Arduino, C, circuitpython, etc. 
+
 # Programming microcontrollers with CircuitPython
 
 During this tutorial, CircuitPython will be our programming language. CircuitPython is a programming language designed to simplify experimenting and learning to code on low-cost microcontroller boards. It is a micro version of python, or a micropython wrap with plenty of sensor and hardware libraries already included in the main package. It helps the creative use of microcontrollers and microprocessors. 
@@ -111,6 +119,24 @@ Connect the board to the USB labelled port (not COM) and check:
 # Other Libraries
 
 If you are missing some module or external module, or want to install your own libraries, you can download libraries from https://circuitpython.org/libraries (also from the community bundle). You just have to copy the .mpy files to the /lib folder in the mass storage folder CIRCUITPY. You can also read a tutorial about libraries in circuit python: https://learn.adafruit.com/adafruit-pyportal/circuitpython-libraries
+
+# Board Parts Description
+
+Each board will have different features but they all have pins we have to configure and use. These pins can be:
+
+* GPIO: Total Multifunctional pins for digital input/output devices. 
+
+* ADC: 16-bit Analog to Digital Converter pins (to connect analog sensors). 
+
+* DAC: 8-bit Digital to Analog pins to produce digital signals into analog voltage signal outputs (use it with audio, motors, and LEDs).
+
+* TOUCH Pad: capacitive sensing Gpins, that detect physical touch by the human body. This technique can replace mechanical buttons and switches to eliminate mechanical wear and tear.
+
+* PWM: they can be used for dimming LEDs or controlling motors etc.
+
+* I2C and SPI: the I2C and SPI Bus can serve to communicate with digital devices (for example, complex digital sensors and displays)
+
+* UART: provide asynchronous communication and support to RS232, RS485, and IrDA too.
 
 
 # Boards Pinouts
