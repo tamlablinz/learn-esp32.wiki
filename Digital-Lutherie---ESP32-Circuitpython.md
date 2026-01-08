@@ -286,7 +286,7 @@ while True:
 
 ## Blinking RGB LED (only S3 board)
 
-The RGB LED is accessible on pin 48, and it is programmable through the neopixel library. 
+Switch onboard LED (pin 48) on and off. The RGB LED is accessible on pin 48, and it is programmable through the neopixel library. 
 More info about neopixel usage can be found [here](https://docs.circuitpython.org/projects/neopixel/en/latest/index.html).
 
 ```
