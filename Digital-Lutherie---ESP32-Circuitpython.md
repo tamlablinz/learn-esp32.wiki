@@ -235,6 +235,8 @@ If you need to install Pure Data: https://puredata.info/downloads/pure-data
 
 # Code
 
+Where possible, each code snippet is followed by a short explanation about the circuit or technique used. 
+
 ## Functions documentation
 
 Again, the documentation of the core modules is here: https://docs.circuitpython.org/en/latest/docs/index.html
