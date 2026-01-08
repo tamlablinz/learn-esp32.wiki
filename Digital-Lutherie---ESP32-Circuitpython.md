@@ -61,9 +61,11 @@ There are many different types of sensors. In regard to their use with microcont
 
 A [microcontroller](https://robocraze.com/collections/boards-microcontrollers) is a complete computer system packed onto a single, compact integrated circuit (or chip). Unlike the powerful processor in your laptop or smartphone, which is designed for a vast range of general-purpose tasks, a microcontroller is built for a specific, dedicated function. We will use them to create musical interfaces. 
 
+![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/micro.png)
+
 There are many varieties of Microcontrollers tailored for different applications. They are often categorized by their architecture, memory size, and processing power (e.g., 8-bit, 16-bit, or 32-bit).
 
-![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/micro.png)
+![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/microcontroller.png)
 
 To function as a self-contained computer, a microcontroller integrates several key components onto one chip: 
 
@@ -73,7 +75,7 @@ To function as a self-contained computer, a microcontroller integrates several k
 
 * Input/Output (I/O) Ports: These are the pathways that allow the microcontroller to connect with the outside world. They can read data from sensors (like temperature or light sensors) and control external devices like [motors](https://robocraze.com/collections/motors-mechanical), [LEDs](https://robocraze.com/collections/leds), and [displays](https://robocraze.com/collections/displays-raspberry-pi). 
 
-*Timers and Counters: These peripherals are crucial for tasks that require precise timing, such as creating delays, measuring frequencies, or [controlling the speed of a motor](https://robocraze.com/blogs/post/speed-control-of-dc-motor).
+* Timers and Counters: These peripherals are crucial for tasks that require precise timing, such as creating delays, measuring frequencies, or [controlling the speed of a motor](https://robocraze.com/blogs/post/speed-control-of-dc-motor).
  
 * Communication Interfaces: To talk to other devices or microcontrollers, they include protocols like UART (for simple serial communication), SPI, and I2C, which allow for more complex data exchange.
 
