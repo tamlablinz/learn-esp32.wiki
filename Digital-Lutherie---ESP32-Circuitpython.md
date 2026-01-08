@@ -1935,3 +1935,9 @@ rotatestepsatrpm(-1 * stepsperrot, backwardsRPM)
 time.sleep(2)
 
 ```
+
+# More Code
+
+I have found more tips, tricks and code at the following links:
+
+https://github.com/todbot/circuitpython-tricks
