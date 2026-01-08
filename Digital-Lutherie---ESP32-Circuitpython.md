@@ -55,6 +55,8 @@ A [microcontroller](https://robocraze.com/collections/boards-microcontrollers) i
 
 There are many varieties of Microcontrollers tailored for different applications. They are often categorized by their architecture, memory size, and processing power (e.g., 8-bit, 16-bit, or 32-bit).
 
+![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/micro.png)
+
 To function as a self-contained computer, a microcontroller integrates several key components onto one chip: 
 
 * Central Processing Unit (CPU): This is the core of the microcontroller. It fetches instructions from the program memory, decodes them, and executes them to perform tasks. 
@@ -78,6 +80,8 @@ Voltage dividers are one of the most fundamental circuits in electronics.
 Microcontrollers can easily measure voltage, but they cannot measure resistance change. For this reason, for using resistive sensors it is necessary to transform resistance change into voltage change. 
 
 For that we use a simple circuit called "voltage divider". You can build it by simply adding a resistor in series to the sensor. The point in the middle, the connection between sensor and resistor, will be connected to an ADC pin at the microcontroller. 
+
+![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/voltage_divider.png)
 
 # The microcontroller board: ESP32
 
