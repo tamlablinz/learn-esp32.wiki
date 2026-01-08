@@ -37,7 +37,8 @@ For example, a musical interface will load our program at memory and run it at t
 The operation of a microcontroller is a continuous loop of reading and executing instructions from the program we will write. When powered on, the CPU begins by fetching the first instruction from its program memory. Microcontrollers can execute thousands or millions of times per second, allowing the it to monitor inputs and change outputs in real-time.    
 
 # Programming microcontrollers with CircuitPython
-In this tutorial CircuitPython will be our programming language. It is a micro version of python, or a micropython wrap with plenty of sensor and hardware libraries already included in the main package for our creative use of microcontrollers and microprocessors. 
+
+During this tutorial, CircuitPython will be our programming language. CircuitPython is a programming language designed to simplify experimenting and learning to code on low-cost microcontroller boards. It is a micro version of python, or a micropython wrap with plenty of sensor and hardware libraries already included in the main package. It helps the creative use of microcontrollers and microprocessors. 
 
 If you want to know more, visit the [CircuitPython Essentials Documentation](https://learn.adafruit.com/circuitpython-essentials/circuitpython-essentials). 
 
