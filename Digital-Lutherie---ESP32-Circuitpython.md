@@ -118,9 +118,6 @@ To test it, connect the board to the USB labelled port (not COM) and check:
 
 ![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/thonny1.png)
 
-# Other Libraries
-
-If you are missing some module or external module, or want to install your own libraries, you can download libraries from https://circuitpython.org/libraries (also from the community bundle). You just have to copy the .mpy files to the /lib folder in the mass storage folder CIRCUITPY. You can also read a tutorial about libraries in circuit python: https://learn.adafruit.com/adafruit-pyportal/circuitpython-libraries
 
 # Board Parts Description
 
@@ -141,9 +138,9 @@ Each board will have different features but they all have pins we have to config
 * UART: provide asynchronous communication and support to RS232, RS485, and IrDA too.
 
 
-# Boards Pinouts
+# Boards used in the class
 
-We are using two boards:
+At my workshops we often use one of the following ESP32 boards:
 
 1) a ESP32-S3 WROOM-1 N8R2 with two USB-C ports. It has Wi-Fi + Bluetooth LE, 2 MB PSRAM and 8 MB SPI Flash.
 
@@ -215,6 +212,16 @@ RGB LED: board.IO18
 * ```boot.py``` (if it exists) runs only once on start up before workflows are initialized. This lays the ground work for configuring USB at startup rather than it being fixed. Since serial is not available, output is written to boot_out.txt.
 
 * ```code.py``` (or main.py) is run after every reload until it finishes or is interrupted. After it is done running, the vm and hardware is reinitialized. 
+
+# Installing additional Circuitpython Libraries
+
+Circuitypthon provides core libraries for reading common functions like configuring pins, reading ADCs, writing DACs, etc. For using  particular sensor models, displays, communication protocols (MIDI, Bluetooth, OSC, DMX, etc) it is necessary to install other libraries. 
+
+Installing a library only means copying a .py or .mpy to the /lib folder of your board. 
+
+Libraries can be downloaded in bundles from https://circuitpython.org/libraries . You just have to find the fie with the name according to your sensor, and copy the .mpy files to the /lib folder in the mass storage folder CIRCUITPY. There is an official libraries bundle created by Adafruit for each version of Circuitpython. Additionally, there is a community bundle created ny other developers for using particular devices not directly supported by Adafruit. 
+
+You can also read a tutorial about libraries in circuit python: https://learn.adafruit.com/adafruit-pyportal/circuitpython-libraries
 
 # Pure Data Examples
 
