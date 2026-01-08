@@ -398,6 +398,8 @@ while True:
         
     time.sleep(0.05)
 ```
+![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/Capacitive.jpg)
+
  Capacitive touch pads are central to many digital lutherie projects: they enable touch plates, sliders and performative surfaces with no moving parts.
 Physical principle
 
