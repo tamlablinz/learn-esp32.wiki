@@ -54,8 +54,9 @@ The documentation of the core modules is here: https://docs.circuitpython.org/en
 
 The reference of each core module can be found here: https://docs.circuitpython.org/en/latest/shared-bindings/index.html#modules
 
+# Installing CircuitPython at new ESP32 boards
 
-# Flashing and Reflashing Circuit Python
+After purchasing a new board, it is necessary to install Circuitpython in the board. If you do not do that, it will simply not be detected as a Circuitpython device. You can always unsinstall Circuitpython if you prefer using other programming languages. The process of installing Circuitpython is called "flashing the board with Circuitpython". 
 
 First time flashing? Your board needs to be enabled by pressing this combination of two buttons: 
 
@@ -102,11 +103,12 @@ Download the firmware binary file from [circirtpython.org](https://circuitpython
 
 
 
-# IDE Installation
 
-Install Thonny for your platform: [download](https://thonny.org/)
+# IDE (Programming Environment) Installation
 
-Connect the board to the USB labelled port (not COM) and check:
+An IDE is the software to program and debug your programs. We will use the open source IDE Thonny. Install Thonny for your platform: [download](https://thonny.org/)
+
+To test it, connect the board to the USB labelled port (not COM) and check:
 
 - you see a new mass storage folder called "CIRCUITPY" at your files browser
 
