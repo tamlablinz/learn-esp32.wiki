@@ -164,22 +164,6 @@ RGB LED | Addressable RGB LED, driven by GPIO48.
 USB Port | ESP32-S3 full-speed USB OTG interface, compliant with the USB 1.1  specification. The interface is used for power supply to the board, for  flashing applications to the chip, for communication with the chip  using USB 1.1 protocols, as well as for JTAG debugging.
 
 
-**Do Not Use (generally)**
-
-    gpio.43 Used for USB/Serial U0TXD
-    gpio.44 Used for USB Serial U0RXD
-    gpio.19 Used for native USB D-
-    gpio.20 Used for native USB D+
-
-**Strapping Pins**
-
-Typically these can be used, but you need to make sure they are not in the wrong state during boot.
-
-    gpio.0 Boot Mode. Weak pullup during reset. (Boot Mode 0=Boot from Flash, 1=Download)
-    gpio.3 JTAG Mode. Weak pull down during reset. (JTAG Config)
-    gpio.45 SPI voltage. Weak pull down during reset. (SPI Voltage 0=3.3v 1=1.8v)
-    gpio.46 Boot mode. Weak pull down during reset. (Enabling/Disabling ROM Messages Print During Booting)
-
 **Reflashing this ESP32-S3**
 
 If reflashing is needed (only admin) open this page with chrome: https://circuitpython.org/board/espressif_esp32s3_devkitc_1_n8r2/
@@ -207,11 +191,30 @@ Circuit Python Install with [https://circuitpython.org/board/lilygo_ttgo_t8_esp3
 
 RGB LED: board.IO18
 
-# Behavior
+# Particular Pins (often do not use)
 
-* ```boot.py``` (if it exists) runs only once on start up before workflows are initialized. This lays the ground work for configuring USB at startup rather than it being fixed. Since serial is not available, output is written to boot_out.txt.
+**Do Not Use (generally)**
 
-* ```code.py``` (or main.py) is run after every reload until it finishes or is interrupted. After it is done running, the vm and hardware is reinitialized. 
+    gpio.43 Used for USB/Serial U0TXD
+    gpio.44 Used for USB Serial U0RXD
+    gpio.19 Used for native USB D-
+    gpio.20 Used for native USB D+
+
+**Strapping Pins**
+
+Typically these can be used, but you need to make sure they are not in the wrong state during boot.
+
+    gpio.0 Boot Mode. Weak pullup during reset. (Boot Mode 0=Boot from Flash, 1=Download)
+    gpio.3 JTAG Mode. Weak pull down during reset. (JTAG Config)
+    gpio.45 SPI voltage. Weak pull down during reset. (SPI Voltage 0=3.3v 1=1.8v)
+    gpio.46 Boot mode. Weak pull down during reset. (Enabling/Disabling ROM Messages Print During Booting)
+
+# Important Configuration Files (boot.py and code.py)
+
+* ```code.py``` (or main.py) is directly run on startup after every new start.
+
+* ```boot.py``` (if it exists) runs only once on startup before workflows are initialized (that means before code.py). This lays the ground work for configuring USB at startup rather than it being fixed. It is necessary to configure the board for using MIDI (see MIDI section below).
+
 
 # Installing additional Circuitpython Libraries
 
