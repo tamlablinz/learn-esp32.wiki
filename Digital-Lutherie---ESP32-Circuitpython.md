@@ -27,6 +27,10 @@ There are many different types of sensors. In regard to their use with microcont
 * We will read them with analog read instructions.
 * They usually have 2 legs or pins.
 
+![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/LDR.png)
+![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/poti.png)
+
+
 ## Voltage out Analog Sensors:
 * Examples: microphones, infrared distance sensors, analog out accelerometers, etc.
 * They usually incorporate some small circuit in the sensor
@@ -34,6 +38,9 @@ There are many different types of sensors. In regard to their use with microcont
 * We will usually connect them to ADC pins in the microcontroller.
 * We will read them with analog read instructions.
 * They usually have 3 legs or pins.
+![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/distance_sensor.png)
+![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/ultrasound.png)
+![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/thermistor.png)
 
 ## Buttons and Switches
 * They only open and close the circuit at their position.
