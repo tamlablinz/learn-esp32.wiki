@@ -3,6 +3,17 @@
 This page serves as tutorial and code repository for those interested in learning how to design musical interfaces with ESP32 boards under Circuitpython. 
 Looking for Arduino code? Please check my other page [here](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course) for a similar wiki with Arduino. 
 
+# Digital Lutherie
+
+Digital lutherie combines instrument making with embedded computation: we build objects that sense human gestures, transform them into data, and map that data to sound synthesis or control. This involves:
+
+* Inputs: capture movement, pressure, touch, proximity.
+
+* Processing: filtering, scaling and structuring input information.
+
+* Outputs: communicate with synthesizers, DAWs or physical feedback.
+
+
 # Musical Inteface Design with Microcontrollers
 
 A [microcontroller](https://robocraze.com/collections/boards-microcontrollers) is a complete computer system packed onto a single, compact integrated circuit (or chip). Unlike the powerful processor in your laptop or smartphone, which is designed for a vast range of general-purpose tasks, a microcontroller is built for a specific, dedicated function. We will use them to create musical interfaces. 
