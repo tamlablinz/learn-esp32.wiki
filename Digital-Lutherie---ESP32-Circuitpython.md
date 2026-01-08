@@ -19,11 +19,19 @@ Musical interfaces usually capture performers's activity with sensors. A sensor 
 
 There are many different types of sensors. In regard to their use with microcontrollers, we can classify them among:
 
-## Resistive: examples are Light Dependant Resistors LDR, Force Sensing Resistors FSR, potentiometers, etc. They:
+## Resistive Analog Sensors: 
+* Examples: examples are Light Dependant Resistors LDR, Force Sensing Resistors FSR, potentiometers, etc.
 * Change their nominal resistance with the magnitude (light, force, etc)
-* They usually require voltage dividers
+* They usually require voltage dividers to read their values (see next section)
 * We will usually connect them to ADC pins to the microcontroller
+* They usually have 2 legs or pins
 
+## Voltage out Analog Sensors:
+* Examples: microphones, infrared distance sensors, etc.
+* They usually incorporate some small circuit in the sensor
+* They do not require voltage divider to read their values
+* We will usually connect them to ADC pins to the microcontroller
+* They usually have 3 legs or pins
 
 
 # Musical Inteface Design with Microcontrollers
