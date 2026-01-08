@@ -75,7 +75,9 @@ The operation of a microcontroller is a continuous loop of reading and executing
 # A Typical Circuit to Connect Resistive Analog Sensors
 Voltage dividers are one of the most fundamental circuits in electronics.
 
-Microcontrollers can easily measure voltage, but they cannot measure change of resistance. For this reason, for working with many resistive sensors it is necessary to transform resistance change into voltage change. For that we use a simple circuit called "voltage divider". You can build it by simply adding a resistor in series to the sensor. The point in the middle, the connection between sensor and resistor, will be connected to an ADC pin at the microcontroller. 
+Microcontrollers can easily measure voltage, but they cannot measure resistance change. For this reason, for using resistive sensors it is necessary to transform resistance change into voltage change. 
+
+For that we use a simple circuit called "voltage divider". You can build it by simply adding a resistor in series to the sensor. The point in the middle, the connection between sensor and resistor, will be connected to an ADC pin at the microcontroller. 
 
 # The microcontroller board: ESP32
 
