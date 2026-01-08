@@ -28,6 +28,7 @@ There are many different types of sensors. In regard to their use with microcont
 * They usually have 2 legs or pins.
 
 ![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/LDR.png)
+![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/FSR.png)
 ![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/poti.png)
 
 
