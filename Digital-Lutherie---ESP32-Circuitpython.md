@@ -3,7 +3,24 @@
 This page serves as tutorial and code repository for those interested in learning how to design musical interfaces with ESP32 boards under Circuitpython. 
 Looking for Arduino code? Please check my other page [here](https://github.com/ultranoise/learn-esp32/wiki/ESP32-for-Musical-Interfaces-Course) for a similar wiki with Arduino. 
 
-# CircuitPython
+# Microcontrollers
+
+A [microcontroller](https://robocraze.com/collections/boards-microcontrollers) is a complete computer system packed onto a single, compact integrated circuit (or chip). Unlike the powerful processor in your laptop or smartphone, which is designed for a vast range of general-purpose tasks, a microcontroller is built for a specific, dedicated function.
+
+There are many varieties of Microcontrollers tailored for different applications. They are often categorized by their architecture, memory size, and processing power (e.g., 8-bit, 16-bit, or 32-bit).
+
+To function as a self-contained computer, a microcontroller integrates several key components onto one chip: 
+
+    * Central Processing Unit (CPU): This is the core of the microcontroller. It fetches instructions from the program memory, decodes them, and executes them to perform tasks. 
+
+    * Memory: Microcontrollers have two main types of memory. Read-Only Memory (ROM) or Flash memory stores the program code that tells the microcontroller what to do. Random Access Memory (RAM) is used for temporary data storage while the program is running. 
+    * Input/Output (I/O) Ports: These are the pathways that allow the microcontroller to connect with the outside world. They can read data from sensors (like temperature or light sensors) and control external devices like [motors](https://robocraze.com/collections/motors-mechanical), [LEDs](https://robocraze.com/collections/leds), and [displays](https://robocraze.com/collections/displays-raspberry-pi). 
+
+    *Timers and Counters: These peripherals are crucial for tasks that require precise timing, such as creating delays, measuring frequencies, or [controlling the speed of a motor](https://robocraze.com/blogs/post/speed-control-of-dc-motor).
+ 
+    * Communication Interfaces: To talk to other devices or microcontrollers, they include protocols like UART (for simple serial communication), SPI, and I2C, which allow for more complex data exchange.
+
+# Programming microcontrollers with CircuitPython
 In this tutorial CircuitPython will be our programming language. It is a micro version of python, or a micropython wrap with plenty of sensor and hardware libraries already included in the main package for our creative use of microcontrollers and microprocessors. 
 
 If you want to know more, visit the [CircuitPython Essentials Documentation](https://learn.adafruit.com/circuitpython-essentials/circuitpython-essentials). 
