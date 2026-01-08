@@ -235,6 +235,12 @@ If you need to install Pure Data: https://puredata.info/downloads/pure-data
 
 # Code
 
+## Functions documentation
+
+Again, the documentation of the core modules is here: https://docs.circuitpython.org/en/latest/docs/index.html
+
+The reference for each core module can be found here: https://docs.circuitpython.org/en/latest/shared-bindings/index.html#modules
+
 ## Specifics for ESP32 
 
 There are plenty specificities of Circuit Python for ESP32. Take a look: https://learn.adafruit.com/circuitpython-with-esp32-quick-start/
