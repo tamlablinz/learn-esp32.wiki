@@ -398,6 +398,15 @@ while True:
         
     time.sleep(0.05)
 ```
+ Capacitive touch pads are central to many digital lutherie projects: they enable touch plates, sliders and performative surfaces with no moving parts.
+Physical principle
+
+Any conductor and its environment form a capacitor. The ESP32’s touch pins measure how long it takes to charge and discharge this small capacitance. When a finger approaches, the capacitance increases and the charge time changes, so the internal hardware reports a different raw value. 
+
+* touch.raw_value gives an integer baseline that depends on pad area, wiring and environment.
+* touch.value compares this to threshold for a simple True/False.
+
+
 ## Analog Input test
 Connect a potentiometer to IO14. 
 ```
