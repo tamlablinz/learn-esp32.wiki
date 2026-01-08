@@ -13,6 +13,18 @@ Digital lutherie combines instrument making with embedded computation: we build 
 
 * Outputs: communicate with synthesizers, DAWs or physical feedback.
 
+# Sensors
+
+Musical interfaces usually capture performers's activity with sensors. A sensor is often defined as a device that receives and responds to a signal or stimulus. The stimulus is sensed and converted into electrical signal. For example, a light sensor will change some of its features (electrical resistance, or internal voltage) reflecting the amount of light in a range. 
+
+There are many different types of sensors. In regard to their use with microcontrollers, we can classify them among:
+
+* Resistive: examples are Light Dependant Resistors LDR, Force Sensing Resistors FSR, potentiometers, etc. They:
+** Change their nominal resistance with the magnitude (light, force, etc)
+** They usually require voltage dividers
+** We will usually connect them to ADC pins to the microcontroller
+
+
 
 # Musical Inteface Design with Microcontrollers
 
