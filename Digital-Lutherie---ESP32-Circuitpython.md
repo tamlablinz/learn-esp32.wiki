@@ -71,6 +71,12 @@ For example, a musical interface will load our program at memory and run it at t
 
 The operation of a microcontroller is a continuous loop of reading and executing instructions from the program we will write. When powered on, the CPU begins by fetching the first instruction from its program memory. Microcontrollers can execute thousands or millions of times per second, allowing the it to monitor inputs and change outputs in real-time.    
 
+
+# A Typical Circuit to Connect Resistive Analog Sensors
+Voltage dividers are one of the most fundamental circuits in electronics.
+
+Microcontrollers can easily measure voltage, but they cannot measure change of resistance. For this reason, for working with many resistive sensors it is necessary to transform resistance change into voltage change. For that we use a simple circuit called "voltage divider". You can build it by simply adding a resistor in series to the sensor. The point in the middle, the connection between sensor and resistor, will be connected to an ADC pin at the microcontroller. 
+
 # The microcontroller board: ESP32
 
 ESP32 is a 32-bit microcontroller with integrated Wi-Fi + Bluetooth features that targets a wide range of applications. It is a series of low-power and low-cost developed by [Espressif Systems](https://en.wikipedia.org/w/index.php?title=Espressif_Systems&action=edit&redlink=1).
