@@ -58,9 +58,16 @@ We can differenciate among three different types of signals:
 
 * Analog: they are continuous in their range
 
+![signals](https://github.com/ultranoise/learn-esp32/blob/master/images/signals2.jpeg)
+
 When reading or writing signals with the microcontroller, we will connect digital signals to GPIO digital pins, and the analog to ADC or DAC analog pins. At microcontrollers, almost all pins can work as digital ins or outs. However, only a few can read or write analog signals. These are labelled as ADC or DAC. 
 
-![signals](https://github.com/ultranoise/learn-esp32/blob/master/images/signals2.jpeg)
+In the following figure you find a resume of this logic:
+
+![signals](https://github.com/ultranoise/learn-esp32/blob/master/images/in_out.png)
+
+
+
 
 # Sensors
 
