@@ -11,7 +11,12 @@ Digital lutherie combines instrument making with embedded computation: we build 
 
 * Processing: filtering, scaling and structuring input information.
 
-* Outputs: communicate with synthesizers, DAWs or physical feedback.
+* Mapping: communicate with synthesizers, DAWs or physical feedback.
+
+* Synthesis: the programming and use of a sound engine
+
+
+![mapping](https://github.com/ultranoise/learn-esp32/blob/master/images/mapping.png)
 
 # Sensors
 
