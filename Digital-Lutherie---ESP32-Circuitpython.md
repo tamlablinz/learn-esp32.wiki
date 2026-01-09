@@ -58,7 +58,7 @@ We can differenciate among three different types of signals:
 
 * Analog: they are continuous in their range
 
-![signals](https://github.com/ultranoise/learn-esp32/blob/master/images/signals2.jpg)
+![signals](https://github.com/ultranoise/learn-esp32/blob/master/images/signals2.jpeg)
 
 # Sensors
 
