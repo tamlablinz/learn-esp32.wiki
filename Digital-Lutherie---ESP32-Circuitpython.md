@@ -22,7 +22,7 @@ Digital lutherie combines instrument making with embedded computation: we build 
 
 
 
-# Musical Inteface Design with Microcontrollers
+# Musical Interface Design with Microcontrollers
 
 A [microcontroller](https://robocraze.com/collections/boards-microcontrollers) is a complete computer system packed onto a single, compact integrated circuit (or chip). Unlike the powerful processor in your laptop or smartphone, which is designed for a vast range of general-purpose tasks, a microcontroller is built for a specific, dedicated function. We will use them to create musical interfaces. 
 
