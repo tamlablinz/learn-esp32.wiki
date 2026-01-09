@@ -18,6 +18,36 @@ Digital lutherie combines instrument making with embedded computation: we build 
 
 ![mapping](https://github.com/ultranoise/learn-esp32/blob/master/images/mapping.png)
 
+
+
+
+
+# Musical Inteface Design with Microcontrollers
+
+A [microcontroller](https://robocraze.com/collections/boards-microcontrollers) is a complete computer system packed onto a single, compact integrated circuit (or chip). Unlike the powerful processor in your laptop or smartphone, which is designed for a vast range of general-purpose tasks, a microcontroller is built for a specific, dedicated function. We will use them to create musical interfaces. 
+
+![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/micro.png)
+
+There are many varieties of Microcontrollers tailored for different applications. They are often categorized by their architecture, memory size, and processing power (e.g., 8-bit, 16-bit, or 32-bit).
+
+![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/microcontroller.png)
+
+To function as a self-contained computer, a microcontroller integrates several key components onto one chip: 
+
+* Central Processing Unit (CPU): This is the core of the microcontroller. It fetches instructions from the program memory, decodes them, and executes them to perform tasks. 
+
+* Memory: Microcontrollers have two main types of memory. Read-Only Memory (ROM) or Flash memory stores the program code that tells the microcontroller what to do. Random Access Memory (RAM) is used for temporary data storage while the program is running. 
+
+* Input/Output (I/O) Ports: These are the pathways that allow the microcontroller to connect with the outside world. They can read data from sensors (like temperature or light sensors) and control external devices like [motors](https://robocraze.com/collections/motors-mechanical), [LEDs](https://robocraze.com/collections/leds), and [displays](https://robocraze.com/collections/displays-raspberry-pi). 
+
+* Timers and Counters: These peripherals are crucial for tasks that require precise timing, such as creating delays, measuring frequencies, or [controlling the speed of a motor](https://robocraze.com/blogs/post/speed-control-of-dc-motor).
+ 
+* Communication Interfaces: To talk to other devices or microcontrollers, they include protocols like UART (for simple serial communication), SPI, and I2C, which allow for more complex data exchange.
+
+For example, a musical interface will load our program at memory and run it at the CPU. The program will read the input from sensors and communicate via MIDI with a laptop. 
+
+The operation of a microcontroller is a continuous loop of reading and executing instructions from the program we will write. When powered on, the CPU begins by fetching the first instruction from its program memory. Microcontrollers can execute thousands or millions of times per second, allowing the it to monitor inputs and change outputs in real-time.    
+
 # Sensors
 
 Musical interfaces usually capture performers's activity with sensors. A sensor is often defined as a device that receives and responds to a signal or stimulus. The stimulus is sensed and converted into electrical signal. For example, a light sensor will change some of its features (electrical resistance, or internal voltage) reflecting the amount of light in a range. 
@@ -59,35 +89,6 @@ There are many different types of sensors. In regard to their use with microcont
 * They are a digital implementation of typical analog sensors
 * They usually incorporate some small circuit in the sensor
 * They usually implement communication via some bus or protocol: I2C, SPI, etc
-
-
-
-# Musical Inteface Design with Microcontrollers
-
-A [microcontroller](https://robocraze.com/collections/boards-microcontrollers) is a complete computer system packed onto a single, compact integrated circuit (or chip). Unlike the powerful processor in your laptop or smartphone, which is designed for a vast range of general-purpose tasks, a microcontroller is built for a specific, dedicated function. We will use them to create musical interfaces. 
-
-![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/micro.png)
-
-There are many varieties of Microcontrollers tailored for different applications. They are often categorized by their architecture, memory size, and processing power (e.g., 8-bit, 16-bit, or 32-bit).
-
-![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/microcontroller.png)
-
-To function as a self-contained computer, a microcontroller integrates several key components onto one chip: 
-
-* Central Processing Unit (CPU): This is the core of the microcontroller. It fetches instructions from the program memory, decodes them, and executes them to perform tasks. 
-
-* Memory: Microcontrollers have two main types of memory. Read-Only Memory (ROM) or Flash memory stores the program code that tells the microcontroller what to do. Random Access Memory (RAM) is used for temporary data storage while the program is running. 
-
-* Input/Output (I/O) Ports: These are the pathways that allow the microcontroller to connect with the outside world. They can read data from sensors (like temperature or light sensors) and control external devices like [motors](https://robocraze.com/collections/motors-mechanical), [LEDs](https://robocraze.com/collections/leds), and [displays](https://robocraze.com/collections/displays-raspberry-pi). 
-
-* Timers and Counters: These peripherals are crucial for tasks that require precise timing, such as creating delays, measuring frequencies, or [controlling the speed of a motor](https://robocraze.com/blogs/post/speed-control-of-dc-motor).
- 
-* Communication Interfaces: To talk to other devices or microcontrollers, they include protocols like UART (for simple serial communication), SPI, and I2C, which allow for more complex data exchange.
-
-For example, a musical interface will load our program at memory and run it at the CPU. The program will read the input from sensors and communicate via MIDI with a laptop. 
-
-The operation of a microcontroller is a continuous loop of reading and executing instructions from the program we will write. When powered on, the CPU begins by fetching the first instruction from its program memory. Microcontrollers can execute thousands or millions of times per second, allowing the it to monitor inputs and change outputs in real-time.    
-
 
 # A Typical Circuit to Connect Resistive Analog Sensors
 Voltage dividers are one of the most fundamental circuits in electronics.
