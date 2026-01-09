@@ -64,7 +64,7 @@ When reading or writing signals with the microcontroller, we will connect digita
 
 In the following figure you find a resume of this logic:
 
-![signals](https://github.com/ultranoise/learn-esp32/blob/master/images/in_out.png)
+![in_outs](https://github.com/ultranoise/learn-esp32/blob/master/images/in_outs.png)
 
 
 
