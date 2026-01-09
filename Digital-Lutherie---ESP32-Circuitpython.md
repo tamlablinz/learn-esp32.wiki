@@ -132,6 +132,24 @@ ESP32 can be programmed with Arduino, C, circuitpython, etc.
 
 During this tutorial, CircuitPython will be our programming language. CircuitPython is a programming language designed to simplify experimenting and learning to code on low-cost microcontroller boards. It is a micro version of python, or a micropython wrap with plenty of sensor and hardware libraries already included in the main package. It helps the creative use of microcontrollers and microprocessors. 
 
+The benefits of Circuitpython compared to other programming languages are:
+
+* No installation needed: python runs on the board
+
+* No compilation needed: python is interpreted, we only send commands to the board
+
+* Easy programming: basic python is easier for newbies, the programs are at least 50% shorter in lines of code
+
+* Easy interface: Circuitpython boards appear as a mounted disk in your computer
+
+* Easy code retrieval: the code can be read and extracted from the board
+
+The cons of using Circuitpython are:
+
+* For complicated routines it is slower than C language
+
+* It does not allow pin interruptions
+
 If you want to know more, visit the [CircuitPython Essentials Documentation](https://learn.adafruit.com/circuitpython-essentials/circuitpython-essentials). 
 
 The documentation of the core modules is here: https://docs.circuitpython.org/en/latest/docs/index.html
