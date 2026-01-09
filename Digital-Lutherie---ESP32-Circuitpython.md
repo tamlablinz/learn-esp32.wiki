@@ -56,7 +56,9 @@ We can differenciate among three different types of signals:
 
 * Discrete: they are binary, they take a value "1" or "0"
 
-* Analog: 
+* Analog: they are continuous in their range
+
+![thonny's preferences](https://github.com/ultranoise/learn-esp32/blob/master/images/signals3.png)
 
 # Sensors
 
