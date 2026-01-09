@@ -48,6 +48,16 @@ For example, a musical interface will load our program at memory and run it at t
 
 The operation of a microcontroller is a continuous loop of reading and executing instructions from the program we will write. When powered on, the CPU begins by fetching the first instruction from its program memory. Microcontrollers can execute thousands or millions of times per second, allowing the it to monitor inputs and change outputs in real-time.    
 
+# Signals
+
+Analog signals are very important in electrical engineering and electronics. They often appear as changes in voltage and current. Continuous signals are common in nature. They show up as continuous variables such as temperature, wind speed, pressure, humidity, and pH levels.
+
+We can differenciate among three different types of signals:
+
+* Discrete: they are binary, they take a value "1" or "0"
+
+* Analog: 
+
 # Sensors
 
 Musical interfaces usually capture performers's activity with sensors. A sensor is often defined as a device that receives and responds to a signal or stimulus. The stimulus is sensed and converted into electrical signal. For example, a light sensor will change some of its features (electrical resistance, or internal voltage) reflecting the amount of light in a range. 
