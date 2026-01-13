@@ -1225,7 +1225,7 @@ while True:
 
 ## Assignment: 
 
-Program a NON-BLOCKING 16 step sequencer with three analog controllable inputs (potentiometers, capacitive touch, LDR, etc): tempo, timbre and volume AND use the RGB LED as indicator: sync blink to tempo per step. Add two buttons to start and stop the sequencer. By default the sequencer should not play at startup. 
+Program a NON-BLOCKING 16 step sequencer with three analog controllable inputs (potentiometers, capacitive touch, LDR, etc): tempo, timbre and volume AND use the LED as indicator of the rate: sync blink to tempo per step. Add two buttons to start and stop the sequencer. By default the sequencer should not play at startup. 
 
 If possible -> explore more possibilities: arpegios, modulations, chords, etc. Add more and more controls.... an enclosure etc :)
 
