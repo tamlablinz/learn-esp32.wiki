@@ -1040,7 +1040,7 @@ print("Averaged Time of operation (us):", (end - start)/ 1_000_000/10)
 ```
 
 
-## Non-blocking Blinking RGB LED
+## Non-blocking Blinking LED
 
 ```
 #For S2-mini boards
@@ -1103,58 +1103,57 @@ while True:
 ## Non-blocking MIDI player
 
 ```
-# SPDX-FileCopyrightText: 2020 FoamyGuy for Adafruit Industries
+# SPDX-FileCopyrightText: 2023 enrique tomas for Tamlab
 #
 # SPDX-License-Identifier: MIT
-# modified by enrique tomas
 
 
 import time
 import usb_midi
 
 import adafruit_midi
-from adafruit_midi.control_change import ControlChange
 from adafruit_midi.note_off import NoteOff
 from adafruit_midi.note_on import NoteOn
 
-# How long we want the note to stay on and off
+# Durations
 NOTE_ON_DURATION = 1.5
 NOTE_OFF_DURATION = 1.5
 
-# Variable to store when we last played the last note
-LAST_NOTE_TIME = -1
-
-
-#set MIDI ports
+# MIDI setup
 print(usb_midi.ports)
 midi = adafruit_midi.MIDI(
-    midi_in=usb_midi.ports[0], in_channel=0, midi_out=usb_midi.ports[1], out_channel=0
+    midi_in=usb_midi.ports[0], in_channel=0,
+    midi_out=usb_midi.ports[1], out_channel=0
 )
 
+note = 44
+velocity = 120
 
 playing = False
 
-while True:
-    # Store the current time to refer to later.
-    now = time.monotonic()
-    
-    if not playing:
-        # Is it time to Note on?
-        if now >= LAST_NOTE_TIME + NOTE_OFF_DURATION:
-            midi.send(NoteOn(44, 120))
-            print("midi Note On")
-            playing = True
-            LAST_NOTE_TIME = now      
-        
-        
-    if playing:
-        # Is it time to Note off?
-        if now > LAST_NOTE_TIME + NOTE_ON_DURATION:
-            midi.send(NoteOff(44, 120))
-            print("midi Note Off")
-            playing = False
-            LAST_NOTE_TIME = now
+# at the beginning trigger immediately;
+# or set to +NOTE_OFF_DURATION if you want a delay
+next_event_time = time.monotonic()   
 
+while True:
+    now = time.monotonic()
+
+    if now >= next_event_time:
+        if playing:
+            midi.send(NoteOff(note, 0))  # velocity is often ignored for Note Off; 0 is common
+            print("MIDI Note Off")
+            playing = False
+            next_event_time = now + NOTE_OFF_DURATION
+        else:
+            midi.send(NoteOn(note, velocity))
+            print("MIDI Note On")
+            playing = True
+            next_event_time = now + NOTE_ON_DURATION
+
+    # Optionally handle incoming MIDI without blocking
+    # msg = midi.receive()
+    # if msg:
+    #     print("Received:", msg)
 
 
 ```
