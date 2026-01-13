@@ -1043,6 +1043,28 @@ print("Averaged Time of operation (us):", (end - start)/ 1_000_000/10)
 ## Non-blocking Blinking RGB LED
 
 ```
+#For S2-mini boards
+
+import time
+import board
+from digitalio import DigitalInOut, Direction
+
+led = DigitalInOut(board.IO15)    #reference to pin GPIO15 in S2 mini
+led.direction = Direction.OUTPUT  #use it as output
+
+BLINK_DURATION = 0.5
+LAST_BLINK_TIME = time.monotonic()
+led_value=0
+
+while True:
+    now = time.monotonic()
+    
+    if now >= LAST_BLINK_TIME + BLINK_DURATION:
+        led.value = not led.value
+        LAST_BLINK_TIME = time.monotonic()
+```
+```
+# For S3 boards
 # SPDX-FileCopyrightText: 2020 FoamyGuy for Adafruit Industries
 #
 # SPDX-License-Identifier: MIT
