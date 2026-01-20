@@ -540,6 +540,10 @@ print("My IP address is", wifi.radio.ipv4_address)
 
 ## OSC communication as access point
 
+Microosc for Circuitpython is a minimal implementation for sending and receiving only floats, integers and strings. More info: https://circuitpython-microosc.readthedocs.io/en/latest/
+
+Find the library at the /src folder of this repository. 
+
 Example for sending one float
 
 ```
