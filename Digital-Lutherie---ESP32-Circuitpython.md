@@ -540,6 +540,8 @@ print("My IP address is", wifi.radio.ipv4_address)
 
 ## OSC communication as access point
 
+Example for sending one float
+
 ```
 # import wifi module
 import wifi
@@ -583,10 +585,60 @@ while True:
         time.sleep(0.1)
 
 
+```
 
-
+Example for two floats
 
 ```
+# import wifi module
+import wifi
+import time
+import os
+import socketpool
+import microosc
+import board
+import touchio
+
+# set access point credentials
+ap_ssid = "kike_AP"
+ap_password = "password123"
+
+# configure access point
+wifi.radio.start_ap(ssid=ap_ssid, password=ap_password)
+
+# print IP address
+print("AP active: ", wifi.radio.ap_active)
+print("Access point IP: ", wifi.radio.ipv4_address_ap) # esp32: 192.168.4.1
+
+#Configure OSC
+socket_pool = socketpool.SocketPool(wifi.radio)
+osc_client = microosc.OSCClient(socket_pool, "192.168.4.2", 5000) # connected laptop: 192.168.4.2
+
+#define the message length and type, here two floats
+msg = microosc.OscMsg( "/capacitive", [0.99, 0.3, ], ("f", "f", ) )
+
+#capacitive touch pin definition for two pins
+touch_pad = board.IO4
+touch = touchio.TouchIn(touch_pad)
+touch_pad2 = board.IO5
+touch2 = touchio.TouchIn(touch_pad2)
+
+
+while True:
+    try:
+        msg.args[0] = touch.raw_value
+        msg.args[1] = touch2.raw_value
+        osc_client.send(msg)
+        time.sleep(0.1)
+
+    except Exception as e:  #in case there is no client connected
+        print("Error: (no client connected)", e)
+        time.sleep(1)
+
+```
+
+
+
 
 
 ## OSC communication with external router
