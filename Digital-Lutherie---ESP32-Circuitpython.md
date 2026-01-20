@@ -591,7 +591,7 @@ while True:
 
 ```
 
-Example for two floats
+Example for two floats, or other types
 
 ```
 # import wifi module
@@ -621,6 +621,11 @@ osc_client = microosc.OSCClient(socket_pool, "192.168.4.2", 5000) # connected la
 #define the message length and type, here two floats
 msg = microosc.OscMsg( "/capacitive", [0.99, 0.3, ], ("f", "f", ) )
 
+# send two ints
+# msg = microosc.OscMsg("/1/xy1", [3, 3], ("i", "i")) # fmt-skip
+# send int and string
+# msg = microosc.OscMsg("/1/message", [123, "hello there"], ("i", "s")) # fmt-skip
+
 #capacitive touch pin definition for two pins
 touch_pad = board.IO4
 touch = touchio.TouchIn(touch_pad)
@@ -638,6 +643,12 @@ while True:
     except Exception as e:  #in case there is no client connected
         print("Error: (no client connected)", e)
         time.sleep(1)
+
+
+
+
+
+
 
 ```
 
