@@ -2336,6 +2336,136 @@ while True:
         LAST_LOOP_TIME = time.monotonic()
 ```
 
+## Smoothing
+
+```
+import time
+import board
+import touchio
+import usb_midi
+from adafruit_midi import MIDI
+from adafruit_midi.control_change import ControlChange
+
+# -----------------------------------------
+# CONFIGURE THESE
+# -----------------------------------------
+TOUCH_PIN = board.IO5       # change to a touch-capable pin on your board
+MIDI_CC_NUM = 1             # CC number to send (e.g., Mod Wheel)
+TX_RATE = 0.02
+LAST_LOOP_TIME = -1
+CALIBRATION_TIME = 5.0     # seconds
+alpha = 0.4  # smoothing factor (0-1) (higher faster but less smooth)
+touch_filtered = 0 #a value to begin with
+# -----------------------------------------
+# SETUP
+# -----------------------------------------
+touch = touchio.TouchIn(TOUCH_PIN)
+midi = MIDI(midi_out=usb_midi.ports[1], out_channel=0)
+
+# -----------------------------------------
+# FUNCTIONS
+# -----------------------------------------
+"""Maps a value x from range [input_min, input_max] to [output_min, output_max]."""
+def transform_range(x, input_min, input_max, output_min, output_max):
+    if input_max == input_min:
+        raise ValueError("input range has zero span")
+    return output_min + ( (x - input_min) * (output_max - output_min) ) / (input_max - input_min)
+
+def clamp(x, lo, hi):
+    # If bounds are reversed, swap them
+    if lo > hi:
+        lo, hi = hi, lo
+    if x < lo:
+        return lo
+    if x > hi:
+        return hi
+    return x
+
+def smoothing(x, y_prev, alpha):
+    # Clamp alpha to [0, 1] for safety
+    if alpha <= 0:
+        return y_prev if y_prev is not None else x
+    if alpha >= 1:
+        return x
+    # Initialize on first call if needed
+    if y_prev is None:
+        return x
+    return alpha * x + (1.0 - alpha) * y_prev
+            
+# -----------------------------------------
+# CALIBRATION (10 seconds)
+# -----------------------------------------
+print("Calibration: 5s. Leave sensor untouched at first, then touch/gesture to capture max.")
+start = time.monotonic()
+r_min = None
+r_max = None
+
+# Record min/max of raw touch readings over the calibration window
+while True:
+    r = touch.raw_value  # integer capacitance reading
+    if r_min is None:
+        r_min = r
+        r_max = r
+    else:
+        if r < r_min:
+            r_min = r
+        if r > r_max:
+            r_max = r
+
+    if time.monotonic() - start >= CALIBRATION_TIME:
+        break
+    time.sleep(0.005)  # small delay to avoid hammering the sensor
+
+# Safety: ensure non-zero span
+span = r_max - r_min
+if span < 5:
+    # If we saw little variation, expand span a bit to avoid divide-by-zero
+    span = max(span, 1)
+    print("Warning: low span during calibration. Consider touching the sensor during calibration.")
+
+print("Calibration complete.")
+print("Ground level (min):", r_min)
+print("Peak level (max):", r_max)
+print("Span:", span)
+
+
+
+# -----------------------------------------
+# SENSOR READING LOOP
+# -----------------------------------------
+while True:
+    
+    now = time.monotonic()
+    if now >= LAST_LOOP_TIME + TX_RATE:
+        
+        #perform normalization to range (0,127)
+        touch_normalized = transform_range(touch.raw_value, r_min, r_max, 0, 127) 
+        
+        #perform smoothing
+        touch_filtered = smoothing(touch_normalized, touch_filtered, alpha)
+        print("filtering: ", touch_normalized, touch_filtered)
+
+        
+        #perform precision reduction and round last decimal
+        touch_rounded = round(touch_normalized, 1)  #last argument is the number of decimals
+        #touch_rounded = round(touch_normalized, 0)
+        
+        #transform to an int to remove all decimals 
+        #touch_rounded = int(touch_rounded)
+        
+        #clamp to keep sensor value between 0 and 127
+        touch_clamped = clamp(touch_rounded, 0, 127)
+        
+        #print(touch_clamped) #transmit both filtered values
+        
+        # what is the result?
+        # what is its range?
+        # can you send it as it is to MIDI?
+        # how can we improve it?
+        
+        LAST_LOOP_TIME = time.monotonic()
+```
+
 # Internet of Things
 
 ## Connect to Adafruit IO via MQTT
