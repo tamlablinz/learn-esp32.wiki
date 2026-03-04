@@ -1969,6 +1969,47 @@ print(response.status_code)
 print(response.text[:2500])
 ```
 
+# Signal Conditioning
+
+Sensor signal conditioning is crucial because raw sensor outputs are often noisy, biased, or non-linear, which can lead to unstable or unmusical control when mapped directly to parameters (like MIDI CC). Proper conditioning converts imperfect measurements into reliable, responsive signals that feel good to play, remain consistent across environments, and make efficient use of limited control resolution.
+
+It also helps manage latency, jitter, and bandwidth: smoothing and rate limiting reduce “zipper noise,” while detection logic prevents spurious triggers. With calibration and normalization, you guarantee full-scale use of the target range (0–127 for MIDI), and with tailored curves you can shape expressivity to the performer’s intent.
+
+Here some typical techniques: 
+
+    - Calibration (offset/gain): Measure baseline and span to correct bias and scale readings to a usable range.
+
+    - Normalization: Map raw values into a standardized 0–1 domain for consistent downstream processing.
+
+    - Linearization: Correct sensor non-linearities using piecewise or lookup-table mappings.
+
+    - Nonlinear curves (gamma/logistic): Shape sensitivity to favor fine control in low or mid regions.
+
+    - Low-pass filtering (EMA/moving average): Smooth noise and jitter at the cost of some latency.
+
+    - Median/outlier rejection: Remove spikes without smearing edges as much as averaging does.
+
+    - High-pass/DC-block: Remove slow baseline drift to emphasize changes and gestures.
+
+    - Debounce (buttons/switches): Suppress rapid toggling from mechanical bounce.
+
+    - Hysteresis and deadband: Separate on/off thresholds or ignore tiny changes to prevent chatter.
+
+    - Slew limiting: Constrain rate of change to avoid abrupt jumps and zipper artifacts.
+
+    - Drift/baseline tracking: Slowly adapt the ground level to environmental changes.
+
+    - Oversampling/averaging: Improve effective resolution by sampling faster and averaging.
+
+    - Quantization and dithering: Map to discrete steps (e.g., 7-bit MIDI) and reduce stepping artifacts.
+
+    - Rate limiting and change detection: Throttle message frequency and send only meaningful updates.
+
+
+
+## Connect to Adafruit IO via MQTT
+
+
 # Internet of Things
 
 ## Connect to Adafruit IO via MQTT
