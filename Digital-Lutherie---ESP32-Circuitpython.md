@@ -2035,7 +2035,10 @@ midi = MIDI(midi_out=usb_midi.ports[1], out_channel=0)
 # -----------------------------------------
 """Maps a value x from range [input_min, input_max] to [output_min, output_max]."""
 def transform_range(x, input_min, input_max, output_min, output_max):
+    if input_max == input_min:
+        raise ValueError("input range has zero span")
     return output_min + ( (x - input_min) * (output_max - output_min) ) / (input_max - input_min)
+
 
 
 # -----------------------------------------
@@ -2088,6 +2091,8 @@ midi = MIDI(midi_out=usb_midi.ports[1], out_channel=0)
 # -----------------------------------------
 """Maps a value x from range [input_min, input_max] to [output_min, output_max]."""
 def transform_range(x, input_min, input_max, output_min, output_max):
+    if input_max == input_min:
+        raise ValueError("input range has zero span")
     return output_min + ( (x - input_min) * (output_max - output_min) ) / (input_max - input_min)
 
 
