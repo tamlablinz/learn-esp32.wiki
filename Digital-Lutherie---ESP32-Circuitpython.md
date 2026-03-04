@@ -2007,8 +2007,9 @@ Here some typical techniques:
 
 Let's build a simple example with capacitive touch around some of these techniques:
 
-```
 ## Range transformation
+
+```
 import time
 import board
 import touchio
@@ -2058,6 +2059,70 @@ while True:
         
         LAST_LOOP_TIME = time.monotonic()
 ```
+
+## Range transformation and rounding for MIDI
+
+```
+import time
+import board
+import touchio
+import usb_midi
+from adafruit_midi import MIDI
+from adafruit_midi.control_change import ControlChange
+
+# -----------------------------------------
+# CONFIGURE THESE
+# -----------------------------------------
+TOUCH_PIN = board.IO5       # change to a touch-capable pin on your board
+MIDI_CC_NUM = 1             # CC number to send (e.g., Mod Wheel)
+TX_RATE = 0.02
+LAST_LOOP_TIME = -1
+# -----------------------------------------
+# SETUP
+# -----------------------------------------
+touch = touchio.TouchIn(TOUCH_PIN)
+midi = MIDI(midi_out=usb_midi.ports[1], out_channel=0)
+
+# -----------------------------------------
+# FUNCTIONS
+# -----------------------------------------
+"""Maps a value x from range [input_min, input_max] to [output_min, output_max]."""
+def transform_range(x, input_min, input_max, output_min, output_max):
+    return output_min + ( (x - input_min) * (output_max - output_min) ) / (input_max - input_min)
+
+
+# -----------------------------------------
+# SENSOR READING LOOP
+# -----------------------------------------
+while True:
+    
+    now = time.monotonic()
+    if now >= LAST_LOOP_TIME + TX_RATE:
+        
+        #perform normalization to range (0,127)
+        touch_normalized = transform_range(touch.raw_value, 0, 65535, 0, 127) 
+        
+        #perform precision reduction and round last decimal
+        touch_rounded = round(touch_normalized, 1)  #last argument is the number of decimals
+        #touch_rounded = round(touch_normalized, 0)
+        
+        #transform to an int to remove all decimals 
+        #touch_rounded = int(touch_rounded)
+        
+        #print(touch1_filtered ,touch1_exp) #to check difference
+        print(touch_rounded) #transmit both filtered values
+        
+        # what is the result?
+        # what is its range?
+        # can you send it as it is to MIDI?
+        # how can we improve it?
+        
+        LAST_LOOP_TIME = time.monotonic()
+```
+
+## Calibration
+
+
 
 # Internet of Things
 
