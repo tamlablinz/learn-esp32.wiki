@@ -1590,7 +1590,13 @@ while True:
 A synth:
 https://learn.adafruit.com/cpx-midi-controller/basic-synthesizer
 
-# More sensors
+# I2C sensors
+
+## I2C Protocol
+
+I2C is a two‑wire serial bus using SDA (data) and SCL (clock); a master talks to slaves by 7‑bit address. Multiple devices can share the same two wires; just ensure 3.3 V logic and a common ground with your board. The lines need pull‑up resistors to VCC; most dev boards/breakouts include them, so you usually just wire and go. Connect SCL→SCL, SDA→SDA, 3V3→VCC, GND→GND; avoid 5 V‑only sensors or mix‑voltage without level‑shifting.
+
+In CircuitPython: create the bus with i2c = busio.I2C(board.SCL, board.SDA), then scan for devices. while not i2c.try_lock(): pass; print([hex(x) for x in i2c.scan()]); i2c.unlock(). Use a driver: mpu = mpu6500.MPU6500(i2c) and read: print(mpu.acceleration, mpu.gyro, mpu.temperature); if a device can be at 0x68 or 0x69, pass the correct address, and for painless locking prefer adafruit_bus_device.I2CDevice.
 
 ## I2C Sensor Scanner
 
@@ -1618,15 +1624,31 @@ finally:  # unlock the i2c bus when ctrl-c'ing out of the loop
     i2c.unlock()
 ```
 
-## MPU-6050 Accel and Gyro
+## MPU-6050/MPU6500 Accel and Gyro
 
-Copy the adafruit_mpu6050 library to the lib folder.Connect the sensor to 3V, GND, SCL and SDA. Most ESP32s allow using any pin as SCL and SDL. In this case we use SCL->IO9 and SDA->IO8.
+The MPU6050 is a 6‑DoF IMU with a 3‑axis accelerometer and 3‑axis gyroscope, delivering 16‑bit data over I2C at 0x68 (or 0x69 if AD0 is high).
+It measures linear acceleration (including gravity) and angular rate; selectable ranges: ±2/4/8/16 g and ±250/500/1000/2000 °/s for different sensitivities. It has built‑in low‑pass filters and a temperature sensor help reduce noise and drift; fuse accel+gyro for stable orientation.
+
+Application to musical interfaces: gesture‑to‑MIDI controllers (tilt/roll to CCs), air‑drumming and percussive triggers, wearable motion for performance expression, bow/hand tracking for articulation, synth parameter morphing by orientation, and motion‑controlled effects.
+
+Wiring: SDA→SDA, SCL→SCL, GND→GND, 3V3→VCC; ensure 3.3 V logic unless your breakout includes level shifting/regulation.
+
+In CircuitPython, create I2C with busio.I2C(board.SCL, board.SDA), instantiate a driver, and read acceleration/gyro for mapping to controls.
+
+## Coding for MPU-6050/MPU6500 Accel and Gyro
+There are two popular and cheap accelerometers+gyroscope models: MPU6050 (green or blue LED) and MPU6500 (red LED). Both are similar in features but each requires a different library to read their values. 
+
+MPU6050: Copy the adafruit_mpu6050 library and adafruit_register from the Library Bundle to the lib folder.Connect the sensor to 3V, GND, SCL and SDA. Most ESP32s allow using any pin as SCL and SDL. In this case we use SCL->IO9 and SDA->IO8 but you can use any other. 
+
+MPU6500: Copy the adafruit_register from the Library Bundle to the lib folder. The MPU6500 lib is not in the Bundle, we have created our own. Download it from this link: https://github.com/tamlablinz/learn-esp32/blob/master/libs/mpu6500.py Copy it to the lib folder.Connect the sensor to 3V, GND, SCL and SDA. Most ESP32s allow using any pin as SCL and SDL. In this case we use SCL->IO9 and SDA->IO8 but you can use any other. 
 
 If you want to know more about how circuit python deals with I2C you can visit: https://docs.circuitpython.org/en/latest/shared-bindings/busio/#busio.I2C and https://learn.adafruit.com/circuitpython-basics-i2c-and-spi/i2c-devices
 
-If this code is not able to find the MPU, try the next one after this one:
+The codes are similar for 6050 and 6500:
 
 ```
+#mpu6050
+
 import time
 import busio
 import board
@@ -1644,47 +1666,28 @@ while True:
     time.sleep(1)
 ```
 
-calculate inclination angles between X and Y
-
 ```
+#mpu6500
+
 import time
 import busio
 import board
-from math import atan2, degrees
-import adafruit_mpu6050
+import mpu6500
 
-i2c = busio.I2C(board.IO9, board.IO8)
-
-sensor = adafruit_mpu6050.MPU6050(i2c)
-
-def vector_2_degrees(x, y,l=False):
-    if l:
-        angle = degrees(atan2(y, x))
-    else:
-        angle = degrees(atan2(y, x))
-    if angle < 0:
-        angle += 360
-    return angle
-
-def get_inclination(_sensor):
-    x, y, z = _sensor.acceleration
-    return vector_2_degrees(x, z,True), vector_2_degrees(y, z), int(x),int(y),int(z)
-
-
-x,y,z=0,0,0
-
+i2c = busio.I2C(board.IO9, board.IO7)
+mpu = mpu6500.MPU6500(i2c, accel_range=2, gyro_range=250)
 
 while True:
-    
-    turn, ac,x,y,z = get_inclination(sensor)
-    turn=int(turn)
-    ac=int(ac)
-    
-    print(turn,ac,x,y,z,sep=" : ")
-    time.sleep(0.1)
+    ax, ay, az = mpu.acceleration
+    gx, gy, gz = mpu.gyro
+    t = mpu.temperature
+    print("Acceleration: X: %.2f, Y: %.2f, Z: %.2f m/s^2" % (ax, ay, az))
+    print("Gyro: X: %.2f, Y: %.2f, Z: %.2f rad/s" % (gx, gy, gz))
+    print("Temperature: %.2f C" % t)
+    time.sleep(0.02)
 ```
 
-Orientation in MIDI
+Orientation in MIDI (adapt to your sensor MPU6050 or MPU6500)
 
 ```
 import time
@@ -1737,89 +1740,48 @@ while True:
 
 ```
 
-## MPU6500 (Red LED often sold as MPU6050)
 
-Often confused at resellers with the MPU6050 and obviously not usable with the MPU6050 library.
-
+Calculate inclination angles between X and Y
 
 ```
-# this works but please refer to the datasheet
-# https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Datasheet1.pdf
-# and the register map
-# https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Register-Map1.pdf
-
-# GYROSCOPE NEEDS REVISION??????????
-
-import board
-import busio
 import time
+import busio
+import board
+from math import atan2, degrees
+import adafruit_mpu6050
 
-# initialize i2c bus
-i2c = busio.I2C(board.IO7, board.IO6)
+i2c = busio.I2C(board.IO9, board.IO8)
 
-# convert byte pairs into a 16bit signed int
-def convert_to_int16(high, low):
-    value = (high << 8) | low
-    if value & (1 << 15):
-        value -= (1 << 16)
-    return value
-    
-# mpu6050 adresses
-MPU6050_ADDR = 0x68
-PWR_MGMT_1 = 0x6B
-ACCEL_XOUT_H = 0x3B
-TEMP_OUT_H = 0x41
-GYRO_XOUT_H = 0x43
+sensor = adafruit_mpu6050.MPU6050(i2c)
 
-# waking up mpu6050
-i2c.try_lock()
-i2c.writeto(MPU6050_ADDR, bytes([PWR_MGMT_1, 0x00]))
-i2c.unlock()
+def vector_2_degrees(x, y,l=False):
+    if l:
+        angle = degrees(atan2(y, x))
+    else:
+        angle = degrees(atan2(y, x))
+    if angle < 0:
+        angle += 360
+    return angle
 
+def get_inclination(_sensor):
+    x, y, z = _sensor.acceleration
+    return vector_2_degrees(x, z,True), vector_2_degrees(y, z), int(x),int(y),int(z)
+
+
+x,y,z=0,0,0
 
 
 while True:
-    i2c.try_lock()
     
-    # read accel
-    i2c.writeto(MPU6050_ADDR, bytes([ACCEL_XOUT_H]))
-    accel_data = bytearray(6)
-    i2c.readfrom_into(MPU6050_ADDR, accel_data)
+    turn, ac,x,y,z = get_inclination(sensor)
+    turn=int(turn)
+    ac=int(ac)
     
-    # read temp
-    i2c.writeto(MPU6050_ADDR, bytes([TEMP_OUT_H]))
-    temp_data = bytearray(2)
-    i2c.readfrom_into(MPU6050_ADDR, temp_data)
-    
-    # read gyro
-    i2c.writeto(MPU6050_ADDR, bytes([GYRO_XOUT_H]))
-    gyro_data = bytearray(6)
-    i2c.readfrom_into(MPU6050_ADDR, gyro_data)
-    
-    i2c.unlock()
-    
-    
-    accel_x = convert_to_int16(accel_data[0], accel_data[1]) / 16384.0 * 9.81  # convert to m/s^2
-    accel_y = convert_to_int16(accel_data[2], accel_data[3]) / 16384.0 * 9.81
-    accel_z = convert_to_int16(accel_data[4], accel_data[5]) / 16384.0 * 9.81
-    
-    temp = convert_to_int16(temp_data[0], temp_data[1]) / 340.0 + 36.53  # convert to ºC
-    
-    
-    # using the default configuration... but dont really know if the output makes any sense
-    
-    gyro_x = convert_to_int16(gyro_data[0], gyro_data[1]) / 131.0  # convert to degrees/second
-    gyro_y = convert_to_int16(gyro_data[2], gyro_data[3]) / 131.0
-    gyro_z = convert_to_int16(gyro_data[4], gyro_data[5]) / 131.0
-    
-
-    # print data!
-    print(f"accel: X={accel_x:.2f}, Y={accel_y:.2f}, Z={accel_z:.2f} m/s^2")
-    print(f"gyro: X={gyro_x:.2f}, Y={gyro_y:.2f}, Z={gyro_z:.2f} degrees/s")
-    print(f"temp: {temp:.2f}°C")
-    print("")
+    print(turn,ac,x,y,z,sep=" : ")
     time.sleep(0.1)
-```    
+```
+
+
 
 
 
